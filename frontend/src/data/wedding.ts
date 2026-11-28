@@ -56,7 +56,7 @@ export const wedding: WeddingData = {
   },
 
   music: {
-    src: "/audio/sitar-yaman.mp3",
+    src: "/audio/romantic-wedding-music.mp3",
     volume: 0.45,
     playLabel: "Play music",
     pauseLabel: "Pause music",
@@ -220,10 +220,10 @@ export const wedding: WeddingData = {
     },
     {
       what: "Music",
-      title: "Sitar sample, Raga Yaman",
-      author: "Tito Dutta",
-      license: "CC BY-SA 3.0",
-      url: "https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg",
+      title: "Romantic Wedding Background Music",
+      author: "HitsLab",
+      license: "Pixabay Content License",
+      url: "https://pixabay.com/music/wedding-romantic-wedding-background-music-374941/",
     },
   ],
 };

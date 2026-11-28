@@ -89,7 +89,7 @@ All couple-specific content lives in [`src/data/wedding.ts`](src/data/wedding.ts
 | ---- | ------ | ------- |
 | `public/images/scenes/lake-sunset.webp` | [Udaipur, India, Sunset on Lake Pichola](https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Sunset_on_Lake_Pichola.jpg), Vyacheslav Argenberg | CC BY 4.0 |
 | `public/images/scenes/palace-dusk.webp` | [City Palace at dusk](https://commons.wikimedia.org/wiki/File:City_Palace_at_dusk_(51728934155).jpg), Kandukuru Nagarjun | CC BY 2.0 |
-| `public/audio/sitar-yaman.mp3` | [Sitar sample, Raga Yaman](https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg), Tito Dutta | CC BY-SA 3.0 |
+| `public/audio/romantic-wedding-music.mp3` | [Sitar sample, Raga Yaman](https://pixabay.com/music/wedding-romantic-wedding-background-music-374941), Tito Dutta | CC BY-SA 3.0 |
 | `public/images/florals/white-rose.webp` | [Rosa alba foliacea](https://commons.wikimedia.org/wiki/File:Rosa_alba_foliacea,_Les_Roses_III,_1824,_Redout%C3%A9.jpg), Pierre-Joseph Redouté | Public domain |
 | `public/images/florals/jasmine.webp` | [Jasmine](https://commons.wikimedia.org/wiki/File:Janet_Dick_-_Jasmine_-_8261.jpg), Janet Dick | Public domain |
 | `public/images/florals/olive.webp` | [Olea europaea](https://commons.wikimedia.org/wiki/File:Loddiges_456_Olea_europaea_drawn_by_W_Miller.jpg), W. Miller | Public domain |
