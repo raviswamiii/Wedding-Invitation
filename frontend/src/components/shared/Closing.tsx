@@ -134,27 +134,13 @@ export function Closing() {
         />
       </Drift>
 
-      {/*
-        The white rose rising from the bottom-left corner, its stem hidden off-screen. It sits behind the card,
-        so it never covers any text.
-      */}
-      <Botanical
-        name="rose"
-        rotate={28}
-        pivot="50% 100%"
-        duration={9}
-        delay={1.5}
-        parallax={20}
-        className="absolute -bottom-[7%] -left-[16%] z-0 w-[54vw] md:-left-[5%] md:w-[min(24vw,330px)]"
-      />
-
       {/* satin ribbon pinned to the right edge, its start hidden under the right curtain */}
       <Ribbon className="bottom-[4%] right-0 w-[30vw] lg:bottom-auto lg:top-[10%] lg:w-[min(22vw,320px)]" />
 
       {/*
         Everything is placed around the card itself, so the arrangement stays together on every screen:
-        wide screens spread the envelope, flowers, seals and ribbon to the sides (as on desktop);
-        phones and portrait tablets stack them above and below the card, where there is room.
+        wide screens spread the envelope, flowers, seals and ribbon to  sides (as on desktop);
+        phones and portrait tablets stack them above and below the carthed, where there is room.
       */}
       <div className="relative w-[min(82vw,560px)] lg:w-[min(46vw,600px)]">
         {/* envelope tucked behind the card, sealed with wax */}
@@ -225,11 +211,25 @@ export function Closing() {
             {closing.message}
           </p>
           <Divider className="mt-[clamp(0.9rem,2.6vh,1.75rem)]" />
-          <p className="mt-[clamp(0.9rem,2.6vh,1.75rem)] font-display text-[clamp(1.9rem,min(7vw,5.5vh),3rem)] font-medium leading-tight text-cocoa">
-            {couple.partnerOne.firstName}{" "}
-            <span className="text-gold">&amp;</span>{" "}
-            {couple.partnerTwo.firstName}
-          </p>
+          {/* couple names wrapper */}
+          <div className="relative mt-[clamp(0.9rem,2.6vh,1.75rem)]">
+            <p className="font-display text-[clamp(1.9rem,min(7vw,5.5vh),3rem)] font-medium leading-tight text-cocoa">
+              {couple.partnerOne.firstName}{" "}
+              <span className="text-gold">&amp;</span>{" "}
+              {couple.partnerTwo.firstName}
+            </p>
+          </div>
+
+          {/* botanical illustration */}
+          <Botanical
+            name="rose"
+            rotate={-35}
+            pivot="50% 100%"
+            duration={9}
+            delay={1.5}
+            parallax={20}
+            className="pointer-events-none absolute left-[-8%] sm:left-[-3%] md:left-[-10%] lg:left-[-25%] top-[95%] sm:top-[85%] md:top-[80%] z-0 w-[38vw] min-w-[145px] max-w-[260px] -translate-y-1/2 sm:w-[min(24vw,190px)] xl:w-[38vw]"
+          />
           <p className="mt-[clamp(0.5rem,1.4vh,1rem)] font-caps text-[0.7rem] uppercase tracking-[0.28em] text-umber sm:text-sm">
             {date.day}
             <span aria-hidden="true" className="mx-2 text-gold">
