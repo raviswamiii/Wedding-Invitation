@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ink: #57433a;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { overflow: hidden; color: var(--ink); font-family: "Aptos", "Segoe UI", sans-serif; }
+button { color: inherit; font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+.ring-box-experience {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 38%, #f2e4d4 0%, #e2c9ae 64%, #c3a58a 100%);
+  touch-action: manipulation;
+}
+.ring-box-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/images/luxury-paper-texture.webp") center / 680px 680px;
+  opacity: .34;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.ring-box-atmosphere::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgb(60 34 20 / .22) 100%);
+}
+.ring-box-canvas { position: absolute; inset: 0; }
+.ring-box-canvas canvas { display: block; width: 100%; height: 100%; }
+.ring-box-trigger { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: manipulation; }
+.ring-box-trigger[aria-disabled="true"] { cursor: default; }
+.ring-box-trigger:focus-visible { outline: 2px solid rgb(107 45 47 / .7); outline-offset: -8px; }
+
+@media (max-width: 600px) {
+  .ring-box-atmosphere { background-size: 470px 470px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
