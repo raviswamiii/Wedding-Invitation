@@ -395,29 +395,6 @@ export function HeroCurtain() {
   const { opened } = useIntro();
   const [tight, setTight] = useState(false);
   const [settled, setSettled] = useState(false);
-  const [viewportHeight, setViewportHeight] = useState<number | null>(null);
-  const [viewportTop, setViewportTop] = useState(0);
-
-  useEffect(() => {
-    const viewport = window.visualViewport;
-
-    const updateViewport = () => {
-      setViewportHeight(viewport?.height ?? window.innerHeight);
-      setViewportTop(viewport?.offsetTop ?? 0);
-    };
-
-    updateViewport();
-
-    viewport?.addEventListener("resize", updateViewport);
-    viewport?.addEventListener("scroll", updateViewport);
-    window.addEventListener("resize", updateViewport);
-
-    return () => {
-      viewport?.removeEventListener("resize", updateViewport);
-      viewport?.removeEventListener("scroll", updateViewport);
-      window.removeEventListener("resize", updateViewport);
-    };
-  }, []);
 
   useEffect(() => {
     const check = () =>
@@ -444,17 +421,9 @@ export function HeroCurtain() {
   const valanceY = !opened ? "-115%" : tight ? "-52%" : "0%";
 
   return (
-    // <div
-    //   aria-hidden="true"
-    //   className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
-    // >
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 overflow-hidden"
-      style={{
-        top: `${viewportTop}px`,
-        height: viewportHeight ? `${viewportHeight}px` : "100dvh",
-      }}
+      className="pointer-events-none fixed inset-x-0 top-0 h-[100lvh] z-40 overflow-hidden"
     >
       <CurtainHalf side="left" pulled={opened} tight={opened && tight} />
       <CurtainHalf side="right" pulled={opened} tight={opened && tight} />
