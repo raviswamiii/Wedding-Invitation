@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * Theme: warm handmade paper, sage leaves, cocoa ink and a little antique gold.
+ * Change these values to re-theme the whole site.
+ */
+@theme {
+  --color-paper: #f5ecdf;
+  --color-sand: #ecdfcb;
+  --color-peach: #e6c9aa;
+  --color-sage: #8e9b80;
+  --color-sage-deep: #55634c;
+  --color-cocoa: #4b3a2e;
+  --color-umber: #7b624f;
+  --color-gold: #b28a55;
+
+  --shadow-paper:
+    0 1px 1px rgb(75 58 46 / 0.06), 0 18px 40px -22px rgb(75 58 46 / 0.35);
+  --shadow-lift:
+    0 2px 2px rgb(75 58 46 / 0.06), 0 30px 60px -28px rgb(75 58 46 / 0.45);
+}
+
+/* Fonts come from next/font in src/lib/fonts.ts */
+@theme inline {
+  --font-display: var(--nf-display);
+  --font-body: var(--nf-body);
+  --font-caps: var(--nf-caps);
+  --font-sans: var(--nf-body);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-cocoa);
+  }
+
+  ::selection {
+    background: var(--color-peach);
+    color: var(--color-cocoa);
+  }
+
+  /* No visible scrollbar (the page still scrolls with wheel, touch and keys) */
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * Handmade paper you can feel: relief tile + soft uneven tone.
+ * Set --paper on the element to change the base colour.
+ */
+@utility paper {
+  background-color: var(--paper, #f5ecdf);
+  background-image:
+    url("/images/textures/paper.webp"),
+    radial-gradient(
+      ellipse 60% 40% at 15% 10%,
+      rgb(255 255 255 / 0.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 90% 85%,
+      rgb(178 138 85 / 0.08),
+      transparent 70%
+    );
+  background-size:
+    480px 480px,
+    100% 100%,
+    100% 100%;
+}
+
+/* Leaves moving in a light breeze. Pivot is set per branch. */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(var(--sway-from, -1.6deg));
+  }
+  50% {
+    transform: rotate(var(--sway-to, 1.8deg));
+  }
+}
+
+@utility animate-sway {
+  will-change: transform;
+  animation: sway var(--sway-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+
+/* A few petals drifting down */
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 110vh, 0)
+      rotate(var(--spin, 260deg));
+    opacity: 0;
+  }
+}
+
+@utility petal {
+  position: absolute;
+  top: 0;
+  width: var(--size, 12px);
+  height: calc(var(--size, 12px) * 0.8);
+  border-radius: 150% 0 150% 0;
+  background: radial-gradient(circle at 30% 30%, #fffdf8, #efe4d3);
+  box-shadow: 0 2px 4px rgb(75 58 46 / 0.15);
+  animation: petal-drift var(--duration, 16s) linear var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway,
+  .petal {
+    animation: none;
+  }
+  .petal {
+    display: none;
+  }
+}
