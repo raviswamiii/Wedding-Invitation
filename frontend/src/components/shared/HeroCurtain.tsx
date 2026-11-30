@@ -396,20 +396,26 @@ export function HeroCurtain() {
   const [tight, setTight] = useState(false);
   const [settled, setSettled] = useState(false);
   const [viewportHeight, setViewportHeight] = useState<number | null>(null);
+  const [viewportTop, setViewportTop] = useState(0);
 
   useEffect(() => {
-    const updateHeight = () => {
-      setViewportHeight(window.visualViewport?.height ?? window.innerHeight);
+    const viewport = window.visualViewport;
+
+    const updateViewport = () => {
+      setViewportHeight(viewport?.height ?? window.innerHeight);
+      setViewportTop(viewport?.offsetTop ?? 0);
     };
 
-    updateHeight();
+    updateViewport();
 
-    window.visualViewport?.addEventListener("resize", updateHeight);
-    window.addEventListener("resize", updateHeight);
+    viewport?.addEventListener("resize", updateViewport);
+    viewport?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
 
     return () => {
-      window.visualViewport?.removeEventListener("resize", updateHeight);
-      window.removeEventListener("resize", updateHeight);
+      viewport?.removeEventListener("resize", updateViewport);
+      viewport?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
     };
   }, []);
 
@@ -446,6 +452,7 @@ export function HeroCurtain() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 top-0 z-40 overflow-hidden"
       style={{
+        top: `${viewportTop}px`,
         height: viewportHeight ? `${viewportHeight}px` : "100dvh",
       }}
     >
