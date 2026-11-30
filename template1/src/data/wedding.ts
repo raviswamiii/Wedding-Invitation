@@ -1,5 +1,46 @@
 import type { WeddingData } from "@/types/wedding";
 
+const couple = {
+  partnerOne: { firstName: "Radhika", lastName: "Singh" },
+  partnerTwo: { firstName: "Vishal", lastName: "Saini" },
+};
+
+const weddingDate = "2027-02-13T16:30:00+05:30";
+const location = "Jaipur, Rajasthan";
+const weddingTimeZone = "Asia/Kolkata";
+const weddingLocale = "en-IN";
+const city = location.split(",")[0].trim();
+const weddingOffset = weddingDate.slice(19);
+const eventDateTime = (time: string, dayOffset = 0) => {
+  const [year, month, day] = weddingDate.slice(0, 10).split("-").map(Number);
+  const eventDay = new Date(Date.UTC(year, month - 1, day + dayOffset))
+    .toISOString()
+    .slice(0, 10);
+  return `${eventDay}T${time}:00${weddingOffset}`;
+};
+
+const coupleNames = `${couple.partnerOne.firstName} & ${couple.partnerTwo.firstName}`;
+
+const hashtagToken = (name: string) =>
+  name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+const weddingHashtag = `#${hashtagToken(couple.partnerOne.firstName)}Weds${hashtagToken(couple.partnerTwo.firstName)}`;
+const formattedWeddingDate = new Intl.DateTimeFormat(weddingLocale, {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: weddingTimeZone,
+}).format(new Date(weddingDate));
+const mainVenue = {
+  name: "Jharokha Palace",
+  address: "Amer Fort Road, Jaipur, Rajasthan 302028",
+  mapQuery: "Amer Fort Road, Jaipur",
+};
+const mainVenueReception = {
+  name: "The Grand Durbar Hall, Jharokha Palace",
+  address: mainVenue.address,
+  mapQuery: mainVenue.mapQuery,
+};
+
 /*
  * ─────────────────────────────────────────────────────────────
  *  EDIT THIS FILE to change the content of the whole website.
@@ -15,22 +56,20 @@ import type { WeddingData } from "@/types/wedding";
 export const wedding: WeddingData = {
   site: {
     url: "https://example.com",
-    title: "Meera & Aarav — Wedding Invitation",
-    description:
-      "Meera and Aarav invite you to celebrate their wedding in Jaipur, 13 February 2027.",
+    title: `${coupleNames} — Wedding Invitation`,
+    description: `${coupleNames} invite you to celebrate their wedding in ${location}, ${formattedWeddingDate}.`,
     language: "en",
-    locale: "en-IN",
-    timeZone: "Asia/Kolkata",
+    locale: weddingLocale,
+    timeZone: weddingTimeZone,
   },
 
   couple: {
-    partnerOne: { firstName: "Radhika", fullName: "Radhika Singh" },
-    partnerTwo: { firstName: "Vishal", fullName: "Vishal Saini" },
-    hashtag: "#MeeraWedsAarav",
+    ...couple,
+    hashtag: weddingHashtag,
   },
 
-  weddingDate: "2027-02-13T16:30:00+05:30",
-  location: "Jaipur, Rajasthan",
+  weddingDate,
+  location,
 
   images: {
     florals: {
@@ -88,7 +127,7 @@ export const wedding: WeddingData = {
   events: {
     eyebrow: "Join us",
     title: "Wedding Celebrations",
-    subtitle: "Three days of music, colour and joy in the Pink City.",
+    subtitle: `Three days of music, colour and joy in ${city}.`,
     whenLabel: "When",
     whereLabel: "Where",
     items: [
@@ -96,8 +135,8 @@ export const wedding: WeddingData = {
         id: "mehndi",
         name: "Mehndi",
         tagline: "Henna & folk songs",
-        start: "2027-02-11T16:00:00+05:30",
-        end: "2027-02-11T20:00:00+05:30",
+        start: eventDateTime("16:00", -2),
+        end: eventDateTime("20:00", -2),
         venue: {
           name: "The Garden Terrace, Samode Haveli",
           address: "Gangapole, Jaipur, Rajasthan 302002",
@@ -112,8 +151,8 @@ export const wedding: WeddingData = {
         id: "haldi",
         name: "Haldi",
         tagline: "A sunny start",
-        start: "2027-02-12T10:30:00+05:30",
-        end: "2027-02-12T13:30:00+05:30",
+        start: eventDateTime("10:30", -1),
+        end: eventDateTime("13:30", -1),
         venue: {
           name: "The Courtyard, Rambagh Gardens",
           address: "Bhawani Singh Road, Jaipur, Rajasthan 302005",
@@ -127,8 +166,8 @@ export const wedding: WeddingData = {
         id: "sangeet",
         name: "Sangeet",
         tagline: "Music & dance",
-        start: "2027-02-12T19:00:00+05:30",
-        end: "2027-02-12T23:30:00+05:30",
+        start: eventDateTime("19:00", -1),
+        end: eventDateTime("23:30", -1),
         venue: {
           name: "Sheesh Mahal Lawns",
           address: "Amer Road, Jaipur, Rajasthan 302002",
@@ -142,13 +181,9 @@ export const wedding: WeddingData = {
         id: "wedding",
         name: "Wedding",
         tagline: "The big day",
-        start: "2027-02-13T16:30:00+05:30",
-        end: "2027-02-13T20:00:00+05:30",
-        venue: {
-          name: "Jharokha Palace",
-          address: "Amer Fort Road, Jaipur, Rajasthan 302028",
-          mapQuery: "Amer Fort Road, Jaipur",
-        },
+        start: weddingDate,
+        end: eventDateTime("20:00"),
+        venue: mainVenue,
         description:
           "The ceremony that brings our families together, followed by sunset high tea.",
         wash: "#dcc59a",
@@ -158,13 +193,9 @@ export const wedding: WeddingData = {
         id: "reception",
         name: "Reception",
         tagline: "Dinner & dancing",
-        start: "2027-02-13T20:30:00+05:30",
-        end: "2027-02-14T00:30:00+05:30",
-        venue: {
-          name: "The Grand Durbar Hall, Jharokha Palace",
-          address: "Amer Fort Road, Jaipur, Rajasthan 302028",
-          mapQuery: "Amer Fort Road, Jaipur",
-        },
+        start: eventDateTime("20:30"),
+        end: eventDateTime("00:30", 1),
+        venue: mainVenueReception,
         description:
           "Dinner, toasts and dancing to close the celebrations in style.",
         wash: "#dfd2bb",
@@ -174,11 +205,7 @@ export const wedding: WeddingData = {
 
   venue: {
     eyebrow: "Our Venue",
-    venue: {
-      name: "Jharokha Palace",
-      address: "Amer Fort Road, Jaipur, Rajasthan 302028",
-      mapQuery: "Amer Fort Road, Jaipur",
-    },
+    venue: mainVenue,
     gettingThereLabel: "Getting there",
     notes: [
       "25 minutes from Jaipur International Airport",

@@ -15,7 +15,7 @@ export type FloralName = "rose" | "jasmine" | "olive";
 
 export interface Partner {
   firstName: string;
-  fullName: string;
+  lastName: string;
 }
 
 export interface Venue {
@@ -30,7 +30,7 @@ export interface WeddingEvent {
   id: string;
   name: string;
   tagline: string;
-  /** ISO 8601 date and time with the India offset, for example "2027-02-12T19:00:00+05:30". */
+  /** ISO 8601 date and time with the local numeric UTC offset. */
   start: string;
   end: string;
   venue: Venue;

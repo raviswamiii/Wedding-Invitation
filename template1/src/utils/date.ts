@@ -3,7 +3,7 @@ interface DateOptions {
   timeZone: string;
 }
 
-/** "Saturday, 13 February 2027" */
+/** Formats a wedding timestamp with the configured locale and time zone. */
 export function formatLongDate(
   iso: string,
   { locale, timeZone }: DateOptions,
@@ -24,7 +24,7 @@ export interface DateParts {
   year: string;
 }
 
-/** Separate pieces for the card layout: "Saturday", "13", "February", "2027". */
+/** Returns locale-formatted weekday, day, month and year for the invitation card. */
 export function dateParts(
   iso: string,
   { locale, timeZone }: DateOptions,

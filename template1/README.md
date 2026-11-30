@@ -61,7 +61,7 @@ Folders that are still empty hold a `.gitkeep` file so Git tracks them. Delete i
 
 ## Editing content
 
-All couple-specific content lives in [`src/data/wedding.ts`](src/data/wedding.ts): names, monogram, dates, invitation card wording, events, venue, hashtag, photos, music and credits. Edit only that file to change the site. It currently holds dummy data.
+All client-specific content lives in [`src/data/wedding.ts`](src/data/wedding.ts): couple names, dates, invitation copy, events, venues, photos, music and credits. Edit this file to update the site. The page sections and social preview read from this data; the site title, description and hashtag are derived from the canonical couple names, date and location so they stay in sync.
 
 - **Dates:** `"YYYY-MM-DDTHH:mm:ss+05:30"` (24-hour time, India offset).
 - **Photos:** put files in `public/images/scenes/` and change the `src`, `width` and `height` values under `images`.
