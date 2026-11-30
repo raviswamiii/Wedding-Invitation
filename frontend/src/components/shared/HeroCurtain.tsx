@@ -397,8 +397,12 @@ export function HeroCurtain() {
   const [settled, setSettled] = useState(false);
 
   useEffect(() => {
+    // const check = () =>
+    //   setTight(window.scrollY > window.innerHeight * TIGHTEN_AFTER);
     const check = () =>
-      setTight(window.scrollY > window.innerHeight * TIGHTEN_AFTER);
+      setTight(
+        window.scrollY > document.documentElement.clientHeight * TIGHTEN_AFTER,
+      );
     check();
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
@@ -423,7 +427,8 @@ export function HeroCurtain() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
+      // className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
+      className="pointer-events-none fixed inset-x-0 top-0 h-[100dvh] z-40 overflow-hidden"
     >
       <CurtainHalf side="left" pulled={opened} tight={opened && tight} />
       <CurtainHalf side="right" pulled={opened} tight={opened && tight} />

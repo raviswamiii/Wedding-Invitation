@@ -24,8 +24,8 @@ export const wedding: WeddingData = {
   },
 
   couple: {
-    partnerOne: { firstName: "Meera", fullName: "Meera Kapoor" },
-    partnerTwo: { firstName: "Aarav", fullName: "Aarav Malhotra" },
+    partnerOne: { firstName: "Radhika", fullName: "Radhika Singh" },
+    partnerTwo: { firstName: "Vishal", fullName: "Vishal Saini" },
     hashtag: "#MeeraWedsAarav",
   },
 
