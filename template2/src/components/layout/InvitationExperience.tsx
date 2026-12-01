@@ -1,51 +1,58 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { RingBoxOpening } from "@/components/sections/RingBoxOpening";
+import { InvitationCover } from "@/components/layout/InvitationCover";
 
 export function InvitationExperience({ children }: { children: ReactNode }) {
-  const [dismissed, setDismissed] = useState(false);
-  const pageRef = useRef<HTMLDivElement>(null);
+  const [opened, setOpened] = useState(false);
+  const timerRef = useRef<number | null>(null);
   const previousOverflow = useRef<string | null>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.add("motion-ready");
-    return () => document.documentElement.classList.remove("motion-ready");
-  }, []);
+    if (opened) document.body.classList.add("invitation-is-open");
+    else document.body.classList.remove("invitation-is-open");
+    return () => {
+      document.documentElement.classList.remove("motion-ready");
+      document.body.classList.remove("invitation-is-open");
+    };
+  }, [opened]);
 
   useEffect(() => {
-    if (!dismissed) {
+    if (!opened) return;
+    window.requestAnimationFrame(() => pageRef.current?.querySelector<HTMLElement>("#main")?.focus());
+  }, [opened]);
+
+  useEffect(() => {
+    if (!opened) {
       previousOverflow.current = document.body.style.overflow;
       document.body.style.overflow = "hidden";
-      return;
+      return () => {
+        if (previousOverflow.current !== null) {
+          document.body.style.overflow = previousOverflow.current;
+          previousOverflow.current = null;
+        }
+      };
     }
-    if (previousOverflow.current !== null) {
-      document.body.style.overflow = previousOverflow.current;
-      previousOverflow.current = null;
-      window.requestAnimationFrame(() => {
-        pageRef.current?.querySelector<HTMLElement>("#main")?.focus();
-      });
-    }
-  }, [dismissed]);
+    return undefined;
+  }, [opened]);
 
-  useEffect(
-    () => () => {
-      if (previousOverflow.current !== null)
-        document.body.style.overflow = previousOverflow.current;
-    },
-    [],
-  );
+  useEffect(() => () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+  }, []);
 
-  const completeOpening = useCallback(() => setDismissed(true), []);
+  const beginOpening = useCallback(() => {
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 1900;
+    timerRef.current = window.setTimeout(() => setOpened(true), duration);
+  }, []);
 
   return (
     <>
-      <div ref={pageRef} aria-hidden={!dismissed} inert={!dismissed}>
+      <div ref={pageRef} className={`invitation-page${opened ? " is-visible" : ""}`} aria-hidden={!opened} inert={!opened}>
         {children}
       </div>
-      {!dismissed ? (
-        <RingBoxOpening onComplete={completeOpening} />
-      ) : null}
+      {!opened && <InvitationCover onOpen={beginOpening} />}
     </>
   );
 }

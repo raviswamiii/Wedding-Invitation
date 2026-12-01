@@ -30,27 +30,30 @@ export function CountdownSection() {
 
   return (
     <section className="countdown-section" id="countdown" aria-labelledby="countdown-title">
-      <div className="countdown-paper paper-texture">
-        <Reveal>
-          <p className="eyebrow">A date to keep</p>
-          <h2 id="countdown-title">Counting down</h2>
-          <p className="section-intro">{formatFullDate(wedding.weddingDate, wedding.locale, wedding.timeZone)}</p>
-        </Reveal>
-        {now !== null && now >= target ? (
-          <p className="countdown-complete" role="status">Today is the day</p>
-        ) : (
-          <div className="countdown-grid" role="timer" aria-live="off" aria-label="Time until the wedding">
-            {units.map((unit, index) => (
-              <Reveal key={unit.label} delay={index * 0.07} className="countdown-reveal">
-                <div className="countdown-unit">
-                  <span className="countdown-value">{now === null ? "—" : unit.label === "Days" ? unit.value : String(unit.value).padStart(2, "0")}</span>
-                  <span className="countdown-label">{unit.label}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        )}
-        <p className="countdown-place">{wedding.venue.name} <span>·</span> {venueLocation(wedding.venue)}</p>
+      <div className="mosaic-frame">
+        <div className="countdown-paper paper-texture">
+          <Reveal>
+            <p className="eyebrow">A date to keep</p>
+            <h2 id="countdown-title">Counting down</h2>
+            <p className="section-intro">{formatFullDate(wedding.weddingDate, wedding.locale, wedding.timeZone)}</p>
+          </Reveal>
+          {now !== null && now >= target ? (
+            <p className="countdown-complete" role="status">Today is the day</p>
+          ) : (
+            <div className="countdown-grid" role="timer" aria-live="off" aria-label="Time until the wedding">
+              {units.map((unit, index) => (
+                <Reveal key={unit.label} delay={index * 0.07} className="countdown-reveal">
+                  <div className="countdown-unit">
+                    <span className="countdown-value">{now === null ? "—" : unit.label === "Days" ? unit.value : String(unit.value).padStart(2, "0")}</span>
+                    <span className="countdown-label">{unit.label}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          )}
+          <p className="countdown-place">{wedding.venue.name}<span>·</span>{venueLocation(wedding.venue)}</p>
+          <span className="countdown-flower" aria-hidden="true">✿</span>
+        </div>
       </div>
     </section>
   );

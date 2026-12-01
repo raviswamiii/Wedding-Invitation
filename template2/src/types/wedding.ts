@@ -5,7 +5,7 @@ export interface Couple {
 
 export interface Celebration {
   id: string;
-  /** `null` means use the canonical weddingDate in WeddingData. */
+  /** `null` uses the canonical weddingDate from WeddingData. */
   date: string | null;
   title: string;
   description: string;
@@ -26,9 +26,17 @@ export interface WeddingData {
   locale: string;
   timeZone: string;
   weddingDate: string;
+  images: {
+    coast: string;
+    coastDescription: string;
+    flower: string;
+    flowerDescription: string;
+  };
   invitation: {
     introduction: string;
     closingMessage: string;
+    coverHint: string;
+    ceremonyLine: string;
   };
   story: {
     heading: string;
@@ -36,4 +44,28 @@ export interface WeddingData {
   };
   venue: Venue;
   events: Celebration[];
+  dressCode: {
+    title: string;
+    description: string;
+    notes: string[];
+  };
+  stays: Array<{
+    name: string;
+    type: string;
+    details: string;
+    location: string;
+    link: string;
+  }>;
+  gift: {
+    message: string;
+    bankName: string;
+    accountNumber: string;
+    routing: string;
+  };
+  rsvp: {
+    email: string;
+    deadline: string;
+    events: string[];
+    note: string;
+  };
 }
