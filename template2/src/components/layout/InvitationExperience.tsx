@@ -3,9 +3,12 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { InvitationCover } from "@/components/layout/InvitationCover";
 
+/**
+ * Keeps the main Hero & invitation mounted and visible behind the full-screen envelope cover
+ * (while scroll-locked and inert) so the Hero is revealed directly as the envelope opens.
+ */
 export function InvitationExperience({ children }: { children: ReactNode }) {
   const [opened, setOpened] = useState(false);
-  const timerRef = useRef<number | null>(null);
   const previousOverflow = useRef<string | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -21,7 +24,9 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!opened) return;
-    window.requestAnimationFrame(() => pageRef.current?.querySelector<HTMLElement>("#main")?.focus());
+    window.requestAnimationFrame(() =>
+      pageRef.current?.querySelector<HTMLElement>("#main")?.focus(),
+    );
   }, [opened]);
 
   useEffect(() => {
@@ -38,21 +43,21 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
     return undefined;
   }, [opened]);
 
-  useEffect(() => () => {
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-  }, []);
-
-  const beginOpening = useCallback(() => {
-    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 1850;
-    timerRef.current = window.setTimeout(() => setOpened(true), duration);
+  const handleOpened = useCallback(() => {
+    setOpened(true);
   }, []);
 
   return (
     <>
-      <div ref={pageRef} className={`invitation-page${opened ? " is-visible" : ""}`} aria-hidden={!opened} inert={!opened}>
+      <div
+        ref={pageRef}
+        className={`invitation-page${opened ? " is-open" : ""}`}
+        aria-hidden={!opened}
+        inert={!opened}
+      >
         {children}
       </div>
-      {!opened && <InvitationCover onOpen={beginOpening} />}
+      {!opened && <InvitationCover onOpened={handleOpened} />}
     </>
   );
 }

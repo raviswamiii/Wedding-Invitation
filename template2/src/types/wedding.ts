@@ -78,6 +78,11 @@ export interface WeddingData {
     oliveBranch: ImageAsset;
     tileMosaic: ImageAsset;
     satinBow: ImageAsset;
+    bowLoopLeft: ImageAsset;
+    bowLoopRight: ImageAsset;
+    bowTailLeft: ImageAsset;
+    bowTailRight: ImageAsset;
+    bowKnot: ImageAsset;
   };
   opening: {
     /** Small line on the folded card peeking out of the envelope. */

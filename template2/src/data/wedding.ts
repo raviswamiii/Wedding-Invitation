@@ -135,12 +135,42 @@ export const wedding: WeddingData = {
       width: 900,
       height: 640,
     },
+    bowLoopLeft: {
+      src: "/images/wedding/bow-loop-left.webp",
+      alt: "",
+      width: 380,
+      height: 260,
+    },
+    bowLoopRight: {
+      src: "/images/wedding/bow-loop-right.webp",
+      alt: "",
+      width: 380,
+      height: 260,
+    },
+    bowTailLeft: {
+      src: "/images/wedding/bow-tail-left.webp",
+      alt: "",
+      width: 260,
+      height: 380,
+    },
+    bowTailRight: {
+      src: "/images/wedding/bow-tail-right.webp",
+      alt: "",
+      width: 260,
+      height: 380,
+    },
+    bowKnot: {
+      src: "/images/wedding/bow-knot.webp",
+      alt: "",
+      width: 120,
+      height: 120,
+    },
   },
 
   opening: {
     eyebrow: "You are invited",
-    tapLabel: "Tap the ribbon to open",
-    openLabel: "Open the wedding invitation",
+    tapLabel: "Tap the ribbon to untie",
+    openLabel: "Untie the ribbon and open the wedding invitation",
   },
 
   hero: {
