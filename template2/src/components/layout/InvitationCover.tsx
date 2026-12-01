@@ -6,13 +6,14 @@ import { wedding } from "@/data/wedding";
 
 type CoverPhase = "idle" | "untying" | "opening";
 
-const UNTYING_MS = 1200;
-const OPENING_MS = 1100;
+const UNTYING_MS = 2000;
+const OPENING_MS = 2400;
 
 /**
- * Full-screen layered cotton-paper envelope tied vertically with a silk satin ribbon & 5-part bow.
- * Clicking the vertical ribbon unties the bow visibly first; once untied, the top flap lifts up
- * and the bottom pocket slides completely down to unveil the Hero section beneath.
+ * Full-screen cotton-paper envelope:
+ * - Top V-shaped flap that hinges and lifts upward in 3D when opened.
+ * - Bottom M-shaped pocket (high outer shoulders, deep central V-throat) that slides down.
+ * - Vertically aligned silk satin ribbon & multi-part bow that unties visibly before opening.
  */
 export function InvitationCover({ onOpened }: { onOpened: () => void }) {
   const [phase, setPhase] = useState<CoverPhase>("idle");
@@ -57,62 +58,48 @@ export function InvitationCover({ onOpened }: { onOpened: () => void }) {
       aria-modal="true"
       aria-label={opening.openLabel}
     >
-      {/* Bottom Envelope Part: coastal pocket + left floral wing + right & bottom folds */}
+      {/* Bottom M-Shaped Envelope Pocket: thick textured cream cardstock wings & fold */}
       <div className="cover-bottom-part" aria-hidden="true">
-        <div className="cover-pocket-coast">
-          <Image
-            src={images.coastalVilla.src}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-          />
-          <div className="cover-pocket-coast__grain" />
-        </div>
+        <div className="cover-bottom-m-shell">
+          <div className="cover-bottom-base" />
 
-        <div className="cover-wing cover-wing--left">
-          <div className="cover-wing__paper" />
-          <Image
-            src={images.florals.src}
-            alt=""
-            width={images.florals.width}
-            height={images.florals.height}
-            priority
-            className="cover-wing__florals"
-          />
-        </div>
+          <div className="cover-wing cover-wing--left">
+            <div className="cover-wing__paper" />
+          </div>
 
-        <div className="cover-wing cover-wing--right">
-          <div className="cover-wing__paper" />
-        </div>
+          <div className="cover-wing cover-wing--right">
+            <div className="cover-wing__paper" />
+          </div>
 
-        <div className="cover-bottom-fold">
-          <div className="cover-bottom-fold__paper" />
+          <div className="cover-bottom-fold">
+            <div className="cover-bottom-fold__paper" />
+          </div>
         </div>
       </div>
 
-      {/* Top Envelope Flap: full-width textured cream cardstock + olive canopy + scalloped cut edge */}
+      {/* Top V-Shaped Envelope Flap: lifts in 3D from top hinge */}
       <div className="cover-top-part" aria-hidden="true">
-        <div className="cover-top-flap">
-          <div className="cover-top-flap__paper" />
-          <Image
-            src={images.oliveBranch.src}
-            alt=""
-            width={images.oliveBranch.width}
-            height={images.oliveBranch.height}
-            priority
-            className="cover-top-flap__olive"
-          />
-          <Image
-            src={images.floralCluster.src}
-            alt=""
-            width={images.floralCluster.width}
-            height={images.floralCluster.height}
-            priority
-            className="cover-top-flap__florals"
-          />
+        <div className="cover-top-v-shell">
+          <div className="cover-top-flap">
+            <div className="cover-top-flap__paper" />
+            <Image
+              src={images.oliveBranch.src}
+              alt=""
+              width={images.oliveBranch.width}
+              height={images.oliveBranch.height}
+              priority
+              className="cover-top-flap__olive"
+            />
+            <Image
+              src={images.floralCluster.src}
+              alt=""
+              width={images.floralCluster.width}
+              height={images.floralCluster.height}
+              priority
+              className="cover-top-flap__florals"
+            />
+          </div>
         </div>
-        <div className="cover-top-scallop" />
       </div>
 
       {/* Vertically Aligned Silk Satin Ribbon & Multi-Part 3D Bow */}
