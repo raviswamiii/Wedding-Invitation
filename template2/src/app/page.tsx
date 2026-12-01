@@ -11,11 +11,6 @@ import { wedding } from "@/data/wedding";
 const OPENING_ASSETS = [
   "/images/wedding/paper-seamless.webp",
   "/images/satin-texture.webp",
-  wedding.images.bowLoopLeft.src,
-  wedding.images.bowLoopRight.src,
-  wedding.images.bowTailLeft.src,
-  wedding.images.bowTailRight.src,
-  wedding.images.bowKnot.src,
   wedding.images.oliveBranch.src,
 ];
 
