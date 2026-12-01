@@ -1,11 +1,11 @@
 import type { WeddingData } from "@/types/wedding";
 
 const couple = {
-  partnerOne: { firstName: "Radhikas", lastName: "Singh" },
-  partnerTwo: { firstName: "Vishalm", lastName: "Saini" },
+  partnerOne: { firstName: "Radhika", lastName: "Singh" },
+  partnerTwo: { firstName: "Vishal", lastName: "Saini" },
 };
 
-const weddingDate = "2028-03-14T16:30:00+05:30";
+const weddingDate = "2027-02-13T16:30:00+05:30";
 const location = "Jaipur, Rajasthan";
 const weddingTimeZone = "Asia/Kolkata";
 const weddingLocale = "en-IN";
@@ -32,7 +32,7 @@ const formattedWeddingDate = new Intl.DateTimeFormat(weddingLocale, {
 }).format(new Date(weddingDate));
 const mainVenue = {
   name: "Jharokha Palace",
-  address: "Amer Fort Road, Jaipu, Rajasthans 302028",
+  address: "Amer Fort Road, Jaipur, Rajasthan 302028",
   mapQuery: "Amer Fort Road, Jaipur",
 };
 const mainVenueReception = {
@@ -55,7 +55,7 @@ const mainVenueReception = {
 
 export const wedding: WeddingData = {
   site: {
-    url: "https://wedding-invitation-t1.vercel.app",
+    url: "https://example.com",
     title: `${coupleNames} — Wedding Invitation`,
     description: `${coupleNames} invite you to celebrate their wedding in ${location}, ${formattedWeddingDate}.`,
     language: "en",
