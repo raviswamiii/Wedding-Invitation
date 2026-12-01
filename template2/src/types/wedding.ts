@@ -1,71 +1,127 @@
-export interface Couple {
-  partnerOne: string;
-  partnerTwo: string;
+/** An image stored in the /public folder. */
+export interface ImageAsset {
+  /** Path from /public, for example "/images/wedding/hero-coastal-villa.webp". */
+  src: string;
+  /** Description for screen readers. Use "" for decorative images. */
+  alt: string;
+  /** Natural width of the file in pixels. */
+  width: number;
+  /** Natural height of the file in pixels. */
+  height: number;
 }
 
-export interface Celebration {
-  id: string;
-  /** `null` uses the canonical weddingDate from WeddingData. */
-  date: string | null;
-  title: string;
-  description: string;
-  marker: string;
-  day: "before" | "wedding" | "after";
+export interface Partner {
+  firstName: string;
+  lastName: string;
 }
 
 export interface Venue {
   name: string;
-  locality: string;
-  region: string;
-  country: string;
-  travelNotes: string[];
+  address: string;
+  /** What Google Maps should search for, usually the venue name plus the city. */
+  mapQuery: string;
 }
 
-export interface WeddingData {
-  couple: Couple;
-  locale: string;
-  timeZone: string;
-  weddingDate: string;
-  images: {
-    coast: string;
-    coastDescription: string;
-    flower: string;
-    flowerDescription: string;
-  };
-  invitation: {
-    introduction: string;
-    closingMessage: string;
-    coverHint: string;
-    ceremonyLine: string;
-  };
-  story: {
-    heading: string;
-    paragraphs: string[];
-  };
+export interface WeddingEvent {
+  /** Short unique id with no spaces, for example "ceremony". */
+  id: string;
+  name: string;
+  tagline: string;
+  /** ISO 8601 date and time with the local numeric UTC offset. */
+  start: string;
+  end: string;
   venue: Venue;
-  events: Celebration[];
-  dressCode: {
+  description: string;
+}
+
+/** Credit line for an artwork, photo, or texture. */
+export interface Credit {
+  what: string;
+  title: string;
+  author: string;
+  license: string;
+  url: string;
+}
+
+export type SectionId = "home" | "countdown" | "events" | "venue" | "closing";
+
+export interface WeddingData {
+  site: {
+    /** Final website address. Used for link previews on WhatsApp and social apps. */
+    url: string;
     title: string;
     description: string;
+    /** HTML language code, for example "en". */
+    language: string;
+    /** Locale for dates, for example "en-GB". */
+    locale: string;
+    /** Time zone for every date on the site, for example "Europe/Rome". */
+    timeZone: string;
+  };
+  couple: {
+    partnerOne: Partner;
+    partnerTwo: Partner;
+    hashtag: string;
+  };
+  /** Main wedding moment, shown in the hero. */
+  weddingDate: string;
+  /** City and region shown on the invitation card. */
+  location: string;
+  images: {
+    skyOlives: ImageAsset;
+    coastalVilla: ImageAsset;
+    coastalPanorama: ImageAsset;
+    villaEmblem: ImageAsset;
+    fountain: ImageAsset;
+    florals: ImageAsset;
+    floralCluster: ImageAsset;
+    oliveBranch: ImageAsset;
+    tileMosaic: ImageAsset;
+    satinBow: ImageAsset;
+  };
+  opening: {
+    /** Small line on the folded card peeking out of the envelope. */
+    eyebrow: string;
+    /** Text prompt below the ribbon bow. */
+    tapLabel: string;
+    /** Accessible button label. */
+    openLabel: string;
+  };
+  hero: {
+    preface: string;
+    invite: string;
+    scrollLabel: string;
+  };
+  countdown: {
+    eyebrow: string;
+    title: string;
+    /** Labels beside or beneath each unit. */
+    units: { days: string; hours: string; minutes: string; seconds: string };
+    /** Shown instead of the numbers once the wedding has begun. */
+    doneLabel: string;
+  };
+  events: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    whenLabel: string;
+    whereLabel: string;
+    mapLabel: string;
+    items: WeddingEvent[];
+  };
+  venue: {
+    eyebrow: string;
+    venue: Venue;
+    gettingThereLabel: string;
     notes: string[];
+    hostingLabel: string;
+    mapLabel: string;
   };
-  stays: Array<{
-    name: string;
-    type: string;
-    details: string;
-    location: string;
-    link: string;
-  }>;
-  gift: {
+  closing: {
+    eyebrow: string;
+    title: string;
     message: string;
-    bankName: string;
-    accountNumber: string;
-    routing: string;
+    backToTopLabel: string;
   };
-  rsvp: {
-    email: string;
-    deadline: string;
-    events: string[];
-    note: string;
-  };
+  credits: Credit[];
 }

@@ -1,33 +1,107 @@
 import Image from "next/image";
+import { ScallopedCard } from "@/components/ui/ThickCard";
 import { wedding } from "@/data/wedding";
-import { coupleName, formatFullDate, venueLocation } from "@/lib/wedding";
+import { coupleInitials, dateParts, formatTime } from "@/utils/date";
 
+/**
+ * Full-bleed Mediterranean watercolour scene (olive canopy above, coastal village & stone estate below)
+ * framing a thick die-cut scalloped cream cardstock invitation.
+ */
 export function HeroSection() {
-  const { partnerOne, partnerTwo } = wedding.couple;
+  const { couple, hero, images, location, site, venue, weddingDate } = wedding;
+  const [initialOne, initialTwo] = coupleInitials(
+    couple.partnerOne,
+    couple.partnerTwo,
+  );
+  const date = dateParts(weddingDate, site);
+  const ceremonyTime = formatTime(weddingDate, site);
 
   return (
-    <section className="hero-section paper-texture" id="home" aria-labelledby="hero-title">
-      <div className="hero-scene" aria-hidden="true">
-        <Image src={wedding.images.coast} alt="" fill priority sizes="100vw" className="hero-scene__photo" />
-        <span className="hero-scene__veil" />
+    <section
+      className="hero-section"
+      id="home"
+      aria-labelledby="hero-couple-names"
+    >
+      <div className="hero-coast-layer" aria-hidden="true">
+        <Image
+          src={images.coastalVilla.src}
+          alt={images.coastalVilla.alt}
+          fill
+          priority
+          sizes="100vw"
+        />
       </div>
-      <div className="hero-ornament hero-ornament--top" aria-hidden="true"><Image src={wedding.images.flower} alt="" fill sizes="180px" /></div>
-      <div className="hero-ornament hero-ornament--bottom" aria-hidden="true"><Image src={wedding.images.flower} alt="" fill sizes="220px" /></div>
-      <div className="hero-content">
-        <div className="hero-seal" aria-hidden="true">{wedding.couple.partnerOne[0]} <span>&</span> {wedding.couple.partnerTwo[0]}</div>
-        <p className="eyebrow hero-eyebrow">Together with our families</p>
-        <h1 id="hero-title" className="hero-title">
-          <span>{partnerOne}</span><span className="hero-ampersand" aria-hidden="true">&</span><span>{partnerTwo}</span>
-        </h1>
-        <p className="hero-message">{wedding.invitation.introduction}</p>
-        <div className="hero-divider" aria-hidden="true"><span />✦<span /></div>
-        <div className="hero-date-block">
-          <time dateTime={wedding.weddingDate}>{formatFullDate(wedding.weddingDate, wedding.locale, wedding.timeZone)}</time>
-          <span>{venueLocation(wedding.venue)}</span>
-        </div>
-        <a className="hero-scroll" href="#countdown">Scroll to explore <span aria-hidden="true">↓</span></a>
+
+      <div className="hero-sky-layer" aria-hidden="true">
+        <Image
+          src={images.skyOlives.src}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+        />
       </div>
-      <span className="hero-caption" aria-hidden="true">{coupleName(wedding.couple)}</span>
+
+      <div className="hero-atmosphere" aria-hidden="true" />
+
+      <div className="hero-card-outer">
+        <ScallopedCard>
+          <div className="hero-card-inner">
+            <div className="hero-crest" aria-hidden="true">
+              <Image
+                src={images.oliveBranch.src}
+                alt=""
+                width={images.oliveBranch.width}
+                height={images.oliveBranch.height}
+                className="hero-crest__olive"
+              />
+              <span className="hero-crest__monogram">
+                {initialOne} &amp; {initialTwo}
+              </span>
+            </div>
+
+            <p className="hero-preface">{hero.preface}</p>
+
+            <h1 id="hero-couple-names" className="hero-names">
+              <span>{couple.partnerOne.firstName}</span>
+              <span className="hero-names__amp" aria-hidden="true">
+                &amp;
+              </span>
+              <span>{couple.partnerTwo.firstName}</span>
+            </h1>
+
+            <p className="hero-invite-line">{hero.invite}</p>
+
+            <div className="hero-date-matrix">
+              <span className="hero-date-side">{date.weekday}</span>
+              <time dateTime={weddingDate} className="hero-date-center">
+                <span className="hero-date-month">{date.month}</span>
+                <span className="hero-date-day">{date.day}</span>
+                <span className="hero-date-year">{date.year}</span>
+              </time>
+              <span className="hero-date-side">{ceremonyTime}</span>
+            </div>
+
+            <p className="hero-venue-label">
+              {venue.venue.name}
+              <span className="hero-venue-sub">{location}</span>
+            </p>
+
+            <Image
+              src={images.villaEmblem.src}
+              alt=""
+              width={images.villaEmblem.width}
+              height={images.villaEmblem.height}
+              aria-hidden="true"
+              className="hero-villa-emblem"
+            />
+
+            <a className="hero-scroll-link" href="#countdown">
+              {hero.scrollLabel}
+            </a>
+          </div>
+        </ScallopedCard>
+      </div>
     </section>
   );
 }

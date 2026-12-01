@@ -1,23 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { wedding } from "@/data/wedding";
-import { formatFullDate, venueLocation } from "@/lib/wedding";
+import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScallopedCard } from "@/components/ui/ThickCard";
+import { wedding } from "@/data/wedding";
+import { formatLongDate } from "@/utils/date";
 
-function timeLeft(target: number, now: number) {
-  const seconds = Math.max(0, Math.floor((target - now) / 1000));
-  return [
-    { label: "Days", value: Math.floor(seconds / 86400) },
-    { label: "Hours", value: Math.floor((seconds % 86400) / 3600) },
-    { label: "Minutes", value: Math.floor((seconds % 3600) / 60) },
-    { label: "Seconds", value: seconds % 60 },
-  ];
+function computeRemaining(targetMs: number, nowMs: number) {
+  const totalSeconds = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
 }
 
+/**
+ * Live countdown framed inside a hand-painted blue-and-white tile mosaic border,
+ * lush watercolour floral clusters on both flanks, and a thick scalloped cream card.
+ */
 export function CountdownSection() {
+  const { countdown, images, location, site, venue, weddingDate } = wedding;
   const [now, setNow] = useState<number | null>(null);
-  const target = new Date(wedding.weddingDate).getTime();
+  const targetMs = new Date(weddingDate).getTime();
 
   useEffect(() => {
     const tick = () => setNow(Date.now());
@@ -26,33 +33,83 @@ export function CountdownSection() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const units = timeLeft(target, now ?? target);
+  const remaining = computeRemaining(targetMs, now ?? targetMs);
+  const units = [
+    { key: "days", label: countdown.units.days, value: remaining.days },
+    { key: "hours", label: countdown.units.hours, value: remaining.hours },
+    { key: "minutes", label: countdown.units.minutes, value: remaining.minutes },
+    { key: "seconds", label: countdown.units.seconds, value: remaining.seconds },
+  ];
+
+  const city = location.split(",")[0].trim();
 
   return (
-    <section className="countdown-section" id="countdown" aria-labelledby="countdown-title">
-      <div className="mosaic-frame">
-        <div className="countdown-paper paper-texture">
-          <Reveal>
-            <p className="eyebrow">A date to keep</p>
-            <h2 id="countdown-title">Counting down</h2>
-            <p className="section-intro">{formatFullDate(wedding.weddingDate, wedding.locale, wedding.timeZone)}</p>
-          </Reveal>
-          {now !== null && now >= target ? (
-            <p className="countdown-complete" role="status">Today is the day</p>
-          ) : (
-            <div className="countdown-grid" role="timer" aria-live="off" aria-label="Time until the wedding">
-              {units.map((unit, index) => (
-                <Reveal key={unit.label} delay={index * 0.07} className="countdown-reveal">
-                  <div className="countdown-unit">
-                    <span className="countdown-value">{now === null ? "—" : unit.label === "Days" ? unit.value : String(unit.value).padStart(2, "0")}</span>
-                    <span className="countdown-label">{unit.label}</span>
-                  </div>
-                </Reveal>
-              ))}
+    <section
+      className="countdown-section paper-surface"
+      id="countdown"
+      aria-labelledby="countdown-title"
+    >
+      <div className="countdown-stage">
+        <Image
+          src={images.florals.src}
+          alt=""
+          width={images.florals.width}
+          height={images.florals.height}
+          aria-hidden="true"
+          className="countdown-florals-left"
+        />
+        <Image
+          src={images.florals.src}
+          alt=""
+          width={images.florals.width}
+          height={images.florals.height}
+          aria-hidden="true"
+          className="countdown-florals-right"
+        />
+
+        <div className="countdown-mosaic-frame">
+          <ScallopedCard>
+            <div className="countdown-card-inner">
+              <Reveal>
+                <h2 id="countdown-title" className="countdown-title">
+                  {countdown.title}
+                </h2>
+                <p className="eyebrow-caps countdown-date-eyebrow">
+                  {countdown.eyebrow}
+                </p>
+              </Reveal>
+
+              {now !== null && now >= targetMs ? (
+                <p className="countdown-done" role="status">
+                  {countdown.doneLabel}
+                </p>
+              ) : (
+                <div
+                  className="countdown-stack"
+                  role="timer"
+                  aria-live="off"
+                  aria-label={countdown.title}
+                >
+                  {units.map((unit) => (
+                    <div key={unit.key} className="countdown-row">
+                      <span className="countdown-number">
+                        {now === null
+                          ? "—"
+                          : unit.key === "days"
+                            ? unit.value
+                            : String(unit.value).padStart(2, "0")}
+                      </span>
+                      <span className="countdown-unit-label">{unit.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <p className="countdown-footer-meta">
+                {formatLongDate(weddingDate, site)} · {venue.venue.name}, {city}
+              </p>
             </div>
-          )}
-          <p className="countdown-place">{wedding.venue.name}<span>·</span>{venueLocation(wedding.venue)}</p>
-          <span className="countdown-flower" aria-hidden="true">✿</span>
+          </ScallopedCard>
         </div>
       </div>
     </section>

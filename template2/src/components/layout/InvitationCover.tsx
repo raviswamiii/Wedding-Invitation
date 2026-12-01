@@ -3,12 +3,22 @@
 import { useState } from "react";
 import Image from "next/image";
 import { wedding } from "@/data/wedding";
-import { coupleName, formatFullDate, venueLocation } from "@/lib/wedding";
+import { coupleDisplayNames, formatLongDate } from "@/utils/date";
 
+/**
+ * Tactile diagonal cotton-paper envelope tied with a silk satin ribbon & bow.
+ * On tap, the bow unties, the scalloped flap folds open in 3D, and the envelope glides away
+ * to reveal the thick scalloped invitation card beneath.
+ */
 export function InvitationCover({ onOpen }: { onOpen: () => void }) {
   const [opening, setOpening] = useState(false);
+  const names = coupleDisplayNames(
+    wedding.couple.partnerOne,
+    wedding.couple.partnerTwo,
+  );
+  const formattedDate = formatLongDate(wedding.weddingDate, wedding.site);
 
-  function open() {
+  function handleOpen() {
     if (opening) return;
     setOpening(true);
     onOpen();
@@ -16,48 +26,71 @@ export function InvitationCover({ onOpen }: { onOpen: () => void }) {
 
   return (
     <div className={`invitation-cover${opening ? " is-opening" : ""}`}>
-      <div className="cover-grain" aria-hidden="true" />
-      <div className="cover-portrait" aria-hidden="true">
-        <Image src={wedding.images.coast} alt="" fill priority sizes="(max-width: 700px) 100vw, 80vw" />
-        <span className="cover-portrait__wash" />
-      </div>
-      <div className="cover-topline">
-        <span>{venueLocation(wedding.venue)}</span>
-        <span>{formatFullDate(wedding.weddingDate, wedding.locale, wedding.timeZone)}</span>
-      </div>
+      <Image
+        src={wedding.images.oliveBranch.src}
+        alt=""
+        width={wedding.images.oliveBranch.width}
+        height={wedding.images.oliveBranch.height}
+        priority
+        aria-hidden="true"
+        className="cover-backdrop-olive"
+      />
+      <Image
+        src={wedding.images.floralCluster.src}
+        alt=""
+        width={wedding.images.floralCluster.width}
+        height={wedding.images.floralCluster.height}
+        priority
+        aria-hidden="true"
+        className="cover-backdrop-florals"
+      />
 
       <div className="cover-envelope-stage">
-        <div className="cover-letter">
-          <p className="cover-letter__eyebrow">A celebration by the sea</p>
-          <p className="cover-letter__names">{coupleName(wedding.couple)}</p>
-          <span className="cover-letter__rule" aria-hidden="true">✦</span>
-          <p className="cover-letter__date">{formatFullDate(wedding.weddingDate, wedding.locale, wedding.timeZone)}</p>
+        {/* Thick card nestled inside the envelope, rising gently as the flap opens */}
+        <div className="cover-inner-card" aria-hidden="true">
+          <p className="eyebrow-caps">{wedding.opening.eyebrow}</p>
+          <p className="cover-inner-card__names">{names}</p>
+          <p className="cover-inner-card__meta">{formattedDate}</p>
         </div>
-        <div className="cover-envelope" aria-hidden="true">
-          <div className="cover-envelope__back" />
-          <div className="cover-envelope__card">
-            <span className="cover-envelope__monogram">{wedding.couple.partnerOne[0]} <i>×</i> {wedding.couple.partnerTwo[0]}</span>
+
+        <div className="cover-envelope-shell" aria-hidden="true">
+          <div className="cover-envelope-pocket">
+            <div className="cover-envelope-liner">
+              <Image
+                src={wedding.images.coastalVilla.src}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 640px) 92vw, 460px"
+              />
+            </div>
+            <div className="cover-pocket-fold" />
           </div>
-          <div className="cover-envelope__flap" />
-          <div className="cover-envelope__front" />
-          <div className="cover-ribbon cover-ribbon--horizontal" />
-          <div className="cover-ribbon cover-ribbon--vertical" />
-          <div className="cover-bow">
-            <span className="cover-bow__loop cover-bow__loop--left" />
-            <span className="cover-bow__loop cover-bow__loop--right" />
-            <span className="cover-bow__tail cover-bow__tail--left" />
-            <span className="cover-bow__tail cover-bow__tail--right" />
-            <span className="cover-bow__knot" />
+
+          <div className="cover-flap-pivot">
+            <div className="cover-flap-paper" />
+          </div>
+
+          <div className="cover-satin-band" />
+          <div className="cover-satin-bow">
+            <Image
+              src={wedding.images.satinBow.src}
+              alt=""
+              width={wedding.images.satinBow.width}
+              height={wedding.images.satinBow.height}
+              priority
+            />
           </div>
         </div>
-        <button className="cover-open-button" type="button" onClick={open} aria-label={wedding.invitation.coverHint}>
-          <span className="cover-open-button__ring" aria-hidden="true">↗</span>
-          <span>{wedding.invitation.coverHint}</span>
+
+        <button
+          type="button"
+          className="cover-open-trigger"
+          onClick={handleOpen}
+          aria-label={wedding.opening.openLabel}
+        >
+          <span className="cover-tap-pill">{wedding.opening.tapLabel}</span>
         </button>
-      </div>
-      <div className="cover-bottomline">
-        <span>Kindly join us</span>
-        <span>{wedding.venue.name}</span>
       </div>
     </div>
   );

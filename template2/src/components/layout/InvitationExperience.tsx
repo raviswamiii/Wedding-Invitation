@@ -43,7 +43,7 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
   }, []);
 
   const beginOpening = useCallback(() => {
-    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 1900;
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 1850;
     timerRef.current = window.setTimeout(() => setOpened(true), duration);
   }, []);
 

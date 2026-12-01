@@ -1,109 +1,260 @@
 import type { WeddingData } from "@/types/wedding";
 
-/** All invitation and client-specific content lives here. Update one value here. */
+const couple = {
+  partnerOne: { firstName: "Diana", lastName: "Moretti" },
+  partnerTwo: { firstName: "Richard", lastName: "Laurent" },
+};
+
+const weddingDate = "2027-07-27T17:00:00+02:00";
+const location = "Deià, Mallorca";
+const weddingTimeZone = "Europe/Madrid";
+const weddingLocale = "en-GB";
+const city = location.split(",")[0].trim();
+const weddingOffset = weddingDate.slice(19);
+
+const eventDateTime = (time: string, dayOffset = 0) => {
+  const [year, month, day] = weddingDate.slice(0, 10).split("-").map(Number);
+  const eventDay = new Date(Date.UTC(year, month - 1, day + dayOffset))
+    .toISOString()
+    .slice(0, 10);
+  return `${eventDay}T${time}:00${weddingOffset}`;
+};
+
+const coupleNames = `${couple.partnerOne.firstName} & ${couple.partnerTwo.firstName}`;
+
+const hashtagToken = (name: string) =>
+  name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+const weddingHashtag = `#${hashtagToken(couple.partnerOne.firstName)}And${hashtagToken(couple.partnerTwo.firstName)}`;
+const formattedWeddingDate = new Intl.DateTimeFormat(weddingLocale, {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: weddingTimeZone,
+}).format(new Date(weddingDate));
+
+const mainVenue = {
+  name: "Son Marroig",
+  address: "Carretera de Valldemossa a Deià, km 65, 07179 Deià, Mallorca",
+  mapQuery: "Son Marroig, Deià, Mallorca",
+};
+
+const terraceVenue = {
+  name: "The Marble Pavilion, Son Marroig",
+  address: mainVenue.address,
+  mapQuery: mainVenue.mapQuery,
+};
+
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  EDIT THIS FILE to change the content of the whole website.
+ * ─────────────────────────────────────────────────────────────
+ *  • Everything below is DUMMY data. Replace it with the couple's details.
+ *  • Dates: "YYYY-MM-DDTHH:mm:ss+02:00" (24-hour time with local UTC offset).
+ *  • Images live in /public/images. Change the paths to swap them,
+ *    and update `width` / `height` for new images.
+ *  • To add or remove an event, add or delete one { ... } block in `events.items`.
+ *  • If you replace any artwork or texture, update `credits` too.
+ */
+
 export const wedding: WeddingData = {
+  site: {
+    url: "https://wedding-invitation-t2.vercel.app",
+    title: `${coupleNames} — Wedding Invitation`,
+    description: `${coupleNames} invite you to celebrate their wedding at ${mainVenue.name}, ${location}, on ${formattedWeddingDate}.`,
+    language: "en",
+    locale: weddingLocale,
+    timeZone: weddingTimeZone,
+  },
+
   couple: {
-    partnerOne: "Aanya",
-    partnerTwo: "Reyansh",
+    ...couple,
+    hashtag: weddingHashtag,
   },
-  locale: "en-GB",
-  timeZone: "Europe/Rome",
-  weddingDate: "2027-09-25T16:30:00+02:00",
+
+  weddingDate,
+  location,
+
   images: {
-    coast: "/images/positano-coast.webp",
-    coastDescription: "A colourful hillside and waterfront on the Amalfi Coast",
-    flower: "/images/white-rose.webp",
-    flowerDescription: "A white rose in soft afternoon light",
+    skyOlives: {
+      src: "/images/wedding/hero-sky-olives.webp",
+      alt: "",
+      width: 1376,
+      height: 610,
+    },
+    coastalVilla: {
+      src: "/images/wedding/hero-coastal-villa.webp",
+      alt: "Watercolour painting of a Mediterranean stone estate overlooking cliffs and the sea",
+      width: 1080,
+      height: 776,
+    },
+    coastalPanorama: {
+      src: "/images/wedding/coastal-panorama.webp",
+      alt: "",
+      width: 1088,
+      height: 520,
+    },
+    villaEmblem: {
+      src: "/images/wedding/villa-emblem.webp",
+      alt: "",
+      width: 360,
+      height: 240,
+    },
+    fountain: {
+      src: "/images/wedding/celebration-fountain.webp",
+      alt: "Watercolour vignette of a stone courtyard fountain framed by roses and cypresses",
+      width: 1200,
+      height: 896,
+    },
+    florals: {
+      src: "/images/wedding/countdown-florals.webp",
+      alt: "",
+      width: 848,
+      height: 1264,
+    },
+    floralCluster: {
+      src: "/images/wedding/floral-cluster.webp",
+      alt: "",
+      width: 680,
+      height: 620,
+    },
+    oliveBranch: {
+      src: "/images/wedding/olive-branch.webp",
+      alt: "",
+      width: 526,
+      height: 520,
+    },
+    tileMosaic: {
+      src: "/images/wedding/tile-mosaic.webp",
+      alt: "",
+      width: 204,
+      height: 204,
+    },
+    satinBow: {
+      src: "/images/wedding/satin-bow.webp",
+      alt: "",
+      width: 900,
+      height: 640,
+    },
   },
-  invitation: {
-    introduction: "With our families, we invite you to share a weekend by the sea.",
-    closingMessage: "We hope the coast, the company, and the little moments stay with you.",
-    coverHint: "Pull the ribbon to open your invitation",
-    ceremonyLine: "A day for the two of us, made beautiful by all of you.",
+
+  opening: {
+    eyebrow: "You are invited",
+    tapLabel: "Tap the ribbon to open",
+    openLabel: "Open the wedding invitation",
   },
-  story: {
-    heading: "A little place, a lot of heart",
-    paragraphs: [
-      "Some of our happiest days have been spent wandering without a plan, finding a view worth stopping for, and staying a little longer than we meant to.",
-      "For our wedding, we wanted to bring our favourite people to a place that feels just like that: warm, unhurried, and close to the water.",
+
+  hero: {
+    preface: "Together with their families",
+    invite: "cordially invite you to celebrate their wedding",
+    scrollLabel: "Scroll to explore",
+  },
+
+  countdown: {
+    eyebrow: "This July twenty-seventh",
+    title: "Countdown",
+    units: {
+      days: "Days",
+      hours: "Hours",
+      minutes: "Minutes",
+      seconds: "Seconds",
+    },
+    doneLabel: "Today is the day",
+  },
+
+  events: {
+    eyebrow: "Join us by the sea",
+    title: "The Celebration",
+    subtitle: `Three sun-drenched days of toasts, music, and coastal dinners in ${city}.`,
+    whenLabel: "When",
+    whereLabel: "Where",
+    mapLabel: "View in map",
+    items: [
+      {
+        id: "welcome-aperitivo",
+        name: "Welcome Drinks",
+        tagline: "Sunset aperitivo on the terrace",
+        start: eventDateTime("18:30", -1),
+        end: eventDateTime("21:30", -1),
+        venue: {
+          name: "Mirador Terrace, Hotel Belmond La Residencia",
+          address: "Son Canals s/n, 07179 Deià, Mallorca",
+          mapQuery: "La Residencia, Deià, Mallorca",
+        },
+        description:
+          "An unhurried evening of chilled citrus spritzes, local tapas, and warm reunions above the olive groves.",
+      },
+      {
+        id: "ceremony",
+        name: "The Ceremony",
+        tagline: "Vows overlooking the sea",
+        start: weddingDate,
+        end: eventDateTime("18:15"),
+        venue: terraceVenue,
+        description:
+          "Exchange of vows beneath the white marble pavilion with panoramic views across the Mediterranean cliffs.",
+      },
+      {
+        id: "reception",
+        name: "Dinner & Dancing",
+        tagline: "Candlelit courtyard feast",
+        start: eventDateTime("18:30"),
+        end: eventDateTime("01:00", 1),
+        venue: mainVenue,
+        description:
+          "Long tables beneath olive trees, heartfelt toasts, and dancing under the summer stars until late.",
+      },
+      {
+        id: "farewell-brunch",
+        name: "Farewell Brunch",
+        tagline: "Morning coffee & sea breeze",
+        start: eventDateTime("11:00", 1),
+        end: eventDateTime("14:00", 1),
+        venue: {
+          name: "Cala Deià Seaside Terrace",
+          address: "Camí de sa Pedrissa, 07179 Deià, Mallorca",
+          mapQuery: "Cala Deià, Mallorca",
+        },
+        description:
+          "Fresh pastries, espresso, and one last afternoon swim before everyone travels onward.",
+      },
     ],
   },
+
   venue: {
-    name: "Villa San Giacomo",
-    locality: "Positano",
-    region: "Amalfi Coast",
-    country: "Italy",
-    travelNotes: [
-      "The celebrations are set across the weekend; please allow time for the coastal roads.",
-      "Comfortable shoes are a good idea on the town's steps and lanes.",
-      "Arrival and accommodation notes will be shared with the final guest details.",
+    eyebrow: "The Estate",
+    venue: mainVenue,
+    gettingThereLabel: "Getting there",
+    notes: [
+      "35 minutes by car from Palma de Mallorca Airport along the scenic Serra de Tramuntana coast",
+      "Private shuttle transfers depart Palma and Deià village hotels starting at 4:00 pm",
+      "Valet arrival at the main stone courtyard gate",
     ],
+    hostingLabel: "Celebrations here",
+    mapLabel: "View in map",
   },
-  events: [
+
+  closing: {
+    eyebrow: "With love & gratitude",
+    title: "Thank You",
+    message:
+      "For travelling across land and sea to share in the joy of our beginning.",
+    backToTopLabel: "Back to top",
+  },
+
+  credits: [
     {
-      id: "welcome-evening",
-      date: "2027-09-24T19:00:00+02:00",
-      title: "Welcome Soirée",
-      description: "A first toast together as the sun slips behind the coast.",
-      marker: "The evening before",
-      day: "before",
+      what: "Paper texture",
+      title: "Old Paper Texture",
+      author: "Wikimedia Commons",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Old_Paper_texture.jpg",
     },
     {
-      id: "ceremony",
-      date: null,
-      title: "The Ceremony",
-      description: "A heartfelt ceremony with the sea just beyond the terrace.",
-      marker: "The main moment",
-      day: "wedding",
-    },
-    {
-      id: "dinner",
-      date: "2027-09-25T19:30:00+02:00",
-      title: "Dinner & Dancing",
-      description: "A long-table dinner, a few speeches, and a very full dance floor.",
-      marker: "After the vows",
-      day: "wedding",
-    },
-    {
-      id: "farewell-brunch",
-      date: "2027-09-26T10:30:00+02:00",
-      title: "Farewell Brunch",
-      description: "One last coffee, one last view, and a slow goodbye.",
-      marker: "The morning after",
-      day: "after",
+      what: "Satin weave",
+      title: "Crepe Satin",
+      author: "Rico Cilliers / Poly Haven",
+      license: "CC0",
+      url: "https://commons.wikimedia.org/wiki/File:Primary_flat_-_Crepe_Satin_(Rico_Cilliers_and_colormass_via_Poly_Haven).webp",
     },
   ],
-  dressCode: {
-    title: "Garden formal",
-    description: "A little dressed up, a little at ease. Think flowing fabrics, soft colours, and shoes made for a garden terrace.",
-    notes: ["The ceremony is outdoors.", "The lanes are cobbled, so block heels or flats are lovely.", "We kindly suggest leaving bright white for the couple."],
-  },
-  stays: [
-    {
-      name: "Casa Angelina",
-      type: "A quiet hideaway above the sea",
-      details: "A small collection of rooms with terraces looking toward the water.",
-      location: "Praiano, Amalfi Coast",
-      link: "https://www.google.com/maps/search/?api=1&query=Casa+Angelina+Praiano",
-    },
-    {
-      name: "Hotel Poseidon",
-      type: "A garden in the heart of Positano",
-      details: "An easy base near the old town, with a pool and a shuttle to the beach.",
-      location: "Positano, Amalfi Coast",
-      link: "https://www.google.com/maps/search/?api=1&query=Hotel+Poseidon+Positano",
-    },
-  ],
-  gift: {
-    message: "Your presence is the loveliest gift. If you would like to give something more, a contribution toward our next adventure would mean so much.",
-    bankName: "Example Bank",
-    accountNumber: "0000 0000 0000 0000",
-    routing: "EXAMP000",
-  },
-  rsvp: {
-    email: "rsvp@example.com",
-    deadline: "2027-08-01T23:59:00+02:00",
-    events: ["welcome-evening", "ceremony", "dinner", "farewell-brunch"],
-    note: "Please include any dietary needs or a little note for us below.",
-  },
 };
