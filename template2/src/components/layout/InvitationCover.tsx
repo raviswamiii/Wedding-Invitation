@@ -58,22 +58,10 @@ export function InvitationCover({ onOpened }: { onOpened: () => void }) {
       aria-modal="true"
       aria-label={opening.openLabel}
     >
-      {/* Bottom M-Shaped Envelope Pocket: thick textured cream cardstock wings & fold */}
+      {/* Bottom M-Shaped Envelope Pocket: clean plain thick textured cream cardstock */}
       <div className="cover-bottom-part" aria-hidden="true">
         <div className="cover-bottom-m-shell">
           <div className="cover-bottom-base" />
-
-          <div className="cover-wing cover-wing--left">
-            <div className="cover-wing__paper" />
-          </div>
-
-          <div className="cover-wing cover-wing--right">
-            <div className="cover-wing__paper" />
-          </div>
-
-          <div className="cover-bottom-fold">
-            <div className="cover-bottom-fold__paper" />
-          </div>
         </div>
       </div>
 
@@ -156,9 +144,7 @@ export function InvitationCover({ onOpened }: { onOpened: () => void }) {
           onClick={handleUntie}
           aria-label={opening.openLabel}
           disabled={phase !== "idle"}
-        >
-          <span className="cover-tap-pill">{opening.tapLabel}</span>
-        </button>
+        />
       </div>
     </div>
   );
