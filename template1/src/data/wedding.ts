@@ -55,7 +55,7 @@ const mainVenueReception = {
 
 export const wedding: WeddingData = {
   site: {
-    url: "https://example.com",
+    url: "https://wedding-invitation-t1.vercel.app",
     title: `${coupleNames} — Wedding Invitation`,
     description: `${coupleNames} invite you to celebrate their wedding in ${location}, ${formattedWeddingDate}.`,
     language: "en",
