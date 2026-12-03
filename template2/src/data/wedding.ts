@@ -1,14 +1,14 @@
 import type { WeddingData } from "@/types/wedding";
 
 const couple = {
-  partnerOne: { firstName: "Diana", lastName: "Moretti" },
-  partnerTwo: { firstName: "Richard", lastName: "Laurent" },
+  partnerOne: { firstName: "Aditi", lastName: "Rathore" },
+  partnerTwo: { firstName: "Arjun", lastName: "Mehta" },
 };
 
-const weddingDate = "2027-07-27T17:00:00+02:00";
-const location = "Deià, Mallorca";
-const weddingTimeZone = "Europe/Madrid";
-const weddingLocale = "en-GB";
+const weddingDate = "2027-02-20T17:30:00+05:30";
+const location = "Udaipur, Rajasthan";
+const weddingTimeZone = "Asia/Kolkata";
+const weddingLocale = "en-IN";
 const city = location.split(",")[0].trim();
 const weddingOffset = weddingDate.slice(19);
 
@@ -23,8 +23,8 @@ const eventDateTime = (time: string, dayOffset = 0) => {
 const coupleNames = `${couple.partnerOne.firstName} & ${couple.partnerTwo.firstName}`;
 
 const hashtagToken = (name: string) =>
-  name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
-const weddingHashtag = `#${hashtagToken(couple.partnerOne.firstName)}And${hashtagToken(couple.partnerTwo.firstName)}`;
+  name.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+const weddingHashtag = `#${hashtagToken(couple.partnerOne.firstName)}Weds${hashtagToken(couple.partnerTwo.firstName)}`;
 const formattedWeddingDate = new Intl.DateTimeFormat(weddingLocale, {
   day: "numeric",
   month: "long",
@@ -33,13 +33,13 @@ const formattedWeddingDate = new Intl.DateTimeFormat(weddingLocale, {
 }).format(new Date(weddingDate));
 
 const mainVenue = {
-  name: "Son Marroig",
-  address: "Carretera de Valldemossa a Deià, km 65, 07179 Deià, Mallorca",
-  mapQuery: "Son Marroig, Deià, Mallorca",
+  name: "Sajjan Niwas Palace",
+  address: "Lake Pichola, Udaipur, Rajasthan 313001",
+  mapQuery: "Lake Pichola, Udaipur",
 };
 
-const terraceVenue = {
-  name: "The Marble Pavilion, Son Marroig",
+const lawnsVenue = {
+  name: "The Durbar Lawns, Sajjan Niwas Palace",
   address: mainVenue.address,
   mapQuery: mainVenue.mapQuery,
 };
@@ -49,7 +49,7 @@ const terraceVenue = {
  *  EDIT THIS FILE to change the content of the whole website.
  * ─────────────────────────────────────────────────────────────
  *  • Everything below is DUMMY data. Replace it with the couple's details.
- *  • Dates: "YYYY-MM-DDTHH:mm:ss+02:00" (24-hour time with local UTC offset).
+ *  • Dates: "YYYY-MM-DDTHH:mm:ss+05:30" (24-hour time, India offset).
  *  • Images live in /public/images. Change the paths to swap them,
  *    and update `width` / `height` for new images.
  *  • To add or remove an event, add or delete one { ... } block in `events.items`.
@@ -75,60 +75,6 @@ export const wedding: WeddingData = {
   location,
 
   images: {
-    skyOlives: {
-      src: "/images/wedding/hero-sky-olives.webp",
-      alt: "",
-      width: 1376,
-      height: 610,
-    },
-    coastalVilla: {
-      src: "/images/wedding/hero-coastal-villa.webp",
-      alt: "Watercolour painting of a Mediterranean stone estate overlooking cliffs and the sea",
-      width: 1080,
-      height: 776,
-    },
-    coastalPanorama: {
-      src: "/images/wedding/coastal-panorama.webp",
-      alt: "",
-      width: 1088,
-      height: 520,
-    },
-    villaEmblem: {
-      src: "/images/wedding/villa-emblem.webp",
-      alt: "",
-      width: 360,
-      height: 240,
-    },
-    fountain: {
-      src: "/images/wedding/celebration-fountain.webp",
-      alt: "Watercolour vignette of a stone courtyard fountain framed by roses and cypresses",
-      width: 1200,
-      height: 896,
-    },
-    florals: {
-      src: "/images/wedding/countdown-florals.webp",
-      alt: "",
-      width: 848,
-      height: 1264,
-    },
-    floralCluster: {
-      src: "/images/wedding/floral-cluster.webp",
-      alt: "",
-      width: 680,
-      height: 620,
-    },
-    oliveBranch: {
-      src: "/images/wedding/olive-branch.webp",
-      alt: "",
-      width: 526,
-      height: 520,
-    },
-    tileMosaic: {
-      src: "/images/wedding/tile-mosaic.webp",
-      alt: "",
-      width: 204,
-      height: 204,
-    },
     envelopePortrait: {
       src: "/images/opening/envelope-portrait.webp",
       alt: "",
@@ -153,6 +99,30 @@ export const wedding: WeddingData = {
       width: 2560,
       height: 1600,
     },
+    frangipani: {
+      src: "/images/sections/frangipani-spray.webp",
+      alt: "",
+      width: 823,
+      height: 770,
+    },
+    eventsArch: {
+      src: "/images/sections/events-gate.webp",
+      alt: "Painting of a palace gateway in Udaipur, with guests and an elephant arriving",
+      width: 1100,
+      height: 798,
+    },
+    venueView: {
+      src: "/images/sections/venue-lake.webp",
+      alt: "Painting of Lake Pichola seen from a palace terrace, with the island palace and hills beyond",
+      width: 1800,
+      height: 1017,
+    },
+    closingView: {
+      src: "/images/sections/closing-terrace.webp",
+      alt: "",
+      width: 1600,
+      height: 914,
+    },
   },
 
   opening: {
@@ -162,13 +132,13 @@ export const wedding: WeddingData = {
 
   hero: {
     preface: "Together with their families",
-    invite: "cordially invite you to celebrate their wedding",
+    invite: "invite you to celebrate their wedding",
     scrollLabel: "Scroll to explore",
   },
 
   countdown: {
-    eyebrow: "This July twenty-seventh",
-    title: "Countdown",
+    eyebrow: "Save the date",
+    title: "Counting down",
     units: {
       days: "Days",
       hours: "Hours",
@@ -179,85 +149,96 @@ export const wedding: WeddingData = {
   },
 
   events: {
-    eyebrow: "Join us by the sea",
-    title: "The Celebration",
-    subtitle: `Three sun-drenched days of toasts, music, and coastal dinners in ${city}.`,
+    eyebrow: "Join us",
+    title: "The Celebrations",
+    subtitle: `Three days of music, colour and joy by the lakes of ${city}.`,
     whenLabel: "When",
     whereLabel: "Where",
-    mapLabel: "View in map",
+    mapLabel: "View on map",
     items: [
       {
-        id: "welcome-aperitivo",
-        name: "Welcome Drinks",
-        tagline: "Sunset aperitivo on the terrace",
-        start: eventDateTime("18:30", -1),
-        end: eventDateTime("21:30", -1),
+        id: "mehndi",
+        name: "Mehndi",
+        tagline: "Henna & folk songs",
+        start: eventDateTime("16:00", -2),
+        end: eventDateTime("20:00", -2),
         venue: {
-          name: "Mirador Terrace, Hotel Belmond La Residencia",
-          address: "Son Canals s/n, 07179 Deià, Mallorca",
-          mapQuery: "La Residencia, Deià, Mallorca",
+          name: "The Garden Courtyard, Ambrai Haveli",
+          address: "Ambrai Ghat, Udaipur, Rajasthan 313001",
+          mapQuery: "Ambrai Ghat, Udaipur",
         },
         description:
-          "An unhurried evening of chilled citrus spritzes, local tapas, and warm reunions above the olive groves.",
+          "Intricate henna, folk songs and garlands of marigold through a golden afternoon by the water.",
       },
       {
-        id: "ceremony",
-        name: "The Ceremony",
-        tagline: "Vows overlooking the sea",
+        id: "haldi",
+        name: "Haldi",
+        tagline: "A sunny start",
+        start: eventDateTime("10:30", -1),
+        end: eventDateTime("13:30", -1),
+        venue: {
+          name: "The Sun Terrace, Sajjan Niwas Palace",
+          address: mainVenue.address,
+          mapQuery: mainVenue.mapQuery,
+        },
+        description: "Turmeric, flowers and a long lakeside brunch with family and friends.",
+      },
+      {
+        id: "sangeet",
+        name: "Sangeet",
+        tagline: "Music & dance",
+        start: eventDateTime("19:30", -1),
+        end: eventDateTime("23:30", -1),
+        venue: {
+          name: "The Lakeside Lawns, Fateh Sagar",
+          address: "Fateh Sagar Lake, Udaipur, Rajasthan 313004",
+          mapQuery: "Fateh Sagar Lake, Udaipur",
+        },
+        description: "An evening of performances, live music and dancing under the stars.",
+      },
+      {
+        id: "wedding",
+        name: "Wedding",
+        tagline: "The big day",
         start: weddingDate,
-        end: eventDateTime("18:15"),
-        venue: terraceVenue,
+        end: eventDateTime("21:00"),
+        venue: mainVenue,
         description:
-          "Exchange of vows beneath the white marble pavilion with panoramic views across the Mediterranean cliffs.",
+          "The ceremony that brings our families together, as the sun sets over Lake Pichola.",
       },
       {
         id: "reception",
-        name: "Dinner & Dancing",
-        tagline: "Candlelit courtyard feast",
-        start: eventDateTime("18:30"),
-        end: eventDateTime("01:00", 1),
-        venue: mainVenue,
-        description:
-          "Long tables beneath olive trees, heartfelt toasts, and dancing under the summer stars until late.",
-      },
-      {
-        id: "farewell-brunch",
-        name: "Farewell Brunch",
-        tagline: "Morning coffee & sea breeze",
-        start: eventDateTime("11:00", 1),
-        end: eventDateTime("14:00", 1),
-        venue: {
-          name: "Cala Deià Seaside Terrace",
-          address: "Camí de sa Pedrissa, 07179 Deià, Mallorca",
-          mapQuery: "Cala Deià, Mallorca",
-        },
-        description:
-          "Fresh pastries, espresso, and one last afternoon swim before everyone travels onward.",
+        name: "Reception",
+        tagline: "Dinner & dancing",
+        start: eventDateTime("21:30"),
+        end: eventDateTime("00:30", 1),
+        venue: lawnsVenue,
+        description: "Dinner, toasts and dancing to close the celebrations in style.",
       },
     ],
   },
 
   venue: {
-    eyebrow: "The Estate",
+    eyebrow: "Our Venue",
     venue: mainVenue,
     gettingThereLabel: "Getting there",
     notes: [
-      "35 minutes by car from Palma de Mallorca Airport along the scenic Serra de Tramuntana coast",
-      "Private shuttle transfers depart Palma and Deià village hotels starting at 4:00 pm",
-      "Valet arrival at the main stone courtyard gate",
+      "40 minutes from Maharana Pratap Airport, Udaipur",
+      "Boats to the palace jetty leave from Lal Ghat every 20 minutes",
+      "Shuttles from partner hotels in the old city every half hour",
     ],
     hostingLabel: "Celebrations here",
-    mapLabel: "View in map",
+    mapLabel: "View on map",
   },
 
   closing: {
     eyebrow: "With love & gratitude",
     title: "Thank You",
-    message:
-      "For travelling across land and sea to share in the joy of our beginning.",
+    message: "For being part of our beautiful beginning.",
     backToTopLabel: "Back to top",
   },
 
+  // Sources, kept for the record. Every painting is public domain; the paper and satin are public domain / CC0.
   credits: [
     {
       what: "Envelope painting (cropped, repainted)",
@@ -281,6 +262,27 @@ export const wedding: WeddingData = {
       url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Jagniwas_Palace,_Udaipur._%27Janr._1879%27_-_WD3252_-_British_Library.jpg",
     },
     {
+      what: "Celebrations painting (repainted)",
+      title: "Gate of the Palace, Oodipore (1879)",
+      author: "Marianne North",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_%27Gate_of_the_Palace._Oodipore._Janr._1879%27_-_WD3258_-_British_Library.jpg",
+    },
+    {
+      what: "Venue painting (repainted)",
+      title: "Jagniwas from the Palace, Udaipur (1879)",
+      author: "Marianne North",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Jagniwas_from_the_Palace,_Udaipur._%27Janr._1879%27_-_WD3256_-_British_Library.jpg",
+    },
+    {
+      what: "Thank-you painting (repainted)",
+      title: "Udaipur from the island of Jagmandir (1879)",
+      author: "Marianne North",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Udaipur_from_island_of_Jagmandir._%271st_Janr._1879%27.jpg",
+    },
+    {
       what: "Frangipani blossoms",
       title: "Flowers of Jasmine Mango or Frangipani",
       author: "Marianne North",
@@ -302,7 +304,7 @@ export const wedding: WeddingData = {
       url: "https://commons.wikimedia.org/wiki/File:Old_Paper_texture.jpg",
     },
     {
-      what: "Satin weave",
+      what: "Satin weave (ribbon)",
       title: "Crepe Satin",
       author: "Rico Cilliers / Poly Haven",
       license: "CC0",

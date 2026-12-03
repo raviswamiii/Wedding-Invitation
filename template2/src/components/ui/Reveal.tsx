@@ -2,14 +2,21 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
+/** How the element arrives: rises, grows from slightly smaller, or slides in from a side. */
+export type RevealVariant = "rise" | "zoom" | "left" | "right" | "fade";
+
+/** Shows its children with a soft entrance the first time they scroll into view. */
 export function Reveal({
   children,
   className = "",
   delay = 0,
+  variant = "rise",
 }: {
   children: ReactNode;
   className?: string;
+  /** Seconds to wait after it comes into view. */
   delay?: number;
+  variant?: RevealVariant;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -17,12 +24,10 @@ export function Reveal({
     const element = ref.current;
     if (!element) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      element.dataset.visible = "true";
-      return;
-    }
-
-    if (!("IntersectionObserver" in window)) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
       element.dataset.visible = "true";
       return;
     }
@@ -33,7 +38,7 @@ export function Reveal({
         element.dataset.visible = "true";
         observer.unobserve(element);
       },
-      { threshold: 0.16 },
+      { threshold: 0.16, rootMargin: "0px 0px -6% 0px" },
     );
 
     observer.observe(element);
@@ -45,6 +50,7 @@ export function Reveal({
       ref={ref}
       className={`reveal ${className}`.trim()}
       style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
+      data-variant={variant}
       data-visible="false"
     >
       {children}

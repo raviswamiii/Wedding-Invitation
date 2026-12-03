@@ -1,6 +1,6 @@
 /** An image stored in the /public folder. */
 export interface ImageAsset {
-  /** Path from /public, for example "/images/wedding/hero-coastal-villa.webp". */
+  /** Path from /public, for example "/images/sections/venue-lake.webp". */
   src: string;
   /** Description for screen readers. Use "" for decorative images. */
   alt: string;
@@ -23,7 +23,7 @@ export interface Venue {
 }
 
 export interface WeddingEvent {
-  /** Short unique id with no spaces, for example "ceremony". */
+  /** Short unique id with no spaces, for example "sangeet". */
   id: string;
   name: string;
   tagline: string;
@@ -53,9 +53,9 @@ export interface WeddingData {
     description: string;
     /** HTML language code, for example "en". */
     language: string;
-    /** Locale for dates, for example "en-GB". */
+    /** Locale for dates, for example "en-IN". */
     locale: string;
-    /** Time zone for every date on the site, for example "Europe/Rome". */
+    /** Time zone for every date on the site, for example "Asia/Kolkata". */
     timeZone: string;
   };
   couple: {
@@ -68,15 +68,14 @@ export interface WeddingData {
   /** City and region shown on the invitation card. */
   location: string;
   images: {
-    skyOlives: ImageAsset;
-    coastalVilla: ImageAsset;
-    coastalPanorama: ImageAsset;
-    villaEmblem: ImageAsset;
-    fountain: ImageAsset;
-    florals: ImageAsset;
-    floralCluster: ImageAsset;
-    oliveBranch: ImageAsset;
-    tileMosaic: ImageAsset;
+    /** Frangipani spray (transparent), tucked around the countdown and thank-you cards. */
+    frangipani: ImageAsset;
+    /** Arched painting over the celebrations panel. */
+    eventsArch: ImageAsset;
+    /** Wide painting of the venue. */
+    venueView: ImageAsset;
+    /** Painting above the thank-you card. */
+    closingView: ImageAsset;
     /** Painted envelope front for tall screens (phones). The flap is cut from the same painting. */
     envelopePortrait: ImageAsset;
     /** Painted envelope front for wide screens. */

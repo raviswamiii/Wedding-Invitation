@@ -1,108 +1,99 @@
 import Image from "next/image";
+import { Drift } from "@/components/ui/Drift";
 import { Reveal } from "@/components/ui/Reveal";
-import { OlivePanelCard } from "@/components/ui/ThickCard";
 import { wedding } from "@/data/wedding";
-import {
-  formatShortDay,
-  formatTime,
-  formatTimeRange,
-  mapsSearchUrl,
-} from "@/utils/date";
+import { formatShortDay, formatTime, formatTimeRange, mapsSearchUrl } from "@/utils/date";
 
 /**
- * The Celebration section matching the video's deep olive-green cardstock panel
- * topped with an arched stone-fountain garden vignette, ornate scalloped frame,
- * main venue map link, and all scheduled wedding celebrations.
+ * The celebrations: an arched painting of a palace gateway rests on a night-blue painted panel
+ * (as the reel's dark "Celebration" card), followed by one cream paper card per event.
+ * Cards slide in from alternating sides as they scroll into view.
  */
 export function EventsSection() {
   const { events, images, site, venue, weddingDate } = wedding;
-  const mainMapUrl = mapsSearchUrl(venue.venue.mapQuery);
-  const ceremonyTime = formatTime(weddingDate, site);
+  const arch = images.eventsArch;
 
   return (
-    <section
-      className="events-section paper-surface"
-      id="events"
-      aria-labelledby="events-title"
-    >
-      <div className="celebration-wrapper">
-        <div className="celebration-fountain-crest" aria-hidden="true">
-          <Image
-            src={images.fountain.src}
-            alt={images.fountain.alt}
-            width={images.fountain.width}
-            height={images.fountain.height}
-          />
-        </div>
-
-        <OlivePanelCard className="celebration-olive-panel">
-          <Reveal>
-            <p className="eyebrow-caps">{events.eyebrow}</p>
-            <h2 id="events-title" className="celebration-title">
-              {events.title}
-            </h2>
-            <p className="celebration-subtitle">{events.subtitle}</p>
+    <section className="events-section paper-surface" id="events" aria-labelledby="events-title">
+      <div className="events-stage">
+        <Drift y={-40} className="events-arch">
+          <Reveal variant="zoom">
+            <Image
+              src={arch.src}
+              alt={arch.alt}
+              width={arch.width}
+              height={arch.height}
+              sizes="(min-width: 768px) 520px, 86vw"
+            />
           </Reveal>
+        </Drift>
 
-          <Reveal delay={0.08}>
-            <div className="celebration-featured-venue">
-              <h3>{venue.venue.name}</h3>
-              <p>
-                {venue.venue.address} · {ceremonyTime}
+        <div className="night-panel-shadow">
+          <div className="night-panel">
+            <Reveal>
+              <p className="eyebrow-caps eyebrow-caps--light">{events.eyebrow}</p>
+              <h2 id="events-title" className="section-title section-title--light">
+                {events.title}
+              </h2>
+              <p className="events-subtitle">{events.subtitle}</p>
+            </Reveal>
+
+            <Reveal delay={0.1} className="events-featured">
+              <p className="events-featured__name">{venue.venue.name}</p>
+              <p className="events-featured__meta">
+                {venue.venue.address}
+                <span aria-hidden="true"> · </span>
+                {formatTime(weddingDate, site)}
               </p>
               <a
-                className="stone-button"
-                href={mainMapUrl}
+                className="pill-link pill-link--light"
+                href={mapsSearchUrl(venue.venue.mapQuery)}
                 target="_blank"
                 rel="noreferrer"
               >
                 {events.mapLabel}
               </a>
-            </div>
-          </Reveal>
+            </Reveal>
 
-          <div className="events-grid">
-            {events.items.map((item, index) => (
-              <Reveal key={item.id} delay={0.06 * index}>
-                <article className="event-inset-card">
-                  <span className="event-inset-card__date">
-                    {formatShortDay(item.start, site)}
-                  </span>
-                  <h3 className="event-inset-card__title">{item.name}</h3>
-                  <p className="event-inset-card__tagline">{item.tagline}</p>
-                  <p className="event-inset-card__desc">{item.description}</p>
-                  <div className="event-inset-card__meta">
-                    <div>
-                      <strong>{events.whenLabel}</strong>
-                      <span>{formatTimeRange(item.start, item.end, site)}</span>
-                    </div>
-                    <div>
-                      <strong>{events.whereLabel}</strong>
-                      <span>{item.venue.name}</span>
-                    </div>
-                  </div>
-                  <a
-                    className="event-inset-card__map"
-                    href={mapsSearchUrl(item.venue.mapQuery)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {events.mapLabel}
-                  </a>
-                </article>
-              </Reveal>
-            ))}
+            <ol className="events-list">
+              {events.items.map((item, index) => (
+                <li key={item.id}>
+                  <Reveal variant={index % 2 === 0 ? "left" : "right"} delay={0.05}>
+                    <article className="paper-panel event-card" aria-labelledby={`${item.id}-name`}>
+                      <p className="event-card__date">
+                        <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                        {formatShortDay(item.start, site)}
+                      </p>
+                      <h3 id={`${item.id}-name`} className="event-card__name">
+                        {item.name}
+                      </h3>
+                      <p className="event-card__tagline">{item.tagline}</p>
+                      <p className="event-card__desc">{item.description}</p>
+                      <dl className="event-card__meta">
+                        <div>
+                          <dt>{events.whenLabel}</dt>
+                          <dd>{formatTimeRange(item.start, item.end, site)}</dd>
+                        </div>
+                        <div>
+                          <dt>{events.whereLabel}</dt>
+                          <dd>{item.venue.name}</dd>
+                        </div>
+                      </dl>
+                      <a
+                        className="pill-link"
+                        href={mapsSearchUrl(item.venue.mapQuery)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {events.mapLabel}
+                      </a>
+                    </article>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </div>
-        </OlivePanelCard>
-      </div>
-
-      <div className="coastal-panorama-bridge" aria-hidden="true">
-        <Image
-          src={images.coastalPanorama.src}
-          alt=""
-          width={images.coastalPanorama.width}
-          height={images.coastalPanorama.height}
-        />
+        </div>
       </div>
     </section>
   );
