@@ -70,7 +70,7 @@ export const wedding: WeddingData = {
   images: {
     // The envelope is the first thing on screen: these files are preloaded in the page head and shown as they are
     // (not resized on request), so keep them screen-sized (about 1200 px wide for phones, 1920 px for wide screens).
-    envelopePortrait: { src: "/images/opening/envelope-portrait-v4.webp", alt: "", width: 1200, height: 1800 },
+    envelopePortrait: { src: "/images/opening/envelope-portrait-v5.webp", alt: "", width: 1200, height: 1800 },
     envelopeLandscape: { src: "/images/opening/envelope-landscape-v4.webp", alt: "", width: 1920, height: 1200 },
     cardPortrait: { src: "/images/opening/card-portrait-v3.webp", alt: "", width: 1600, height: 2400 },
     cardLandscape: { src: "/images/opening/card-landscape-v3.webp", alt: "", width: 2560, height: 1600 },
