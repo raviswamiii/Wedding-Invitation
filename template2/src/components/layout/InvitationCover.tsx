@@ -7,8 +7,8 @@ import { wedding } from "@/data/wedding";
 
 type CoverPhase = "sealed" | "opening";
 
-/** Time from the ribbon sliding off to the envelope being gone (flap lifts, then the envelope slides away). */
-const OPENING_MS = 2300;
+/** Time from the ribbon sliding off to the envelope being gone (flap lifts slowly, then the envelope slides away). */
+const OPENING_MS = 3200;
 
 /**
  * The painted envelope. Body and flap are cut from one painting, so the picture runs across the flap's edge

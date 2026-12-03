@@ -328,7 +328,7 @@ body {
   z-index: 1;
   /* once the V is cut open, its edge shows the paper's thickness (a lit sliver), then the shadow onto the card */
   filter: drop-shadow(0 -1px 0.8px rgb(252 247 236 / 0.5)) drop-shadow(0 -5px 9px rgb(30 22 14 / 0.3));
-  transition: transform 1.3s cubic-bezier(0.55, 0, 0.3, 1) 0.85s;
+  transition: transform 1.8s cubic-bezier(0.5, 0, 0.3, 1) 1.3s;
   will-change: transform;
 }
 
@@ -351,7 +351,7 @@ body {
   z-index: 2;
   transform-origin: var(--flap-hinge);
   transform-style: preserve-3d;
-  transition: transform 1.6s cubic-bezier(0.42, 0, 0.2, 1);
+  transition: transform 2.2s cubic-bezier(0.42, 0, 0.2, 1);
   will-change: transform;
 }
 
