@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image";
+import { DeckleCard, Ornament } from "@/components/ui/DeckleCard";
 import { wedding } from "@/data/wedding";
 import { dateParts, formatTime } from "@/utils/date";
 
@@ -35,36 +36,42 @@ export function InvitationCardSection() {
     <section className="invite-card" id="home" aria-labelledby="invite-card-names">
       <CardArt />
 
-      <div className="invite-card__panel-shadow">
-        <div className="invite-card__panel">
-          <p className="invite-card__preface">{hero.preface}</p>
+      <DeckleCard className="invite-card__panel" seed={3}>
+        <Ornament />
+        <p className="invite-card__preface">{hero.preface}</p>
 
-          <h1 id="invite-card-names" className="invite-card__names">
-            <span>{couple.partnerOne.firstName}</span>
-            <span className="invite-card__amp" aria-hidden="true">
-              &amp;
-            </span>
-            <span className="sr-only"> and </span>
-            <span>{couple.partnerTwo.firstName}</span>
-          </h1>
+        <h1 id="invite-card-names" className="invite-card__names">
+          <span>{couple.partnerOne.firstName}</span>
+          <span className="invite-card__amp" aria-hidden="true">
+            &amp;
+          </span>
+          <span className="sr-only"> and </span>
+          <span>{couple.partnerTwo.firstName}</span>
+        </h1>
 
-          <p className="invite-card__invite">{hero.invite}</p>
+        <p className="invite-card__invite">{hero.invite}</p>
 
-          <time className="invite-card__date" dateTime={weddingDate}>
-            <span className="invite-card__date-side">{date.weekday}</span>
+        {/* SATURDAY | FEBRUARY 20 2027 | AT 5:30 PM */}
+        <time className="invite-card__date" dateTime={weddingDate}>
+          <span className="invite-card__date-side">{date.weekday}</span>
+          <span className="invite-card__date-rule" aria-hidden="true" />
+          <span className="invite-card__date-middle">
+            <span className="invite-card__date-side">{date.month}</span>
             <span className="invite-card__date-day">{date.day}</span>
-            <span className="invite-card__date-side">
-              {date.month} {date.year}
-            </span>
-          </time>
-          <p className="invite-card__time">{time}</p>
+            <span className="invite-card__date-side">{date.year}</span>
+          </span>
+          <span className="invite-card__date-rule" aria-hidden="true" />
+          <span className="invite-card__date-side">
+            {hero.timeLabel} {time}
+          </span>
+        </time>
 
-          <p className="invite-card__venue">
-            {venue.venue.name}
-            <span>{location}</span>
-          </p>
-        </div>
-      </div>
+        <Ornament />
+        <p className="invite-card__venue">
+          {venue.venue.name}
+          <span>{location}</span>
+        </p>
+      </DeckleCard>
     </section>
   );
 }

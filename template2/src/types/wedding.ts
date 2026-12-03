@@ -90,6 +90,10 @@ export interface WeddingData {
     closingView: ImageAsset;
     /** Painting behind the thank-you card on tall screens (phones). */
     closingViewTall: ImageAsset;
+    /** Jute twine bow (transparent) tied across the top-right corner of every card. */
+    cardTwine: ImageAsset;
+    /** Sprig of dried baby's breath (transparent) laid along the right edge of every card. */
+    cardSprig: ImageAsset;
   };
   opening: {
     /** Short prompt shown under the bow until the guest touches the ribbon. */
@@ -101,6 +105,8 @@ export interface WeddingData {
   hero: {
     preface: string;
     invite: string;
+    /** Word before the time in the card's date row, for example "at" (shown as "AT 5:30 PM"). */
+    timeLabel: string;
   };
   countdown: {
     eyebrow: string;

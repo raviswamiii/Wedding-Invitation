@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image";
+import { DeckleCard, Ornament } from "@/components/ui/DeckleCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { coupleDisplayNames, formatLongDate } from "@/utils/date";
@@ -39,14 +40,17 @@ export function ClosingSection() {
       </Reveal>
 
       <div className="closing-stage">
-        <Reveal variant="zoom" className="stationery closing-card">
-          <p className="eyebrow-caps">{closing.eyebrow}</p>
-          <h2 id="closing-title" className="closing-title settle">
-            {closing.title}
-          </h2>
-          <p className="closing-message">{closing.message}</p>
-          <p className="closing-signature">{names}</p>
-          <p className="closing-date">{date}</p>
+        <Reveal variant="zoom" className="closing-card-reveal">
+          <DeckleCard className="closing-card" seed={11}>
+            <p className="eyebrow-caps">{closing.eyebrow}</p>
+            <h2 id="closing-title" className="closing-title settle">
+              {closing.title}
+            </h2>
+            <Ornament />
+            <p className="closing-message">{closing.message}</p>
+            <p className="closing-signature">{names}</p>
+            <p className="closing-date">{date}</p>
+          </DeckleCard>
         </Reveal>
       </div>
 

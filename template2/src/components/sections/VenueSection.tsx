@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DeckleCard, Ornament } from "@/components/ui/DeckleCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 
@@ -17,21 +18,24 @@ export function VenueSection() {
       </Reveal>
 
       <div className="venue-card-wrap">
-        <Reveal variant="rise" className="stationery venue-card">
-          <p className="eyebrow-caps">{venue.eyebrow}</p>
-          <h2 id="venue-title" className="section-title settle">
-            {venue.venue.name}
-          </h2>
-          <p className="venue-address">{venue.venue.address}</p>
+        <Reveal variant="rise">
+          <DeckleCard className="venue-card" seed={7}>
+            <p className="eyebrow-caps">{venue.eyebrow}</p>
+            <h2 id="venue-title" className="section-title settle">
+              {venue.venue.name}
+            </h2>
+            <p className="venue-address">{venue.venue.address}</p>
+            <Ornament />
 
-          <dl className="venue-arrival">
-            {venue.arrival.map((note, index) => (
-              <Reveal key={note.label} delay={0.3 + index * 0.14}>
-                <dt>{note.label}</dt>
-                <dd>{note.detail}</dd>
-              </Reveal>
-            ))}
-          </dl>
+            <dl className="venue-arrival">
+              {venue.arrival.map((note, index) => (
+                <Reveal key={note.label} delay={0.3 + index * 0.14}>
+                  <dt>{note.label}</dt>
+                  <dd>{note.detail}</dd>
+                </Reveal>
+              ))}
+            </dl>
+          </DeckleCard>
         </Reveal>
       </div>
     </section>
