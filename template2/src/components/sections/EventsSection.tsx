@@ -1,98 +1,71 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
-import { Drift } from "@/components/ui/Drift";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
-import { formatShortDay, formatTime, formatTimeRange, mapsSearchUrl } from "@/utils/date";
+import type { WeddingEvent } from "@/types/wedding";
+import { dateParts, formatTimeRange } from "@/utils/date";
+
+/** Events grouped by their calendar day in the wedding's time zone, in order. */
+function groupByDay(items: WeddingEvent[], locale: string, timeZone: string) {
+  const dayKey = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone });
+  const days = new Map<string, WeddingEvent[]>();
+  for (const item of [...items].sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime())) {
+    const key = dayKey.format(new Date(item.start));
+    days.set(key, [...(days.get(key) ?? []), item]);
+  }
+  return [...days.values()].map((events) => ({
+    date: dateParts(events[0].start, { locale, timeZone }),
+    events,
+  }));
+}
 
 /**
- * Celebrations: a full-width night-blue painted band with torn edges, the arched palace-gate painting resting on
- * its top edge. Then one row per event, alternating sides: the event's name large on one side (with a soft glow of
- * its own colour), a paper card of details on the other. Each half slides in from its own side.
+ * The wedding days: a deep midnight band with the palace-gate painting in an arched window at its top, then one
+ * column per day (the date large, its events listed beneath in time order). Columns and lines appear one after another.
  */
 export function EventsSection() {
-  const { events, images, site, venue, weddingDate } = wedding;
+  const { events, images, site } = wedding;
   const arch = images.eventsArch;
+  const days = groupByDay(events.items, site.locale, site.timeZone);
 
   return (
-    <section className="events-band" id="events" aria-labelledby="events-title">
-      <Drift y={-36} className="events-arch">
-        <Reveal variant="zoom">
-          <Image src={arch.src} alt={arch.alt} width={arch.width} height={arch.height} sizes="(min-width: 768px) 560px, 88vw" />
+    <section className="days" id="events" aria-labelledby="events-title">
+      <Reveal variant="zoom" className="days-arch kenburns">
+        <Image src={arch.src} alt={arch.alt} fill sizes="(min-width: 768px) 420px, 70vw" loading="eager" />
+      </Reveal>
+
+      <div className="days-band">
+        <Reveal className="section-heading section-heading--light">
+          <p className="eyebrow-caps">{events.eyebrow}</p>
+          <h2 id="events-title" className="section-title settle">
+            {events.title}
+          </h2>
+          <p className="section-lede">{events.subtitle}</p>
         </Reveal>
-      </Drift>
 
-      <div className="events-night torn-band">
-        <div className="band-container">
-          <Reveal className="events-header">
-            <p className="eyebrow-caps eyebrow-caps--light">{events.eyebrow}</p>
-            <h2 id="events-title" className="section-title section-title--light">
-              {events.title}
-            </h2>
-            <p className="events-subtitle">{events.subtitle}</p>
-          </Reveal>
+        <div className="days-grid">
+          {days.map((day, dayIndex) => (
+            <Reveal key={`${day.date.day}-${day.date.month}`} delay={dayIndex * 0.18} className="day">
+              <p className="day__weekday">{day.date.weekday}</p>
+              <p className="day__number">{day.date.day}</p>
+              <p className="day__month">
+                {day.date.month} {day.date.year}
+              </p>
 
-          <Reveal delay={0.1} className="events-featured">
-            <p className="events-featured__name">{venue.venue.name}</p>
-            <p className="events-featured__meta">
-              {venue.venue.address}
-              <span aria-hidden="true"> · </span>
-              {formatTime(weddingDate, site)}
-            </p>
-            <a
-              className="pill-link pill-link--light"
-              href={mapsSearchUrl(venue.venue.mapQuery)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {events.mapLabel}
-            </a>
-          </Reveal>
-
-          <ol className="event-rows">
-            {events.items.map((item, index) => {
-              const titleFrom = index % 2 === 0 ? "left" : "right";
-              const cardFrom = index % 2 === 0 ? "right" : "left";
-              return (
-                <li key={item.id} className="event-row" style={{ "--wash": item.wash } as CSSProperties}>
-                  <Reveal variant={titleFrom} className="event-row__title">
-                    <p className="event-row__date">
-                      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                      {formatShortDay(item.start, site)}
-                    </p>
-                    <h3 id={`${item.id}-name`} className="event-row__name">
-                      {item.name}
-                    </h3>
-                    <p className="event-row__tagline">{item.tagline}</p>
-                  </Reveal>
-
-                  <Reveal variant={cardFrom} delay={0.12} className="paper-panel-shadow event-row__card-wrap">
-                    <article className="paper-panel event-row__card" aria-labelledby={`${item.id}-name`}>
-                      <p className="event-row__desc">{item.description}</p>
-                      <dl className="event-row__meta">
-                        <div>
-                          <dt>{events.whenLabel}</dt>
-                          <dd>{formatTimeRange(item.start, item.end, site)}</dd>
-                        </div>
-                        <div>
-                          <dt>{events.whereLabel}</dt>
-                          <dd>{item.venue.name}</dd>
-                        </div>
-                      </dl>
-                      <a
-                        className="pill-link"
-                        href={mapsSearchUrl(item.venue.mapQuery)}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {events.mapLabel}
-                      </a>
-                    </article>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ol>
+              <ul className="day__events">
+                {day.events.map((item, index) => (
+                  <li key={item.id}>
+                    <Reveal delay={dayIndex * 0.18 + 0.25 + index * 0.15}>
+                      <p className="day__time">{formatTimeRange(item.start, item.end, site)}</p>
+                      <h3 className="day__name">{item.name}</h3>
+                      <p className="day__tagline">{item.tagline}</p>
+                      <p className="day__venue">{item.venue.name}</p>
+                      <p className="day__desc">{item.description}</p>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

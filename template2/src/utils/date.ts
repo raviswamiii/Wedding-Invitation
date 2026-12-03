@@ -48,19 +48,6 @@ export function dateParts(
   };
 }
 
-/** Formats a short day + date label (e.g., "Fri, 24 Sept"). */
-export function formatShortDay(
-  iso: string,
-  { locale, timeZone }: DateOptions,
-): string {
-  return new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    timeZone,
-  }).format(new Date(iso));
-}
-
 /** Formats a time string (e.g., "5:00 pm"). */
 export function formatTime(
   iso: string,
@@ -85,14 +72,4 @@ export function formatTimeRange(
 /** Returns "PartnerOne & PartnerTwo" from first names. */
 export function coupleDisplayNames(one: Partner, two: Partner): string {
   return `${one.firstName} & ${two.firstName}`;
-}
-
-/** Returns monogram initials (e.g. "A" and "R"). */
-export function coupleInitials(one: Partner, two: Partner): [string, string] {
-  return [one.firstName.trim().charAt(0), two.firstName.trim().charAt(0)];
-}
-
-/** Builds a Google Maps search link from a query string. */
-export function mapsSearchUrl(mapQuery: string): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 }

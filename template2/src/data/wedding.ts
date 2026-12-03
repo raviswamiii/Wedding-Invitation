@@ -9,7 +9,6 @@ const weddingDate = "2027-02-20T17:30:00+05:30";
 const location = "Udaipur, Rajasthan";
 const weddingTimeZone = "Asia/Kolkata";
 const weddingLocale = "en-IN";
-const city = location.split(",")[0].trim();
 const weddingOffset = weddingDate.slice(19);
 
 const eventDateTime = (time: string, dayOffset = 0) => {
@@ -35,13 +34,6 @@ const formattedWeddingDate = new Intl.DateTimeFormat(weddingLocale, {
 const mainVenue = {
   name: "Sajjan Niwas Palace",
   address: "Lake Pichola, Udaipur, Rajasthan 313001",
-  mapQuery: "Lake Pichola, Udaipur",
-};
-
-const lawnsVenue = {
-  name: "The Durbar Lawns, Sajjan Niwas Palace",
-  address: mainVenue.address,
-  mapQuery: mainVenue.mapQuery,
 };
 
 /*
@@ -50,6 +42,7 @@ const lawnsVenue = {
  * ─────────────────────────────────────────────────────────────
  *  • Everything below is DUMMY data. Replace it with the couple's details.
  *  • Dates: "YYYY-MM-DDTHH:mm:ss+05:30" (24-hour time, India offset).
+ *    Events on the same day are grouped together automatically.
  *  • Images live in /public/images. Change the paths to swap them,
  *    and update `width` / `height` for new images.
  *  • To add or remove an event, add or delete one { ... } block in `events.items`.
@@ -75,66 +68,25 @@ export const wedding: WeddingData = {
   location,
 
   images: {
-    envelopePortrait: {
-      src: "/images/opening/envelope-portrait.webp",
-      alt: "",
-      width: 1600,
-      height: 2400,
-    },
-    envelopeLandscape: {
-      src: "/images/opening/envelope-landscape.webp",
-      alt: "",
-      width: 2560,
-      height: 1600,
-    },
-    cardPortrait: {
-      src: "/images/opening/card-portrait.webp",
-      alt: "",
-      width: 1600,
-      height: 2400,
-    },
-    cardLandscape: {
-      src: "/images/opening/card-landscape.webp",
-      alt: "",
-      width: 2560,
-      height: 1600,
-    },
-    frangipani: {
-      src: "/images/sections/frangipani-spray.webp",
-      alt: "",
-      width: 823,
-      height: 770,
-    },
-    countdownView: {
-      src: "/images/sections/countdown-bridge.webp",
-      alt: "",
-      width: 2560,
-      height: 800,
-    },
+    envelopePortrait: { src: "/images/opening/envelope-portrait-v2.webp", alt: "", width: 1600, height: 2400 },
+    envelopeLandscape: { src: "/images/opening/envelope-landscape-v2.webp", alt: "", width: 2560, height: 1600 },
+    cardPortrait: { src: "/images/opening/card-portrait-v2.webp", alt: "", width: 1600, height: 2400 },
+    cardLandscape: { src: "/images/opening/card-landscape-v2.webp", alt: "", width: 2560, height: 1600 },
+    countdownView: { src: "/images/sections/countdown-bridge-v2.webp", alt: "", width: 2560, height: 900 },
     eventsArch: {
-      src: "/images/sections/events-gate.webp",
-      alt: "Painting of a palace gateway in Udaipur, with guests and an elephant arriving",
-      width: 1100,
-      height: 798,
+      src: "/images/sections/events-gate-v2.webp",
+      alt: "Painting of a palace gateway in Udaipur, with guests arriving",
+      width: 1000,
+      height: 1180,
     },
     venueView: {
-      src: "/images/sections/venue-side.webp",
+      src: "/images/sections/venue-wide.webp",
       alt: "Painting of Lake Pichola seen from a palace terrace, with the island palace and hills beyond",
-      width: 1500,
-      height: 1400,
-    },
-    closingView: {
-      src: "/images/sections/closing-wide.webp",
-      alt: "",
       width: 2560,
-      height: 1460,
+      height: 1200,
     },
-    closingViewTall: {
-      src: "/images/sections/closing-tall.webp",
-      alt: "",
-      width: 1200,
-      height: 1700,
-    },
+    closingView: { src: "/images/sections/closing-wide-v2.webp", alt: "", width: 2560, height: 1460 },
+    closingViewTall: { src: "/images/sections/closing-tall-v2.webp", alt: "", width: 1200, height: 1700 },
   },
 
   opening: {
@@ -143,116 +95,101 @@ export const wedding: WeddingData = {
   },
 
   hero: {
-    preface: "Together with their families",
-    invite: "invite you to celebrate their wedding",
-    scrollLabel: "Scroll to explore",
+    preface: "With joy in our hearts",
+    invite: "request the pleasure of your company at our wedding",
   },
 
   countdown: {
-    eyebrow: "Save the date",
-    title: "Counting down",
+    eyebrow: "The countdown",
+    title: "Until we wed",
     units: {
       days: "Days",
       hours: "Hours",
       minutes: "Minutes",
       seconds: "Seconds",
     },
-    doneLabel: "Today is the day",
+    doneLabel: "The day is here",
   },
 
   events: {
-    eyebrow: "Join us",
-    title: "The Celebrations",
-    subtitle: `Three days of music, colour and joy by the lakes of ${city}.`,
-    whenLabel: "When",
-    whereLabel: "Where",
-    mapLabel: "View on map",
+    eyebrow: "Three days by the lake",
+    title: "The Wedding Days",
+    subtitle: "Music, colour and celebration across Udaipur, from the first henna to the last dance.",
     items: [
       {
         id: "mehndi",
         name: "Mehndi",
-        tagline: "Henna & folk songs",
+        tagline: "An afternoon of henna",
         start: eventDateTime("16:00", -2),
         end: eventDateTime("20:00", -2),
         venue: {
           name: "The Garden Courtyard, Ambrai Haveli",
           address: "Ambrai Ghat, Udaipur, Rajasthan 313001",
-          mapQuery: "Ambrai Ghat, Udaipur",
         },
-        description:
-          "Intricate henna, folk songs and garlands of marigold through a golden afternoon by the water.",
-        wash: "#7f9a52",
+        description: "Henna artists, folk musicians and marigold garlands in a courtyard beside the ghats.",
       },
       {
         id: "haldi",
         name: "Haldi",
-        tagline: "A sunny start",
+        tagline: "Turmeric & sunshine",
         start: eventDateTime("10:30", -1),
         end: eventDateTime("13:30", -1),
         venue: {
           name: "The Sun Terrace, Sajjan Niwas Palace",
           address: mainVenue.address,
-          mapQuery: mainVenue.mapQuery,
         },
-        description: "Turmeric, flowers and a long lakeside brunch with family and friends.",
-        wash: "#e3b23c",
+        description: "A playful morning of turmeric and laughter, followed by brunch on the terrace.",
       },
       {
         id: "sangeet",
         name: "Sangeet",
-        tagline: "Music & dance",
+        tagline: "An evening of song",
         start: eventDateTime("19:30", -1),
         end: eventDateTime("23:30", -1),
         venue: {
           name: "The Lakeside Lawns, Fateh Sagar",
           address: "Fateh Sagar Lake, Udaipur, Rajasthan 313004",
-          mapQuery: "Fateh Sagar Lake, Udaipur",
         },
-        description: "An evening of performances, live music and dancing under the stars.",
-        wash: "#d0698a",
+        description: "Performances from both families, a live band and a dance floor by the water.",
       },
       {
         id: "wedding",
         name: "Wedding",
-        tagline: "The big day",
+        tagline: "The ceremony",
         start: weddingDate,
         end: eventDateTime("21:00"),
         venue: mainVenue,
-        description:
-          "The ceremony that brings our families together, as the sun sets over Lake Pichola.",
-        wash: "#d4553f",
+        description: "Our vows at golden hour on the palace terrace overlooking Lake Pichola.",
       },
       {
         id: "reception",
         name: "Reception",
-        tagline: "Dinner & dancing",
+        tagline: "Dinner under the stars",
         start: eventDateTime("21:30"),
         end: eventDateTime("00:30", 1),
-        venue: lawnsVenue,
-        description: "Dinner, toasts and dancing to close the celebrations in style.",
-        wash: "#93a9dc",
+        venue: {
+          name: "The Durbar Lawns, Sajjan Niwas Palace",
+          address: mainVenue.address,
+        },
+        description: "A candlelit dinner on the lawns and dancing late into the night.",
       },
     ],
   },
 
   venue: {
-    eyebrow: "Our Venue",
+    eyebrow: "Where we gather",
     venue: mainVenue,
-    gettingThereLabel: "Getting there",
-    notes: [
-      "40 minutes from Maharana Pratap Airport, Udaipur",
-      "Boats to the palace jetty leave from Lal Ghat every 20 minutes",
-      "Shuttles from partner hotels in the old city every half hour",
+    arrival: [
+      { label: "By air", detail: "Maharana Pratap Airport, forty minutes away" },
+      { label: "By boat", detail: "From Lal Ghat to the palace jetty, every twenty minutes" },
+      { label: "By road", detail: "Shuttles from the old city hotels, every half hour" },
     ],
-    hostingLabel: "Celebrations here",
-    mapLabel: "View on map",
   },
 
   closing: {
-    eyebrow: "With love & gratitude",
-    title: "Thank You",
-    message: "For being part of our beautiful beginning.",
-    backToTopLabel: "Back to top",
+    eyebrow: "With heartfelt thanks",
+    title: "See you in Udaipur",
+    message: "Your presence is the most precious gift as we begin our life together.",
   },
 
   // Sources, kept for the record. Every painting is public domain; the paper and satin are public domain / CC0.
@@ -279,7 +216,14 @@ export const wedding: WeddingData = {
       url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Jagniwas_Palace,_Udaipur._%27Janr._1879%27_-_WD3252_-_British_Library.jpg",
     },
     {
-      what: "Celebrations painting (repainted)",
+      what: "Countdown painting (repainted)",
+      title: "The Bridge of Oodipur (Udaipur), January 1879",
+      author: "Marianne North",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_The_Bridge_of_Oodipur_(Udaipur),_January_1879_-_MNS96_-_Royal_Botanic_Gardens,_Kew,_Library,_Art_%5E_Archives.jpg",
+    },
+    {
+      what: "Wedding days painting (repainted)",
       title: "Gate of the Palace, Oodipore (1879)",
       author: "Marianne North",
       license: "Public domain",
@@ -305,13 +249,6 @@ export const wedding: WeddingData = {
       author: "Marianne North",
       license: "Public domain",
       url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Flowers_of_Jasmine_Mango_or_Frangipani,_Brazil_-_MN170_-_Marianne_North_Gallery.jpg",
-    },
-    {
-      what: "Leaves behind the blossoms",
-      title: "Jasmine",
-      author: "Janet Dick",
-      license: "Public domain",
-      url: "https://commons.wikimedia.org/wiki/File:Janet_Dick_-_Jasmine_-_8261.jpg",
     },
     {
       what: "Paper texture",

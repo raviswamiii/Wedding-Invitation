@@ -1,6 +1,6 @@
 /** An image stored in the /public folder. */
 export interface ImageAsset {
-  /** Path from /public, for example "/images/sections/venue-lake.webp". */
+  /** Path from /public, for example "/images/sections/venue-wide.webp". */
   src: string;
   /** Description for screen readers. Use "" for decorative images. */
   alt: string;
@@ -18,8 +18,6 @@ export interface Partner {
 export interface Venue {
   name: string;
   address: string;
-  /** What Google Maps should search for, usually the venue name plus the city. */
-  mapQuery: string;
 }
 
 export interface WeddingEvent {
@@ -32,8 +30,12 @@ export interface WeddingEvent {
   end: string;
   venue: Venue;
   description: string;
-  /** Soft glow of colour behind this event's name, any CSS colour, for example "#e3b23c". */
-  wash: string;
+}
+
+/** One way of reaching the venue, for example { label: "By air", detail: "…" }. */
+export interface ArrivalNote {
+  label: string;
+  detail: string;
 }
 
 /** Credit line for an artwork, photo, or texture. */
@@ -65,31 +67,29 @@ export interface WeddingData {
     partnerTwo: Partner;
     hashtag: string;
   };
-  /** Main wedding moment, shown in the hero. */
+  /** Main wedding moment, shown on the invitation card. */
   weddingDate: string;
   /** City and region shown on the invitation card. */
   location: string;
   images: {
-    /** Frangipani spray (transparent), tucked around the countdown and thank-you cards. */
-    frangipani: ImageAsset;
-    /** Wide painted panorama across the top of the countdown. */
+    /** Painted envelope front for tall screens (phones). The flap is cut from the same painting. */
+    envelopePortrait: ImageAsset;
+    /** Painted envelope front for wide screens. */
+    envelopeLandscape: ImageAsset;
+    /** Painting around the invitation card, tall screens. */
+    cardPortrait: ImageAsset;
+    /** Painting around the invitation card, wide screens. */
+    cardLandscape: ImageAsset;
+    /** Wide painting above the countdown. */
     countdownView: ImageAsset;
-    /** Arched painting over the celebrations. */
+    /** Painting in the arched window over the wedding days. */
     eventsArch: ImageAsset;
-    /** Painting filling one half of the venue section (cropped to fit). */
+    /** Wide painting of the venue. */
     venueView: ImageAsset;
     /** Painting behind the thank-you card on wide screens. */
     closingView: ImageAsset;
     /** Painting behind the thank-you card on tall screens (phones). */
     closingViewTall: ImageAsset;
-    /** Painted envelope front for tall screens (phones). The flap is cut from the same painting. */
-    envelopePortrait: ImageAsset;
-    /** Painted envelope front for wide screens. */
-    envelopeLandscape: ImageAsset;
-    /** Painted frame of the invitation card found inside the envelope, tall screens. */
-    cardPortrait: ImageAsset;
-    /** Painted frame of the invitation card, wide screens. */
-    cardLandscape: ImageAsset;
   };
   opening: {
     /** Short prompt shown under the bow until the guest touches the ribbon. */
@@ -97,15 +97,15 @@ export interface WeddingData {
     /** Accessible label of the bow (for keyboard and screen-reader users). */
     openLabel: string;
   };
+  /** Words on the invitation card. */
   hero: {
     preface: string;
     invite: string;
-    scrollLabel: string;
   };
   countdown: {
     eyebrow: string;
     title: string;
-    /** Labels beside or beneath each unit. */
+    /** Names under each number. */
     units: { days: string; hours: string; minutes: string; seconds: string };
     /** Shown instead of the numbers once the wedding has begun. */
     doneLabel: string;
@@ -114,24 +114,18 @@ export interface WeddingData {
     eyebrow: string;
     title: string;
     subtitle: string;
-    whenLabel: string;
-    whereLabel: string;
-    mapLabel: string;
     items: WeddingEvent[];
   };
   venue: {
     eyebrow: string;
     venue: Venue;
-    gettingThereLabel: string;
-    notes: string[];
-    hostingLabel: string;
-    mapLabel: string;
+    /** How guests reach the venue, shown side by side. */
+    arrival: ArrivalNote[];
   };
   closing: {
     eyebrow: string;
     title: string;
     message: string;
-    backToTopLabel: string;
   };
   credits: Credit[];
 }

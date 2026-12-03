@@ -23,8 +23,8 @@ function CardArt() {
 }
 
 /**
- * The invitation card found inside the envelope: a painted frame with a panel of bare cream paper in the middle
- * (its edge is where the paint stops, not a drawn border) holding the couple's names, date and venue.
+ * The invitation card found inside the envelope: the painting fills the screen and a clean-cut ivory card rests on it,
+ * holding the couple's names, date and venue.
  */
 export function InvitationCardSection() {
   const { couple, hero, location, site, venue, weddingDate } = wedding;
@@ -65,10 +65,6 @@ export function InvitationCardSection() {
           </p>
         </div>
       </div>
-
-      <a className="invite-card__scroll" href="#countdown">
-        {hero.scrollLabel}
-      </a>
     </section>
   );
 }

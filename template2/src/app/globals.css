@@ -68,162 +68,117 @@ p {
 }
 
 /* -----------------------------------------------------------
- * Paper, painted panels & motion helpers
+ * Wedding palette, paper, stationery & motion
  * ----------------------------------------------------------- */
 
-/* One even sheet of cotton paper under the whole page (a seamless tile laid once, so no seam shows
-   between sections). Sections marked .paper-surface simply let it show through. */
+:root {
+  --ivory: #f8f4ec;
+  --ink: #2c2a2f;
+  --ink-muted: #6d665f;
+  --gold: #a88a55;
+  --gold-light: #d2b98a;
+  --midnight: #17213b;
+  --midnight-deep: #0f172b;
+  --on-midnight: #f1eadc;
+  --on-midnight-muted: rgb(241 234 220 / 0.68);
+  /* thick card stock lying on paper: a close contact shadow and a soft, wide one */
+  --card-shadow:
+    0 1px 1px rgb(40 32 22 / 0.08), 0 4px 10px rgb(40 32 22 / 0.06), 0 26px 60px -18px rgb(40 32 22 / 0.32);
+}
+
+/* No visible scrollbar anywhere (the page still scrolls with wheel, touch and keys) */
+html,
 body {
-  background-color: #f1eadd;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* One even sheet of cotton paper under the whole page */
+body {
+  background-color: #f2ece1;
   background-image: url("/images/wedding/paper-seamless.webp");
   background-size: 480px 480px;
   background-blend-mode: multiply;
-}
-
-.paper-surface {
-  background: transparent;
 }
 
 .eyebrow-caps {
   margin: 0;
   font-family: var(--font-caps);
   font-size: 11px;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.34em;
   line-height: 1.6;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--gold);
 }
 
-.eyebrow-caps--light {
-  color: rgb(244 236 220 / 0.78);
+.section-heading {
+  text-align: center;
 }
 
 .section-title {
-  margin: 0.2em 0 0;
+  margin: 0.25em 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6vw, 5.6rem);
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1;
+  letter-spacing: 0.005em;
   color: var(--ink);
 }
 
-.section-title--light {
-  color: #f6eedf;
+.section-lede {
+  max-width: 34em;
+  margin: 20px auto 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-muted);
 }
 
-/*
- * Torn, hand-made edges built from repeating strips (never stretched, so any size stays crisp).
- * Each strip is solid past its own edge, so intersecting them keeps corners torn too.
- * .torn-edges: all four sides (paper cards, the night panel). .torn-band: top and bottom only (full-width bands).
- */
-.torn-edges,
-.paper-panel {
-  mask-image:
-    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-l.png"),
-    url("/images/sections/edge-r.png");
-  mask-position: top left, bottom left, top left, top right;
-  mask-size: 512px 6000px, 512px 6000px, 2400px 512px, 2400px 512px;
-  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  mask-composite: intersect;
-  -webkit-mask-image:
-    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-l.png"),
-    url("/images/sections/edge-r.png");
-  -webkit-mask-position: top left, bottom left, top left, top right;
-  -webkit-mask-size: 512px 6000px, 512px 6000px, 2400px 512px, 2400px 512px;
-  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  -webkit-mask-composite: source-in;
+.section-heading--light .eyebrow-caps {
+  color: var(--gold-light);
 }
 
-.torn-band {
-  mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
-  mask-position: top left, bottom left;
-  mask-size: 512px 6000px, 512px 6000px;
-  mask-repeat: repeat-x, repeat-x;
-  mask-composite: intersect;
-  -webkit-mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
-  -webkit-mask-position: top left, bottom left;
-  -webkit-mask-size: 512px 6000px, 512px 6000px;
-  -webkit-mask-repeat: repeat-x, repeat-x;
-  -webkit-mask-composite: source-in;
+.section-heading--light .section-title {
+  color: var(--on-midnight);
 }
 
-/* Bare cotton paper where the paint stops (its torn edge comes from the mask above, never a border) */
-.paper-panel {
-  position: relative;
+.section-heading--light .section-lede {
+  color: var(--on-midnight-muted);
+}
+
+/* Clean-cut ivory card stock: crisp edges, a real soft shadow, no border */
+.stationery {
   color: var(--ink);
-  background-color: #f8f3e9;
+  background-color: var(--ivory);
   background-image:
-    radial-gradient(120% 90% at 50% 35%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 70%),
+    radial-gradient(120% 90% at 50% 30%, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 70%),
     url("/images/wedding/paper-seamless.webp");
   background-size: auto, 480px 480px;
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
 }
 
-/* Full-width painting inside a band: slightly taller than its frame so the scroll drift never shows a gap */
-.band-art-drift {
-  position: absolute;
-  inset: -9% 0;
+/* a small antique-gold dot, used between items instead of rules */
+.gold-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 0.9em;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.85;
 }
 
-.band-art-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.band-container {
-  width: min(100% - 40px, 1200px);
-  margin: 0 auto;
-}
-
-/* a soft lift off the page, as a filter on a wrapper because the panel itself is masked */
-.paper-panel-shadow {
-  filter: drop-shadow(0 10px 18px rgb(42 32 20 / 0.16)) drop-shadow(0 2px 3px rgb(42 32 20 / 0.1));
-}
-
-/* Rounded pill link: filled, no outline */
-.pill-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 24px;
-  border-radius: 999px;
-  font-family: var(--font-caps);
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #f7f0e2;
-  background: #1f2f52;
-  box-shadow: 0 6px 14px rgb(20 26 44 / 0.22);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
-}
-
-.pill-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgb(20 26 44 / 0.28);
-  background: #27406c;
-}
-
-.pill-link:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-.pill-link--light {
-  color: #1d2a48;
-  background: #f4ecdc;
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
-}
-
-.pill-link--light:hover {
-  background: #fffaf0;
-}
+/* -----------------------------------------------------------
+ * Motion
+ * ----------------------------------------------------------- */
 
 /* Scroll reveal: elements arrive softly the first time they come into view */
 .reveal {
@@ -233,57 +188,59 @@ body {
 
 .motion-ready .reveal {
   transition:
-    opacity 0.9s cubic-bezier(0.22, 0.72, 0.16, 1),
-    transform 1.1s cubic-bezier(0.22, 0.72, 0.16, 1),
-    filter 1.1s cubic-bezier(0.22, 0.72, 0.16, 1);
+    opacity 1.1s cubic-bezier(0.22, 0.72, 0.16, 1),
+    transform 1.3s cubic-bezier(0.22, 0.72, 0.16, 1),
+    filter 1.3s cubic-bezier(0.22, 0.72, 0.16, 1);
   transition-delay: var(--reveal-delay, 0s);
 }
 
 .motion-ready .reveal[data-visible="false"] {
   opacity: 0;
-  transform: translateY(34px);
+  transform: translateY(28px);
 }
 
 .motion-ready .reveal[data-variant="zoom"][data-visible="false"] {
-  transform: scale(0.94);
-  filter: blur(4px);
+  transform: scale(0.96);
+  filter: blur(3px);
 }
 
 .motion-ready .reveal[data-variant="left"][data-visible="false"] {
-  transform: translateX(-56px) rotate(-1.2deg);
+  transform: translateX(-40px);
 }
 
 .motion-ready .reveal[data-variant="right"][data-visible="false"] {
-  transform: translateX(56px) rotate(1.2deg);
+  transform: translateX(40px);
 }
 
 .motion-ready .reveal[data-variant="fade"][data-visible="false"] {
   transform: none;
 }
 
-.drift {
-  will-change: transform;
+/* Paintings settle with a slow zoom (Ken Burns) as they come into view */
+.kenburns {
+  overflow: hidden;
 }
 
-/* Blossoms moving in a light breeze */
-.sway {
-  transform-origin: 30% 80%;
-  animation: sway 7s ease-in-out infinite;
+.kenburns img {
+  object-fit: cover;
 }
 
-.sway--slow {
-  animation-duration: 9s;
-  animation-delay: -3s;
+.motion-ready .kenburns img {
+  transform: scale(1.1);
+  transition: transform 7s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-1.8deg);
-  }
-  50% {
-    transform: rotate(2deg);
-  }
+.motion-ready .kenburns[data-visible="true"] img {
+  transform: scale(1);
+}
+
+/* Headings settle: their letters draw together as they appear */
+.motion-ready .settle {
+  transition: letter-spacing 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.motion-ready .reveal[data-visible="false"] .settle {
+  letter-spacing: 0.14em;
 }
 
 /* -----------------------------------------------------------
@@ -521,33 +478,24 @@ body {
   pointer-events: none;
 }
 
-/* the panel's soft lift off the painted card (a filter, because the panel itself is masked) */
-.invite-card__panel-shadow {
-  filter: drop-shadow(0 12px 22px rgb(28 22 14 / 0.22));
-}
-
-/* Bare cotton paper where the paint stops: its ragged edge comes from the mask, not a border */
+/* Clean-cut ivory card stock resting on the painting (crisp edges, a real soft shadow) */
 .invite-card__panel {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: min(76vw, 430px);
-  min-height: min(62svh, 580px);
-  padding: clamp(26px, 5svh, 52px) clamp(22px, 6vw, 44px);
+  width: min(80vw, 440px);
+  min-height: min(64svh, 600px);
+  padding: clamp(28px, 5svh, 56px) clamp(24px, 6vw, 48px);
   text-align: center;
   color: var(--ink);
-  background-color: #f8f3e9;
+  background-color: var(--ivory);
   background-image:
-    radial-gradient(120% 90% at 50% 40%, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 70%),
+    radial-gradient(120% 90% at 50% 40%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 70%),
     url("/images/wedding/paper-seamless.webp");
   background-size: auto, 480px 480px;
-  mask-image: url("/images/opening/card-panel-mask.png");
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  -webkit-mask-image: url("/images/opening/card-panel-mask.png");
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
 }
 
 .invite-card__preface {
@@ -642,28 +590,6 @@ body {
   color: var(--ink-muted);
 }
 
-.invite-card__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: max(2.6svh, 14px);
-  transform: translateX(-50%);
-  font-family: var(--font-caps);
-  font-size: 0.7rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #fff9ee;
-  text-decoration: none;
-  text-shadow:
-    0 1px 2px rgb(20 26 40 / 0.6),
-    0 0 12px rgb(20 26 40 / 0.35);
-}
-
-.invite-card__scroll:focus-visible {
-  outline: 2px solid #fff9ee;
-  outline-offset: 6px;
-}
-
 @media (orientation: landscape) and (min-width: 768px) {
   .invite-card {
     padding-top: clamp(56px, 11svh, 120px);
@@ -677,88 +603,79 @@ body {
 }
 
 /* -----------------------------------------------------------
- * 2. Countdown band
+ * 2. Countdown
  * ----------------------------------------------------------- */
 
-/* every band keeps its sprays and drifting art inside the screen's width (clip, not hidden: no scroll box) */
-.countdown-band,
-.events-band,
-.venue-band,
-.closing-band {
-  overflow-x: clip;
-}
-
-.countdown-band {
+.countdown {
   position: relative;
-  padding: clamp(28px, 4vw, 56px) 0 clamp(40px, 5vw, 80px);
+  padding: clamp(36px, 5vw, 72px) 0 clamp(90px, 11vw, 160px);
 }
 
-.countdown-art {
+/* the painting fades in from the paper above and back into it below */
+.countdown-view {
   position: relative;
-  height: clamp(260px, 44vw, 620px);
-  overflow: hidden;
+  height: clamp(280px, 44vw, 640px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 58%, transparent 100%);
 }
 
-.countdown-body {
+.countdown-content {
   position: relative;
   z-index: 2;
-  width: min(100% - 32px, 1180px);
-  margin: calc(-1 * clamp(110px, 14vw, 220px)) auto 0;
+  width: min(100% - 40px, 1100px);
+  margin: calc(-1 * clamp(24px, 9vw, 150px)) auto 0;
+  text-align: center;
 }
 
-.countdown-strip-wrap {
-  position: relative;
-}
-
-.countdown-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  padding: clamp(48px, 6vw, 84px) clamp(48px, 6vw, 96px);
-}
-
-.countdown-meta {
-  margin: 18px 0 0;
-  font-size: 1.05rem;
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 28px);
+.countdown-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(30px, 6vw, 96px);
+  margin: clamp(34px, 5vw, 60px) 0 clamp(28px, 4vw, 44px);
 }
 
 .countdown-unit {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: clamp(70px, 10vw, 140px);
+}
+
+/* gold dots between the numbers (font-size sets the dot's height to the middle of the digits) */
+.countdown-unit + .countdown-unit::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: calc(-0.5 * clamp(30px, 6vw, 96px) - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  font-size: clamp(3.4rem, 8vw, 7rem);
 }
 
 .countdown-number {
   display: block;
-  height: 1em;
-  overflow: hidden;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 6.4rem);
-  font-weight: 500;
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  font-weight: 400;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
+  perspective: 600px;
 }
 
 .countdown-digits {
   display: block;
-  animation: digits-roll 0.6s cubic-bezier(0.22, 0.72, 0.16, 1);
+  transform-origin: 50% 0;
+  animation: digits-flip 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@keyframes digits-roll {
+@keyframes digits-flip {
   from {
     opacity: 0;
-    transform: translateY(-55%);
+    transform: rotateX(-80deg);
   }
   to {
     opacity: 1;
@@ -767,370 +684,250 @@ body {
 }
 
 .countdown-unit-label {
-  margin-top: 10px;
+  margin-top: 14px;
   font-family: var(--font-caps);
   font-size: 11px;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 .countdown-done {
-  margin: 0;
+  margin: 40px 0;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 6vw, 4.4rem);
   font-style: italic;
-  text-align: center;
 }
 
-/* frangipani on the strip's outer corners: over the painting above and the paper below, never over text */
-.countdown-spray {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.countdown-spray img,
-.closing-spray img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 8px 10px rgb(42 32 20 / 0.2));
-}
-
-.countdown-spray--left {
-  top: calc(-1 * clamp(96px, 12vw, 170px));
-  left: calc(-1 * clamp(10px, 3vw, 60px));
-  width: clamp(130px, 18vw, 260px);
-}
-
-/* the right spray mirrors the left one, over the painting at the strip's top-right corner */
-.countdown-spray--right {
-  top: calc(-1 * clamp(80px, 10vw, 150px));
-  right: calc(-1 * clamp(6px, 2vw, 40px));
-  width: clamp(110px, 15vw, 220px);
-}
-
-.countdown-spray--right img {
-  scale: -1 1;
-}
-
-.closing-spray--right img {
-  rotate: 180deg;
+.countdown-date {
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-style: italic;
+  color: var(--ink-muted);
 }
 
 /* -----------------------------------------------------------
- * 3. Celebrations band
+ * 3. The wedding days
  * ----------------------------------------------------------- */
 
-.events-band {
+.days {
   position: relative;
   padding-top: clamp(20px, 3vw, 40px);
 }
 
-/* the arched painting rests across the band's top edge */
-.events-arch {
+/* the palace-gate painting in an arched window with an ivory mount, resting across the band's top edge */
+.days-arch {
   position: relative;
   z-index: 2;
-  width: min(88vw, 560px);
-  margin: 0 auto calc(-1 * clamp(90px, 13vw, 170px));
-  filter: drop-shadow(0 14px 22px rgb(20 26 44 / 0.28));
+  width: min(64vw, 400px);
+  aspect-ratio: 1000 / 1180;
+  margin: 0 auto calc(-1 * clamp(110px, 13vw, 190px));
+  border-radius: 50% 50% 4px 4px / 42.4% 42.4% 4px 4px;
+  box-shadow:
+    0 0 0 clamp(7px, 1vw, 11px) var(--ivory),
+    0 28px 60px -10px rgb(8 12 26 / 0.45);
 }
 
-.events-arch img {
-  width: 100%;
-  height: auto;
-}
-
-.events-night {
+.days-band {
   position: relative;
-  padding: clamp(130px, 17vw, 220px) 0 clamp(90px, 10vw, 150px);
-  color: #efe6d4;
-  background-color: #14203b;
-  background-image:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgb(70 92 150 / 0.25), rgb(70 92 150 / 0) 70%),
-    url("/images/sections/night-band.webp");
-  background-size: auto, cover;
-  background-position: center, center;
+  padding: clamp(150px, 18vw, 250px) 0 clamp(90px, 10vw, 150px);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgb(62 82 132 / 0.35), rgb(62 82 132 / 0) 70%),
+    linear-gradient(180deg, var(--midnight) 0%, var(--midnight-deep) 100%);
 }
 
-.events-header {
-  text-align: center;
+/* the faintest paper grain, so the midnight feels printed rather than flat */
+.days-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/wedding/paper-seamless.webp") 0 0 / 480px 480px;
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+  pointer-events: none;
 }
 
-.events-subtitle {
-  max-width: 32em;
-  margin: 18px auto 0;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  font-style: italic;
-  color: rgb(239 230 212 / 0.82);
+.days-band > * {
+  position: relative;
 }
 
-.events-featured {
-  margin: clamp(30px, 4vw, 48px) auto clamp(56px, 8vw, 110px);
-  text-align: center;
-}
-
-.events-featured__name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-  font-weight: 500;
-  color: #f6eedf;
-}
-
-.events-featured__meta {
-  margin: 6px 0 22px;
-  font-size: 15px;
-  font-style: italic;
-  color: rgb(239 230 212 / 0.75);
-}
-
-.event-rows {
+.days-grid {
   display: grid;
-  gap: clamp(56px, 9vw, 120px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 80px);
+  width: min(100% - 40px, 1180px);
+  margin: clamp(56px, 8vw, 100px) auto 0;
+  text-align: center;
+  color: var(--on-midnight);
+}
+
+.day__weekday {
   margin: 0;
+  font-family: var(--font-caps);
+  font-size: 12px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.day__number {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.day__month {
+  margin: 10px 0 0;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--on-midnight-muted);
+}
+
+.day__events {
+  margin: clamp(30px, 4vw, 44px) 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* one event: its name on one side, its card on the other; every second row is mirrored */
-.event-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(28px, 6vw, 96px);
-}
-
-/* the event's own colour, as a soft glow behind its name */
-.event-row::before {
+/* a gold dot between the events of a day */
+.day__events li + li::before {
   content: "";
-  position: absolute;
-  top: 50%;
-  left: 25%;
-  width: min(70vw, 620px);
-  aspect-ratio: 1.4;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--wash) 38%, transparent), transparent);
-  pointer-events: none;
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: 30px auto;
+  border-radius: 50%;
+  background: var(--gold-light);
+  opacity: 0.8;
 }
 
-.event-row:nth-child(even)::before {
-  left: 75%;
-}
-
-.event-row__title {
-  position: relative;
-  text-align: left;
-}
-
-.event-row:nth-child(even) .event-row__title {
-  order: 2;
-  text-align: right;
-}
-
-.event-row__date {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
+.day__time {
   margin: 0;
   font-family: var(--font-caps);
-  font-size: 12px;
-  letter-spacing: 0.3em;
+  font-size: 11px;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgb(239 230 212 / 0.75);
+  color: var(--gold-light);
 }
 
-.event-row:nth-child(even) .event-row__date {
-  justify-content: flex-end;
-}
-
-.event-row__date span {
-  color: var(--wash);
-  filter: brightness(1.25);
-}
-
-.event-row__name {
-  margin: 10px 0 0;
+.day__name {
+  margin: 8px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3.6rem, 9vw, 8rem);
+  font-size: clamp(2.3rem, 3.4vw, 3rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 0.92;
-  color: #f8f0e0;
+  line-height: 1.05;
+  color: var(--on-midnight);
 }
 
-.event-row__tagline {
-  margin: 12px 0 0;
-  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-  font-style: italic;
-  color: color-mix(in srgb, var(--wash) 55%, #f4ecdc);
-}
-
-.event-row__card-wrap {
-  position: relative;
-}
-
-.event-row__card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(40px, 5vw, 60px) clamp(40px, 5vw, 64px);
-}
-
-.event-row__desc {
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.6;
-  color: var(--ink-muted);
-}
-
-.event-row__meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  width: 100%;
-  margin: 22px 0 26px;
-}
-
-.event-row__meta dt {
-  font-family: var(--font-caps);
-  font-size: 10px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.event-row__meta dd {
+.day__tagline {
   margin: 4px 0 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.25;
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--on-midnight-muted);
+}
+
+.day__venue {
+  margin: 12px 0 0;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-midnight);
+}
+
+.day__desc {
+  max-width: 24em;
+  margin: 10px auto 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--on-midnight-muted);
 }
 
 /* -----------------------------------------------------------
- * 4. Venue band (split)
+ * 4. Venue
  * ----------------------------------------------------------- */
 
-.venue-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: stretch;
-  min-height: min(100svh, 980px);
-  margin-top: clamp(40px, 6vw, 90px);
-}
-
-/* the painting runs to the screen's left edge; its right edge is torn where it meets the paper */
-.venue-art {
+.venue {
   position: relative;
-  min-height: 420px;
-  overflow: hidden;
-  mask-image:
-    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-r.png");
-  mask-position: top left, bottom left, top right;
-  mask-size: 512px 6000px, 512px 6000px, 2400px 512px;
-  mask-repeat: repeat-x, repeat-x, repeat-y;
-  mask-composite: intersect;
-  -webkit-mask-image:
-    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-r.png");
-  -webkit-mask-position: top left, bottom left, top right;
-  -webkit-mask-size: 512px 6000px, 512px 6000px, 2400px 512px;
-  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y;
-  -webkit-mask-composite: source-in;
+  padding: clamp(40px, 6vw, 90px) 0 clamp(60px, 8vw, 120px);
 }
 
-.venue-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(32px, 4vw, 52px);
-  padding: clamp(56px, 6vw, 100px) clamp(24px, 6vw, 96px);
+.venue-view {
+  position: relative;
+  height: clamp(360px, 52vw, 760px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 70%, transparent 100%);
+}
+
+.venue-card-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 40px, 1000px);
+  margin: calc(-1 * clamp(110px, 14vw, 230px)) auto 0;
+}
+
+.venue-card {
+  padding: clamp(48px, 6vw, 80px) clamp(28px, 6vw, 84px);
+  text-align: center;
 }
 
 .venue-address {
-  margin: 14px 0 24px;
+  margin: 16px 0 0;
   font-size: 1.15rem;
   font-style: italic;
   color: var(--ink-muted);
 }
 
-.venue-cards {
+.venue-arrival {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  margin: clamp(36px, 5vw, 56px) 0 0;
 }
 
-.venue-cards > .reveal {
-  display: flex;
-}
-
-.venue-card {
-  width: 100%;
-  padding: clamp(40px, 4vw, 54px) clamp(32px, 3.4vw, 44px);
-}
-
-.venue-card__heading {
-  margin: 0 0 18px;
+.venue-arrival dt {
   font-family: var(--font-caps);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.3em;
+  font-size: 11px;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
-.venue-notes,
-.venue-hosted {
-  display: grid;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.venue-notes li {
-  font-size: 1.04rem;
-  line-height: 1.5;
-}
-
-.venue-hosted li {
-  display: grid;
-  gap: 2px;
-}
-
-.venue-hosted__name {
+.venue-arrival dd {
+  margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.venue-hosted__when {
-  font-size: 15px;
-  font-style: italic;
-  color: var(--ink-muted);
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+  line-height: 1.35;
 }
 
 /* -----------------------------------------------------------
- * 5. Thank-you band & footer
+ * 5. Closing
  * ----------------------------------------------------------- */
 
-.closing-band {
+.closing {
   position: relative;
-  margin-top: clamp(60px, 8vw, 120px);
+  margin-top: clamp(30px, 5vw, 70px);
 }
 
-.closing-art {
+/* the painting fills the screen, fading in from the paper above and out at the foot */
+.closing-view {
   position: absolute;
-  inset: 0 0 clamp(70px, 8vw, 100px);
-  overflow: hidden;
+  inset: 0 0 clamp(60px, 7vw, 90px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
 }
 
-.closing-art picture {
+.closing-view picture,
+.closing-view img {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .closing-stage {
@@ -1139,67 +936,45 @@ body {
   display: grid;
   place-items: center;
   min-height: min(100svh, 1000px);
-  padding: clamp(110px, 14vw, 180px) 24px clamp(150px, 16vw, 220px);
-}
-
-.closing-card-wrap {
-  position: relative;
-  width: min(100%, 520px);
+  padding: clamp(110px, 14vw, 180px) 20px clamp(130px, 15vw, 200px);
 }
 
 .closing-card {
-  padding: clamp(56px, 7vw, 80px) clamp(36px, 6vw, 60px) clamp(48px, 6vw, 66px);
+  width: min(100%, 560px);
+  padding: clamp(56px, 7vw, 84px) clamp(30px, 6vw, 64px);
   text-align: center;
 }
 
-.closing-spray {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.closing-spray--left {
-  top: calc(-1 * clamp(80px, 10vw, 140px));
-  left: calc(-1 * clamp(40px, 8vw, 130px));
-  width: clamp(130px, 18vw, 240px);
-}
-
-.closing-spray--right {
-  right: calc(-1 * clamp(40px, 8vw, 130px));
-  bottom: calc(-1 * clamp(70px, 9vw, 130px));
-  width: clamp(120px, 16vw, 220px);
-}
-
 .closing-title {
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 8vw, 5.4rem);
+  font-size: clamp(3rem, 6.4vw, 4.8rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.02;
 }
 
 .closing-message {
-  max-width: 22em;
-  margin: 18px auto 0;
+  max-width: 24em;
+  margin: 20px auto 0;
   font-size: 1.15rem;
   font-style: italic;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
 .closing-signature {
-  margin: 24px 0 0;
+  margin: 28px 0 0;
   font-family: var(--font-script);
-  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
   line-height: 1.2;
-  color: var(--ink);
 }
 
 .closing-date {
-  margin: 6px 0 28px;
+  margin: 8px 0 0;
   font-family: var(--font-caps);
   font-size: 11px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -1209,93 +984,43 @@ body {
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 10px 32px;
-  padding: 0 20px clamp(28px, 4vw, 40px);
+  gap: 8px 0;
+  padding: 0 20px clamp(28px, 4vw, 44px);
   font-family: var(--font-caps);
   font-size: 10px;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 /* -----------------------------------------------------------
- * Tablets and phones: one column
+ * Tablets and phones
  * ----------------------------------------------------------- */
 
-@media (max-width: 959px) {
-  .countdown-strip {
+@media (max-width: 900px) {
+  .days-grid {
     grid-template-columns: 1fr;
-    text-align: center;
-    padding: clamp(46px, 9vw, 64px) clamp(32px, 7vw, 56px);
-  }
-
-  .venue-band {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .venue-art {
-    height: clamp(300px, 70vw, 560px);
-    min-height: 0;
-    mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
-    mask-position: top left, bottom left;
-    mask-size: 512px 6000px, 512px 6000px;
-    mask-repeat: repeat-x, repeat-x;
-    -webkit-mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
-    -webkit-mask-position: top left, bottom left;
-    -webkit-mask-size: 512px 6000px, 512px 6000px;
-    -webkit-mask-repeat: repeat-x, repeat-x;
-  }
-
-  .venue-copy {
-    text-align: center;
+    gap: 72px;
   }
 }
 
-@media (max-width: 760px) {
-  /* finer torn edges on small paper cards: the same strips at half size
-     (cards stay far shorter than the 3000px the halved strips cover; tall bands keep full size) */
-  .paper-panel {
-    mask-size: 256px 3000px, 256px 3000px, 1200px 256px, 1200px 256px;
-    -webkit-mask-size: 256px 3000px, 256px 3000px, 1200px 256px, 1200px 256px;
-  }
-
-  .countdown-grid {
+@media (max-width: 700px) {
+  .countdown-row {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 28px;
+    row-gap: 34px;
+    column-gap: 20px;
   }
 
-  .event-row {
+  .countdown-unit + .countdown-unit::before {
+    display: none;
+  }
+
+  .venue-arrival {
     grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .event-row::before,
-  .event-row:nth-child(even)::before {
-    left: 50%;
-    top: 22%;
-  }
-
-  .event-row__title,
-  .event-row:nth-child(even) .event-row__title {
-    order: 0;
-    text-align: center;
-  }
-
-  .event-row__date,
-  .event-row:nth-child(even) .event-row__date {
-    justify-content: center;
-  }
-
-  .event-row__card {
-    align-items: center;
-    text-align: center;
-    padding: 46px 34px;
-  }
-
-  .venue-cards {
-    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
