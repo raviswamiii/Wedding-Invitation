@@ -124,7 +124,7 @@ body {
   margin: 0.25em 0 0;
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 6vw, 5.4rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.005em;
@@ -135,7 +135,7 @@ body {
   max-width: 34em;
   margin: 20px auto 0;
   font-size: clamp(1.05rem, 1.8vw, 1.22rem);
-  font-style: italic;
+  font-style: normal;
   line-height: 1.6;
   color: var(--ink-muted);
 }
@@ -686,24 +686,25 @@ body {
   color: var(--ink-muted);
 }
 
-/* the couple's names in gold script, as on a printed invitation */
+/* the couple's names in gold, in the upright display serif so they read at a glance */
 .invite-card__names {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: clamp(12px, 2.4svh, 22px) 0 0;
-  font-family: var(--font-script);
-  font-size: clamp(2.6rem, 9.5vw, 4.1rem);
-  font-weight: 400;
-  line-height: 1.12;
-  color: #9a7a43;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 9vw, 3.9rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #8f6f38;
 }
 
 .invite-card__amp {
   margin: 0.02em 0;
   font-family: var(--font-display);
   font-size: 0.55em;
-  font-style: italic;
+  font-style: normal;
   line-height: 1;
   color: #9a7a43;
 }
@@ -713,7 +714,7 @@ body {
   margin: clamp(14px, 3svh, 24px) 0 0;
   font-family: var(--font-body);
   font-size: clamp(1rem, 2.6vw, 1.15rem);
-  font-style: italic;
+  font-style: normal;
   line-height: 1.45;
   color: var(--ink-muted);
 }
@@ -763,7 +764,7 @@ body {
   margin: 6px 0 0;
   font-family: var(--font-body);
   font-size: clamp(0.95rem, 2.4vw, 1.05rem);
-  font-style: italic;
+  font-style: normal;
   color: var(--ink-muted);
 }
 
@@ -782,7 +783,7 @@ body {
 .invite-card__venue span {
   font-family: var(--font-body);
   font-size: 1.05em;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: 0.02em;
   text-transform: none;
   color: var(--ink-muted);
@@ -894,13 +895,13 @@ body {
   margin: 40px 0;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 6vw, 4.4rem);
-  font-style: italic;
+  font-style: normal;
 }
 
 .countdown-date {
   margin: 0;
   font-size: clamp(1rem, 1.6vw, 1.15rem);
-  font-style: italic;
+  font-style: normal;
   color: var(--ink-muted);
 }
 
@@ -1016,7 +1017,7 @@ body {
   margin: 8px 0 0;
   font-family: var(--font-display);
   font-size: clamp(2.3rem, 3.4vw, 3rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   line-height: 1.05;
   color: var(--on-midnight);
@@ -1025,7 +1026,7 @@ body {
 .day__tagline {
   margin: 4px 0 0;
   font-size: 1.08rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--on-midnight-muted);
 }
 
@@ -1077,7 +1078,7 @@ body {
 .venue-address {
   margin: 16px 0 0;
   font-size: 1.15rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--ink-muted);
 }
 
@@ -1150,7 +1151,7 @@ body {
   margin: 12px 0 0;
   font-family: var(--font-display);
   font-size: clamp(3rem, 6.4vw, 4.8rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   line-height: 1.02;
 }
@@ -1159,16 +1160,18 @@ body {
   max-width: 24em;
   margin: 20px auto 0;
   font-size: 1.15rem;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.6;
   color: var(--ink-muted);
 }
 
 .closing-signature {
-  margin: 28px 0 0;
-  font-family: var(--font-script);
-  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  margin: 26px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 600;
   line-height: 1.2;
+  color: #8f6f38;
 }
 
 .closing-date {
