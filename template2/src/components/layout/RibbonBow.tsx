@@ -26,7 +26,7 @@ const TEX_L = 1024;
 const END_L = 192;
 const GATHER_L = 64;
 
-/** Knot height as a share of the screen height. Must match `--flap-tip` in globals.css (the flap's point). */
+/** Default knot height as a share of the screen height (globals.css sets `--knot-x` / `--knot-y` at the flap's point). */
 export const KNOT_Y = 0.56;
 /** Slice length along the ribbon, in CSS pixels. */
 const STEP = 2;
@@ -148,9 +148,16 @@ function arcLength(pts: Vec[]) {
   return s;
 }
 
-function geometry(w: number, h: number): Geometry {
+/** Knot position as shares of the layer's width and height (from `--knot-x` / `--knot-y`, set with the flap's shape). */
+function geometry(w: number, h: number, knotX = 0.5, knotY = KNOT_Y): Geometry {
   const r = Math.min(74, Math.max(40, Math.min(w, h) * 0.105));
-  return { w, h, cx: w / 2, ky: h * KNOT_Y, r };
+  return { w, h, cx: w * knotX, ky: h * knotY, r };
+}
+
+/** Reads a share (0-1) from a CSS custom property, falling back when it is missing. */
+function cssShare(el: Element, name: string, fallback: number) {
+  const value = parseFloat(getComputedStyle(el).getPropertyValue(name));
+  return Number.isFinite(value) && value > 0 && value < 1 ? value : fallback;
 }
 
 /** Where the pulled tail rests when the bow is tied. */
@@ -521,7 +528,7 @@ export function RibbonBow({ label, onTouched, onUntied }: RibbonBowProps) {
       const w = layer.clientWidth || window.innerWidth;
       const h = layer.clientHeight || window.innerHeight;
       const previous = g;
-      g = geometry(w, h);
+      g = geometry(w, h, cssShare(layer, "--knot-x", 0.5), cssShare(layer, "--knot-y", KNOT_Y));
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       shadow.width = Math.max(1, Math.round(w * SHADOW_SCALE));
