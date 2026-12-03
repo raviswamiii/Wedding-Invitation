@@ -288,7 +288,8 @@ body {
   position: absolute;
   inset: 0;
   z-index: 1;
-  filter: drop-shadow(0 -5px 9px rgb(30 22 14 / 0.3));
+  /* once the V is cut open, its edge shows the paper's thickness (a lit sliver), then the shadow onto the card */
+  filter: drop-shadow(0 -1px 0.8px rgb(252 247 236 / 0.5)) drop-shadow(0 -5px 9px rgb(30 22 14 / 0.3));
   transition: transform 1.3s cubic-bezier(0.55, 0, 0.3, 1) 0.85s;
   will-change: transform;
 }
@@ -323,9 +324,16 @@ body {
   -webkit-backface-visibility: hidden;
 }
 
-/* the only "edge" of the flap: the shadow it casts on the pocket */
+/*
+ * The flap's edge is the thickness of the paper: a sliver of lit cut edge, its darker underside, then the shadow
+ * the thick flap casts on the pocket (close and soft, then wider). All shadows, no drawn line.
+ */
 .envelope-flap-front {
-  filter: drop-shadow(0 3px 6px rgb(30 22 14 / 0.2)) drop-shadow(0 10px 16px rgb(30 22 14 / 0.12));
+  filter:
+    drop-shadow(0 1px 0.8px rgb(252 247 236 / 0.5))
+    drop-shadow(0 1.5px 1px rgb(70 52 32 / 0.3))
+    drop-shadow(0 4px 5px rgb(30 22 14 / 0.3))
+    drop-shadow(0 14px 22px rgb(30 22 14 / 0.18));
 }
 
 .envelope-flap-face {

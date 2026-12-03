@@ -9,10 +9,10 @@ import { useEffect, useRef } from "react";
  * threads) is laid along each piece of ribbon in thin slices, so it bends like fabric. Light comes only from soft
  * shading on top of the silk and a blurred shadow underneath.
  *
- * The guest unties it like a real bow:
+ * The guest unties it like a real bow, by pulling only:
  *   - drag a tail: the tail follows the finger, the loops shrink into the knot, the knot loosens;
  *     let go after pulling far enough and it finishes on its own (otherwise it springs back);
- *   - or simply tap: the same pull plays by itself.
+ *   - a tap does nothing. Keyboard users can press Enter / Space on the (invisible) bow, which plays the pull.
  * Once untied, the ribbon slides off the envelope (one end down and out with the pull, the other off the bottom)
  * and `onUntied` fires. Nothing fades out.
  */
@@ -634,7 +634,7 @@ export function RibbonBow({ label, onTouched, onUntied }: RibbonBowProps) {
       }, 2600);
     };
 
-    // --- pointer: drag a tail (or the bow) to pull, tap anywhere to let it pull itself
+    // --- pointer: drag a tail (or the bow) to pull; taps are ignored
     let pointerId: number | null = null;
     let downAt: Vec = { x: 0, y: 0 };
     let grabOffset: Vec = { x: 0, y: 0 };
@@ -693,10 +693,8 @@ export function RibbonBow({ label, onTouched, onUntied }: RibbonBowProps) {
       if (e.pointerId !== pointerId) return;
       pointerId = null;
       if (layer.hasPointerCapture(e.pointerId)) layer.releasePointerCapture(e.pointerId);
-      if (!moved) {
-        if (e.type === "pointerup") autoPull();
-        return;
-      }
+      // a tap does nothing: the ribbon only unties when it is actually pulled
+      if (!moved) return;
       if (mode !== "drag") return;
       if (pose.p >= COMMIT_AT) autoPull();
       else springBack();

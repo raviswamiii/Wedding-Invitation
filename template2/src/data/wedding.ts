@@ -68,10 +68,10 @@ export const wedding: WeddingData = {
   location,
 
   images: {
-    envelopePortrait: { src: "/images/opening/envelope-portrait-v2.webp", alt: "", width: 1600, height: 2400 },
-    envelopeLandscape: { src: "/images/opening/envelope-landscape-v2.webp", alt: "", width: 2560, height: 1600 },
-    cardPortrait: { src: "/images/opening/card-portrait-v2.webp", alt: "", width: 1600, height: 2400 },
-    cardLandscape: { src: "/images/opening/card-landscape-v2.webp", alt: "", width: 2560, height: 1600 },
+    envelopePortrait: { src: "/images/opening/envelope-portrait-v3.webp", alt: "", width: 1600, height: 2400 },
+    envelopeLandscape: { src: "/images/opening/envelope-landscape-v3.webp", alt: "", width: 2560, height: 1600 },
+    cardPortrait: { src: "/images/opening/card-portrait-v3.webp", alt: "", width: 1600, height: 2400 },
+    cardLandscape: { src: "/images/opening/card-landscape-v3.webp", alt: "", width: 2560, height: 1600 },
     countdownView: { src: "/images/sections/countdown-bridge-v2.webp", alt: "", width: 2560, height: 900 },
     eventsArch: {
       src: "/images/sections/events-gate-v2.webp",
@@ -242,13 +242,6 @@ export const wedding: WeddingData = {
       author: "Marianne North",
       license: "Public domain",
       url: "https://commons.wikimedia.org/wiki/File:Udaipur_from_island_of_Jagmandir._%271st_Janr._1879%27.jpg",
-    },
-    {
-      what: "Frangipani blossoms",
-      title: "Flowers of Jasmine Mango or Frangipani",
-      author: "Marianne North",
-      license: "Public domain",
-      url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Flowers_of_Jasmine_Mango_or_Frangipani,_Brazil_-_MN170_-_Marianne_North_Gallery.jpg",
     },
     {
       what: "Paper texture",
