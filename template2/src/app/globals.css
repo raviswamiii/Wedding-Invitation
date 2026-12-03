@@ -47,6 +47,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* decorations that hang past a card's edge (the dried sprigs) must never make the page wider than the screen:
+   on phones that widens the whole layout, so the envelope no longer matches the screen */
+main {
+  overflow-x: clip;
+}
+
 body::selection {
   background: #8f7b52;
   color: #fffaf0;
@@ -508,36 +514,39 @@ body {
  * Phones and other tall screens: the same top flap, but short and wide. Its point sits about 43% down, and its
  * edges run out at 45 degrees through the left and right sides, below the top corners (a long thin V on a tall
  * screen looked wrong). It opens upward as on wide screens.
+ * Every measure is taken from the envelope itself (% across, cqw for the 45-degree drop), never from the browser
+ * window, so the point stays exactly centred and both edges meet the sides at the same height.
  */
 @media (orientation: portrait) {
   .envelope {
+    container-type: size;
     --flap-shape: polygon(
       0 0,
       100% 0,
-      100% calc(44% - 50vw),
-      55vw calc(44% - 5vw),
-      53.75vw calc(44% - 3.906vw),
-      52.5vw calc(44% - 3.125vw),
-      51.25vw calc(44% - 2.656vw),
-      50vw calc(44% - 2.5vw),
-      48.75vw calc(44% - 2.656vw),
-      47.5vw calc(44% - 3.125vw),
-      46.25vw calc(44% - 3.906vw),
-      45vw calc(44% - 5vw),
-      0 calc(44% - 50vw)
+      100% calc(44% - 50cqw),
+      55% calc(44% - 5cqw),
+      53.75% calc(44% - 3.906cqw),
+      52.5% calc(44% - 3.125cqw),
+      51.25% calc(44% - 2.656cqw),
+      50% calc(44% - 2.5cqw),
+      48.75% calc(44% - 2.656cqw),
+      47.5% calc(44% - 3.125cqw),
+      46.25% calc(44% - 3.906cqw),
+      45% calc(44% - 5cqw),
+      0 calc(44% - 50cqw)
     );
     --pocket-shape: polygon(
-      0 calc(44% - 50vw),
-      45vw calc(44% - 5vw),
-      46.25vw calc(44% - 3.906vw),
-      47.5vw calc(44% - 3.125vw),
-      48.75vw calc(44% - 2.656vw),
-      50vw calc(44% - 2.5vw),
-      51.25vw calc(44% - 2.656vw),
-      52.5vw calc(44% - 3.125vw),
-      53.75vw calc(44% - 3.906vw),
-      55vw calc(44% - 5vw),
-      100% calc(44% - 50vw),
+      0 calc(44% - 50cqw),
+      45% calc(44% - 5cqw),
+      46.25% calc(44% - 3.906cqw),
+      47.5% calc(44% - 3.125cqw),
+      48.75% calc(44% - 2.656cqw),
+      50% calc(44% - 2.5cqw),
+      51.25% calc(44% - 2.656cqw),
+      52.5% calc(44% - 3.125cqw),
+      53.75% calc(44% - 3.906cqw),
+      55% calc(44% - 5cqw),
+      100% calc(44% - 50cqw),
       100% 100%,
       0 100%
     );
