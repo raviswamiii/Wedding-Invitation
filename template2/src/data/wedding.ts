@@ -105,6 +105,12 @@ export const wedding: WeddingData = {
       width: 823,
       height: 770,
     },
+    countdownView: {
+      src: "/images/sections/countdown-bridge.webp",
+      alt: "",
+      width: 2560,
+      height: 800,
+    },
     eventsArch: {
       src: "/images/sections/events-gate.webp",
       alt: "Painting of a palace gateway in Udaipur, with guests and an elephant arriving",
@@ -112,16 +118,22 @@ export const wedding: WeddingData = {
       height: 798,
     },
     venueView: {
-      src: "/images/sections/venue-lake.webp",
+      src: "/images/sections/venue-side.webp",
       alt: "Painting of Lake Pichola seen from a palace terrace, with the island palace and hills beyond",
-      width: 1800,
-      height: 1017,
+      width: 1500,
+      height: 1400,
     },
     closingView: {
-      src: "/images/sections/closing-terrace.webp",
+      src: "/images/sections/closing-wide.webp",
       alt: "",
-      width: 1600,
-      height: 914,
+      width: 2560,
+      height: 1460,
+    },
+    closingViewTall: {
+      src: "/images/sections/closing-tall.webp",
+      alt: "",
+      width: 1200,
+      height: 1700,
     },
   },
 
@@ -169,6 +181,7 @@ export const wedding: WeddingData = {
         },
         description:
           "Intricate henna, folk songs and garlands of marigold through a golden afternoon by the water.",
+        wash: "#7f9a52",
       },
       {
         id: "haldi",
@@ -182,6 +195,7 @@ export const wedding: WeddingData = {
           mapQuery: mainVenue.mapQuery,
         },
         description: "Turmeric, flowers and a long lakeside brunch with family and friends.",
+        wash: "#e3b23c",
       },
       {
         id: "sangeet",
@@ -195,6 +209,7 @@ export const wedding: WeddingData = {
           mapQuery: "Fateh Sagar Lake, Udaipur",
         },
         description: "An evening of performances, live music and dancing under the stars.",
+        wash: "#d0698a",
       },
       {
         id: "wedding",
@@ -205,6 +220,7 @@ export const wedding: WeddingData = {
         venue: mainVenue,
         description:
           "The ceremony that brings our families together, as the sun sets over Lake Pichola.",
+        wash: "#d4553f",
       },
       {
         id: "reception",
@@ -214,6 +230,7 @@ export const wedding: WeddingData = {
         end: eventDateTime("00:30", 1),
         venue: lawnsVenue,
         description: "Dinner, toasts and dancing to close the celebrations in style.",
+        wash: "#93a9dc",
       },
     ],
   },

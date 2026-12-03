@@ -101,7 +101,7 @@ body {
 .section-title {
   margin: 0.2em 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 7vw, 4.2rem);
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1;
@@ -112,7 +112,43 @@ body {
   color: #f6eedf;
 }
 
-/* Bare cotton paper where the paint stops: the ragged edge is a mask, never a border */
+/*
+ * Torn, hand-made edges built from repeating strips (never stretched, so any size stays crisp).
+ * Each strip is solid past its own edge, so intersecting them keeps corners torn too.
+ * .torn-edges: all four sides (paper cards, the night panel). .torn-band: top and bottom only (full-width bands).
+ */
+.torn-edges,
+.paper-panel {
+  mask-image:
+    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-l.png"),
+    url("/images/sections/edge-r.png");
+  mask-position: top left, bottom left, top left, top right;
+  mask-size: 512px 6000px, 512px 6000px, 2400px 512px, 2400px 512px;
+  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-l.png"),
+    url("/images/sections/edge-r.png");
+  -webkit-mask-position: top left, bottom left, top left, top right;
+  -webkit-mask-size: 512px 6000px, 512px 6000px, 2400px 512px, 2400px 512px;
+  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  -webkit-mask-composite: source-in;
+}
+
+.torn-band {
+  mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
+  mask-position: top left, bottom left;
+  mask-size: 512px 6000px, 512px 6000px;
+  mask-repeat: repeat-x, repeat-x;
+  mask-composite: intersect;
+  -webkit-mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
+  -webkit-mask-position: top left, bottom left;
+  -webkit-mask-size: 512px 6000px, 512px 6000px;
+  -webkit-mask-repeat: repeat-x, repeat-x;
+  -webkit-mask-composite: source-in;
+}
+
+/* Bare cotton paper where the paint stops (its torn edge comes from the mask above, never a border) */
 .paper-panel {
   position: relative;
   color: var(--ink);
@@ -121,12 +157,25 @@ body {
     radial-gradient(120% 90% at 50% 35%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 70%),
     url("/images/wedding/paper-seamless.webp");
   background-size: auto, 480px 480px;
-  mask-image: url("/images/opening/card-panel-mask.png");
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  -webkit-mask-image: url("/images/opening/card-panel-mask.png");
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
+}
+
+/* Full-width painting inside a band: slightly taller than its frame so the scroll drift never shows a gap */
+.band-art-drift {
+  position: absolute;
+  inset: -9% 0;
+}
+
+.band-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.band-container {
+  width: min(100% - 40px, 1200px);
+  margin: 0 auto;
 }
 
 /* a soft lift off the page, as a filter on a wrapper because the panel itself is masked */
@@ -628,62 +677,62 @@ body {
 }
 
 /* -----------------------------------------------------------
- * 2. Countdown
+ * 2. Countdown band
  * ----------------------------------------------------------- */
 
-.countdown-section {
+/* every band keeps its sprays and drifting art inside the screen's width (clip, not hidden: no scroll box) */
+.countdown-band,
+.events-band,
+.venue-band,
+.closing-band {
+  overflow-x: clip;
+}
+
+.countdown-band {
   position: relative;
-  padding: clamp(96px, 16vw, 160px) 20px clamp(120px, 22vw, 190px);
+  padding: clamp(28px, 4vw, 56px) 0 clamp(40px, 5vw, 80px);
+}
+
+.countdown-art {
+  position: relative;
+  height: clamp(260px, 44vw, 620px);
   overflow: hidden;
 }
 
-.countdown-stage {
+.countdown-body {
   position: relative;
-  width: min(100%, 540px);
-  margin: 0 auto;
-}
-
-.countdown-panel {
-  padding: clamp(46px, 9vw, 72px) clamp(28px, 7vw, 56px) clamp(40px, 8vw, 60px);
-  text-align: center;
-}
-
-.countdown-spray {
-  position: absolute;
   z-index: 2;
-  pointer-events: none;
+  width: min(100% - 32px, 1180px);
+  margin: calc(-1 * clamp(110px, 14vw, 220px)) auto 0;
 }
 
-.countdown-spray img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 8px 10px rgb(42 32 20 / 0.18));
+.countdown-strip-wrap {
+  position: relative;
 }
 
-.countdown-spray--top {
-  top: clamp(-90px, -12vw, -60px);
-  left: clamp(-120px, -14vw, -40px);
-  width: clamp(170px, 46vw, 300px);
-}
-
-.countdown-spray--bottom {
-  right: clamp(-120px, -14vw, -40px);
-  bottom: clamp(-30px, -4vw, -14px);
-  width: clamp(150px, 42vw, 280px);
-}
-
-/* the same spray turned upside down, reaching in from the lower corner */
-.countdown-spray--bottom img {
-  rotate: 180deg;
-}
-
-.countdown-stack {
+.countdown-strip {
   display: grid;
-  gap: clamp(12px, 2.6vw, 20px);
-  margin: clamp(26px, 5vw, 38px) 0 clamp(24px, 5vw, 34px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(48px, 6vw, 84px) clamp(48px, 6vw, 96px);
 }
 
-.countdown-row {
+.countdown-meta {
+  margin: 18px 0 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 28px);
+}
+
+.countdown-unit {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -694,7 +743,7 @@ body {
   height: 1em;
   overflow: hidden;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 11vw, 4.4rem);
+  font-size: clamp(3.2rem, 7vw, 6.4rem);
   font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -718,52 +767,73 @@ body {
 }
 
 .countdown-unit-label {
-  margin-top: 6px;
+  margin-top: 10px;
   font-family: var(--font-caps);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 .countdown-done {
-  margin: 30px 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
   font-style: italic;
+  text-align: center;
 }
 
-.countdown-footer-meta {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-style: italic;
-  color: var(--ink-muted);
+/* frangipani on the strip's outer corners: over the painting above and the paper below, never over text */
+.countdown-spray {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.countdown-spray img,
+.closing-spray img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgb(42 32 20 / 0.2));
+}
+
+.countdown-spray--left {
+  top: calc(-1 * clamp(96px, 12vw, 170px));
+  left: calc(-1 * clamp(10px, 3vw, 60px));
+  width: clamp(130px, 18vw, 260px);
+}
+
+/* the right spray mirrors the left one, over the painting at the strip's top-right corner */
+.countdown-spray--right {
+  top: calc(-1 * clamp(80px, 10vw, 150px));
+  right: calc(-1 * clamp(6px, 2vw, 40px));
+  width: clamp(110px, 15vw, 220px);
+}
+
+.countdown-spray--right img {
+  scale: -1 1;
+}
+
+.closing-spray--right img {
+  rotate: 180deg;
 }
 
 /* -----------------------------------------------------------
- * 3. Celebrations
+ * 3. Celebrations band
  * ----------------------------------------------------------- */
 
-.events-section {
+.events-band {
   position: relative;
-  padding: clamp(60px, 10vw, 110px) 16px clamp(80px, 12vw, 140px);
-  overflow: hidden;
+  padding-top: clamp(20px, 3vw, 40px);
 }
 
-.events-stage {
-  position: relative;
-  width: min(100%, 1060px);
-  margin: 0 auto;
-}
-
-/* the arched painting rests on the top edge of the night panel */
+/* the arched painting rests across the band's top edge */
 .events-arch {
   position: relative;
   z-index: 2;
-  width: min(86vw, 520px);
-  margin: 0 auto calc(-1 * clamp(70px, 14vw, 130px));
-  filter: drop-shadow(0 12px 20px rgb(20 26 44 / 0.25));
+  width: min(88vw, 560px);
+  margin: 0 auto calc(-1 * clamp(90px, 13vw, 170px));
+  filter: drop-shadow(0 14px 22px rgb(20 26 44 / 0.28));
 }
 
 .events-arch img {
@@ -771,212 +841,224 @@ body {
   height: auto;
 }
 
-.night-panel-shadow {
-  filter: drop-shadow(0 22px 40px rgb(16 22 40 / 0.3));
-}
-
-.night-panel {
-  /* side padding stays clear of the ragged edge (about 30px deep) */
-  padding: clamp(100px, 18vw, 170px) clamp(30px, 5vw, 64px) clamp(56px, 9vw, 90px);
-  text-align: center;
+.events-night {
+  position: relative;
+  padding: clamp(130px, 17vw, 220px) 0 clamp(90px, 10vw, 150px);
   color: #efe6d4;
   background-color: #14203b;
-  background-image: url("/images/sections/night-panel.webp");
-  background-size: cover;
-  background-position: center;
-  /* Ragged painted edge on all four sides, built from repeating strips (so a tall panel never stretches it).
-     Each strip is solid paint past its own edge; intersecting the four keeps every corner ragged too. */
-  mask-image:
-    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-l.png"),
-    url("/images/sections/edge-r.png");
-  mask-position: top left, bottom left, top left, top right;
-  mask-size: 512px 6000px, 512px 6000px, 2400px 512px, 2400px 512px;
-  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  mask-composite: intersect;
-  -webkit-mask-image:
-    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-l.png"),
-    url("/images/sections/edge-r.png");
-  -webkit-mask-position: top left, bottom left, top left, top right;
-  -webkit-mask-size: 512px 6000px, 512px 6000px, 2400px 512px, 2400px 512px;
-  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  -webkit-mask-composite: source-in;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgb(70 92 150 / 0.25), rgb(70 92 150 / 0) 70%),
+    url("/images/sections/night-band.webp");
+  background-size: auto, cover;
+  background-position: center, center;
+}
+
+.events-header {
+  text-align: center;
 }
 
 .events-subtitle {
-  max-width: 30em;
+  max-width: 32em;
   margin: 18px auto 0;
-  font-family: var(--font-body);
-  font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   font-style: italic;
   color: rgb(239 230 212 / 0.82);
 }
 
 .events-featured {
-  margin: clamp(30px, 5vw, 44px) auto clamp(38px, 6vw, 56px);
+  margin: clamp(30px, 4vw, 48px) auto clamp(56px, 8vw, 110px);
+  text-align: center;
 }
 
 .events-featured__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
   font-weight: 500;
   color: #f6eedf;
 }
 
 .events-featured__meta {
-  margin: 6px 0 20px;
+  margin: 6px 0 22px;
   font-size: 15px;
   font-style: italic;
   color: rgb(239 230 212 / 0.75);
 }
 
-/* wraps into rows of cards; a shorter last row stays centred */
-.events-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(16px, 3vw, 28px);
+.event-rows {
+  display: grid;
+  gap: clamp(56px, 9vw, 120px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.events-list > li {
-  display: flex;
-  flex: 0 1 280px;
-  min-width: min(100%, 250px);
-}
-
-.events-list > li > .reveal {
-  display: flex;
-  width: 100%;
-}
-
-.event-card {
-  display: flex;
-  flex-direction: column;
+/* one event: its name on one side, its card on the other; every second row is mirrored */
+.event-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  width: 100%;
-  padding: clamp(32px, 6vw, 44px) clamp(22px, 4vw, 32px) clamp(30px, 5vw, 40px);
-  text-align: center;
-  mask-image: url("/images/sections/card-mask-wide.png");
-  -webkit-mask-image: url("/images/sections/card-mask-wide.png");
-  transition: transform 0.4s ease;
+  gap: clamp(28px, 6vw, 96px);
 }
 
-.event-card:hover {
-  transform: translateY(-4px) rotate(-0.4deg);
+/* the event's own colour, as a soft glow behind its name */
+.event-row::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  width: min(70vw, 620px);
+  aspect-ratio: 1.4;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--wash) 38%, transparent), transparent);
+  pointer-events: none;
 }
 
-.event-card__date {
+.event-row:nth-child(even)::before {
+  left: 75%;
+}
+
+.event-row__title {
+  position: relative;
+  text-align: left;
+}
+
+.event-row:nth-child(even) .event-row__title {
+  order: 2;
+  text-align: right;
+}
+
+.event-row__date {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: baseline;
   margin: 0;
   font-family: var(--font-caps);
-  font-size: 11px;
-  letter-spacing: 0.26em;
+  font-size: 12px;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: rgb(239 230 212 / 0.75);
 }
 
-.event-card__date span {
-  color: var(--gold);
+.event-row:nth-child(even) .event-row__date {
+  justify-content: flex-end;
 }
 
-.event-card__name {
+.event-row__date span {
+  color: var(--wash);
+  filter: brightness(1.25);
+}
+
+.event-row__name {
   margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6vw, 3rem);
+  font-size: clamp(3.6rem, 9vw, 8rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1;
+  line-height: 0.92;
+  color: #f8f0e0;
 }
 
-.event-card__tagline {
-  margin: 6px 0 0;
-  font-family: var(--font-body);
-  font-size: 1.08rem;
+.event-row__tagline {
+  margin: 12px 0 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
   font-style: italic;
-  color: var(--gold);
+  color: color-mix(in srgb, var(--wash) 55%, #f4ecdc);
 }
 
-.event-card__desc {
-  max-width: 24em;
-  margin: 14px 0 0;
-  font-size: 15px;
+.event-row__card-wrap {
+  position: relative;
+}
+
+.event-row__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(40px, 5vw, 60px) clamp(40px, 5vw, 64px);
+}
+
+.event-row__desc {
+  margin: 0;
+  font-size: 1.08rem;
   line-height: 1.6;
   color: var(--ink-muted);
 }
 
-.event-card__meta {
+.event-row__meta {
   display: grid;
-  gap: 10px;
-  margin: 18px 0 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin: 22px 0 26px;
 }
 
-.event-card__meta dt {
+.event-row__meta dt {
   font-family: var(--font-caps);
   font-size: 10px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
-.event-card__meta dd {
-  margin: 2px 0 0;
+.event-row__meta dd {
+  margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 500;
-}
-
-.event-card .pill-link {
-  margin-top: auto;
+  line-height: 1.25;
 }
 
 /* -----------------------------------------------------------
- * 4. Venue
+ * 4. Venue band (split)
  * ----------------------------------------------------------- */
 
-.venue-section {
-  padding: clamp(80px, 12vw, 140px) 18px;
-  overflow: hidden;
-  text-align: center;
+.venue-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: min(100svh, 980px);
+  margin-top: clamp(40px, 6vw, 90px);
 }
 
-.venue-header {
-  max-width: 640px;
-  margin: 0 auto;
+/* the painting runs to the screen's left edge; its right edge is torn where it meets the paper */
+.venue-art {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  mask-image:
+    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-r.png");
+  mask-position: top left, bottom left, top right;
+  mask-size: 512px 6000px, 512px 6000px, 2400px 512px;
+  mask-repeat: repeat-x, repeat-x, repeat-y;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png"), url("/images/sections/edge-r.png");
+  -webkit-mask-position: top left, bottom left, top right;
+  -webkit-mask-size: 512px 6000px, 512px 6000px, 2400px 512px;
+  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y;
+  -webkit-mask-composite: source-in;
+}
+
+.venue-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(32px, 4vw, 52px);
+  padding: clamp(56px, 6vw, 100px) clamp(24px, 6vw, 96px);
 }
 
 .venue-address {
-  margin: 14px 0 0;
-  font-size: 1.08rem;
+  margin: 14px 0 24px;
+  font-size: 1.15rem;
   font-style: italic;
   color: var(--ink-muted);
 }
 
-.venue-view {
-  width: min(100%, 1000px);
-  margin: clamp(26px, 5vw, 44px) auto 0;
-}
-
-.venue-view img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 14px 22px rgb(42 32 20 / 0.16));
-}
-
-.venue-map {
-  margin-top: clamp(18px, 3vw, 26px);
-}
-
 .venue-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: clamp(18px, 4vw, 36px);
-  width: min(100%, 920px);
-  margin: clamp(40px, 7vw, 64px) auto 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
 }
 
 .venue-cards > .reveal {
@@ -985,7 +1067,7 @@ body {
 
 .venue-card {
   width: 100%;
-  padding: clamp(36px, 6vw, 52px) clamp(24px, 5vw, 40px);
+  padding: clamp(40px, 4vw, 54px) clamp(32px, 3.4vw, 44px);
 }
 
 .venue-card__heading {
@@ -1008,7 +1090,7 @@ body {
 }
 
 .venue-notes li {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   line-height: 1.5;
 }
 
@@ -1019,7 +1101,7 @@ body {
 
 .venue-hosted__name {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4.6vw, 2.2rem);
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.1;
@@ -1032,35 +1114,42 @@ body {
 }
 
 /* -----------------------------------------------------------
- * 5. Thank you & footer
+ * 5. Thank-you band & footer
  * ----------------------------------------------------------- */
 
-.closing-section {
+.closing-band {
   position: relative;
-  padding: clamp(40px, 7vw, 80px) 0 0;
+  margin-top: clamp(60px, 8vw, 120px);
+}
+
+.closing-art {
+  position: absolute;
+  inset: 0 0 clamp(70px, 8vw, 100px);
   overflow: hidden;
-  text-align: center;
 }
 
-.closing-view {
-  width: min(100%, 1100px);
-  margin: 0 auto;
-}
-
-.closing-view img {
-  width: 100%;
-  height: auto;
+.closing-art picture {
+  position: absolute;
+  inset: 0;
 }
 
 .closing-stage {
   position: relative;
   z-index: 2;
-  width: min(calc(100% - 40px), 480px);
-  margin: calc(-1 * clamp(70px, 16vw, 180px)) auto 0;
+  display: grid;
+  place-items: center;
+  min-height: min(100svh, 1000px);
+  padding: clamp(110px, 14vw, 180px) 24px clamp(150px, 16vw, 220px);
+}
+
+.closing-card-wrap {
+  position: relative;
+  width: min(100%, 520px);
 }
 
 .closing-card {
-  padding: clamp(46px, 8vw, 66px) clamp(26px, 6vw, 48px) clamp(40px, 7vw, 56px);
+  padding: clamp(56px, 7vw, 80px) clamp(36px, 6vw, 60px) clamp(48px, 6vw, 66px);
+  text-align: center;
 }
 
 .closing-spray {
@@ -1069,32 +1158,22 @@ body {
   pointer-events: none;
 }
 
-.closing-spray img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 8px 10px rgb(42 32 20 / 0.18));
-}
-
 .closing-spray--left {
-  top: clamp(-70px, -10vw, -40px);
-  left: clamp(-110px, -13vw, -34px);
-  width: clamp(150px, 40vw, 260px);
+  top: calc(-1 * clamp(80px, 10vw, 140px));
+  left: calc(-1 * clamp(40px, 8vw, 130px));
+  width: clamp(130px, 18vw, 240px);
 }
 
 .closing-spray--right {
-  right: clamp(-110px, -13vw, -34px);
-  bottom: clamp(-26px, -3vw, -12px);
-  width: clamp(140px, 36vw, 240px);
-}
-
-.closing-spray--right img {
-  rotate: 180deg;
+  right: calc(-1 * clamp(40px, 8vw, 130px));
+  bottom: calc(-1 * clamp(70px, 9vw, 130px));
+  width: clamp(120px, 16vw, 220px);
 }
 
 .closing-title {
   margin: 8px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 10vw, 4.6rem);
+  font-size: clamp(3.2rem, 8vw, 5.4rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1;
@@ -1103,7 +1182,7 @@ body {
 .closing-message {
   max-width: 22em;
   margin: 18px auto 0;
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   font-style: italic;
   color: var(--ink-muted);
 }
@@ -1111,13 +1190,13 @@ body {
 .closing-signature {
   margin: 24px 0 0;
   font-family: var(--font-script);
-  font-size: clamp(2.2rem, 7vw, 2.8rem);
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
   line-height: 1.2;
   color: var(--ink);
 }
 
 .closing-date {
-  margin: 6px 0 26px;
+  margin: 6px 0 28px;
   font-family: var(--font-caps);
   font-size: 11px;
   letter-spacing: 0.28em;
@@ -1126,17 +1205,98 @@ body {
 }
 
 .closing-footer {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 28px;
-  margin-top: clamp(96px, 16vw, 130px);
-  padding: 26px 20px 30px;
+  gap: 10px 32px;
+  padding: 0 20px clamp(28px, 4vw, 40px);
   font-family: var(--font-caps);
   font-size: 10px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink-muted);
+}
+
+/* -----------------------------------------------------------
+ * Tablets and phones: one column
+ * ----------------------------------------------------------- */
+
+@media (max-width: 959px) {
+  .countdown-strip {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: clamp(46px, 9vw, 64px) clamp(32px, 7vw, 56px);
+  }
+
+  .venue-band {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .venue-art {
+    height: clamp(300px, 70vw, 560px);
+    min-height: 0;
+    mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
+    mask-position: top left, bottom left;
+    mask-size: 512px 6000px, 512px 6000px;
+    mask-repeat: repeat-x, repeat-x;
+    -webkit-mask-image: url("/images/sections/edge-t.png"), url("/images/sections/edge-b.png");
+    -webkit-mask-position: top left, bottom left;
+    -webkit-mask-size: 512px 6000px, 512px 6000px;
+    -webkit-mask-repeat: repeat-x, repeat-x;
+  }
+
+  .venue-copy {
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) {
+  /* finer torn edges on small paper cards: the same strips at half size
+     (cards stay far shorter than the 3000px the halved strips cover; tall bands keep full size) */
+  .paper-panel {
+    mask-size: 256px 3000px, 256px 3000px, 1200px 256px, 1200px 256px;
+    -webkit-mask-size: 256px 3000px, 256px 3000px, 1200px 256px, 1200px 256px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+
+  .event-row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .event-row::before,
+  .event-row:nth-child(even)::before {
+    left: 50%;
+    top: 22%;
+  }
+
+  .event-row__title,
+  .event-row:nth-child(even) .event-row__title {
+    order: 0;
+    text-align: center;
+  }
+
+  .event-row__date,
+  .event-row:nth-child(even) .event-row__date {
+    justify-content: center;
+  }
+
+  .event-row__card {
+    align-items: center;
+    text-align: center;
+    padding: 46px 34px;
+  }
+
+  .venue-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* -----------------------------------------------------------

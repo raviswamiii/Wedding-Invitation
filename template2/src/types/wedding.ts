@@ -32,6 +32,8 @@ export interface WeddingEvent {
   end: string;
   venue: Venue;
   description: string;
+  /** Soft glow of colour behind this event's name, any CSS colour, for example "#e3b23c". */
+  wash: string;
 }
 
 /** Credit line for an artwork, photo, or texture. */
@@ -70,12 +72,16 @@ export interface WeddingData {
   images: {
     /** Frangipani spray (transparent), tucked around the countdown and thank-you cards. */
     frangipani: ImageAsset;
-    /** Arched painting over the celebrations panel. */
+    /** Wide painted panorama across the top of the countdown. */
+    countdownView: ImageAsset;
+    /** Arched painting over the celebrations. */
     eventsArch: ImageAsset;
-    /** Wide painting of the venue. */
+    /** Painting filling one half of the venue section (cropped to fit). */
     venueView: ImageAsset;
-    /** Painting above the thank-you card. */
+    /** Painting behind the thank-you card on wide screens. */
     closingView: ImageAsset;
+    /** Painting behind the thank-you card on tall screens (phones). */
+    closingViewTall: ImageAsset;
     /** Painted envelope front for tall screens (phones). The flap is cut from the same painting. */
     envelopePortrait: ImageAsset;
     /** Painted envelope front for wide screens. */

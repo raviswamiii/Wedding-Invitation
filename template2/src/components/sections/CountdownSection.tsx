@@ -18,8 +18,9 @@ function computeRemaining(targetMs: number, nowMs: number) {
 }
 
 /**
- * Live countdown on a cream cotton-paper card whose edge is where the paint stops,
- * with painted frangipani sprays tucked over two corners. Each number rolls softly when it changes.
+ * Countdown band: a full-width painted panorama of Udaipur with torn paper edges, and a wide cream paper strip
+ * resting over its lower edge. Title on the left, the four numbers in a row on the right (2 x 2 on phones).
+ * Frangipani sits on the strip's corners, outside the text. Each number rolls softly when it changes.
  */
 export function CountdownSection() {
   const { countdown, images, location, site, venue, weddingDate } = wedding;
@@ -41,75 +42,84 @@ export function CountdownSection() {
     { key: "seconds", label: countdown.units.seconds, value: remaining.seconds },
   ];
   const city = location.split(",")[0].trim();
-  const spray = images.frangipani;
+  const { countdownView: view, frangipani: spray } = images;
 
   return (
-    <section className="countdown-section paper-surface" id="countdown" aria-labelledby="countdown-title">
-      <Reveal variant="zoom" className="countdown-stage">
-        <Drift y={-50} rotate={-4} className="countdown-spray countdown-spray--top">
-          <Image
-            src={spray.src}
-            alt=""
-            width={spray.width}
-            height={spray.height}
-            sizes="(min-width: 768px) 300px, 46vw"
-            className="sway"
-          />
+    <section className="countdown-band" id="countdown" aria-labelledby="countdown-title">
+      <div className="countdown-art torn-band" aria-hidden="true">
+        <Drift y={70} className="band-art-drift">
+          <Image src={view.src} alt="" fill sizes="100vw" className="band-art-img" />
         </Drift>
-        <Drift y={60} rotate={5} className="countdown-spray countdown-spray--bottom">
-          <Image
-            src={spray.src}
-            alt=""
-            width={spray.width}
-            height={spray.height}
-            sizes="(min-width: 768px) 280px, 42vw"
-            className="sway sway--slow"
-          />
-        </Drift>
+      </div>
 
-        <div className="paper-panel-shadow">
-          <div className="paper-panel countdown-panel">
-            <p className="eyebrow-caps">{countdown.eyebrow}</p>
-            <h2 id="countdown-title" className="section-title">
-              {countdown.title}
-            </h2>
+      <div className="countdown-body">
+        <Reveal className="countdown-strip-wrap">
+          <Drift y={-40} rotate={-4} className="countdown-spray countdown-spray--left">
+            <Image
+              src={spray.src}
+              alt=""
+              width={spray.width}
+              height={spray.height}
+              sizes="(min-width: 768px) 260px, 34vw"
+              className="sway"
+            />
+          </Drift>
+          <Drift y={40} rotate={5} className="countdown-spray countdown-spray--right">
+            <Image
+              src={spray.src}
+              alt=""
+              width={spray.width}
+              height={spray.height}
+              sizes="(min-width: 768px) 240px, 32vw"
+              className="sway sway--slow"
+            />
+          </Drift>
 
-            {now !== null && now >= targetMs ? (
-              <p className="countdown-done" role="status">
-                {countdown.doneLabel}
-              </p>
-            ) : (
-              <div className="countdown-stack" role="timer" aria-live="off" aria-label={countdown.title}>
-                {units.map((unit, index) => {
-                  const text =
-                    now === null
-                      ? "—"
-                      : unit.key === "days"
-                        ? String(unit.value)
-                        : String(unit.value).padStart(2, "0");
-                  return (
-                    <Reveal key={unit.key} delay={0.25 + index * 0.12} className="countdown-row">
-                      <span className="countdown-number">
-                        {/* a new key on each change replays the roll-in */}
-                        <span key={text} className="countdown-digits">
-                          {text}
-                        </span>
-                      </span>
-                      <span className="countdown-unit-label">{unit.label}</span>
-                    </Reveal>
-                  );
-                })}
+          <div className="paper-panel-shadow">
+            <div className="paper-panel countdown-strip">
+              <div className="countdown-intro">
+                <p className="eyebrow-caps">{countdown.eyebrow}</p>
+                <h2 id="countdown-title" className="section-title">
+                  {countdown.title}
+                </h2>
+                <p className="countdown-meta">
+                  {formatLongDate(weddingDate, site)}
+                  <br />
+                  {venue.venue.name}, {city}
+                </p>
               </div>
-            )}
 
-            <p className="countdown-footer-meta">
-              {formatLongDate(weddingDate, site)}
-              <span aria-hidden="true"> · </span>
-              {venue.venue.name}, {city}
-            </p>
+              {now !== null && now >= targetMs ? (
+                <p className="countdown-done" role="status">
+                  {countdown.doneLabel}
+                </p>
+              ) : (
+                <div className="countdown-grid" role="timer" aria-live="off" aria-label={countdown.title}>
+                  {units.map((unit, index) => {
+                    const text =
+                      now === null
+                        ? "—"
+                        : unit.key === "days"
+                          ? String(unit.value)
+                          : String(unit.value).padStart(2, "0");
+                    return (
+                      <Reveal key={unit.key} variant="zoom" delay={0.2 + index * 0.12} className="countdown-unit">
+                        <span className="countdown-number">
+                          {/* a new key on each change replays the roll-in */}
+                          <span key={text} className="countdown-digits">
+                            {text}
+                          </span>
+                        </span>
+                        <span className="countdown-unit-label">{unit.label}</span>
+                      </Reveal>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }
