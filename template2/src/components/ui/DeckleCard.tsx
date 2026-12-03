@@ -5,8 +5,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { wedding } from "@/data/wedding";
 
 /*
- * A card of thick handmade cotton paper: soft, feathered deckle edges (no straight cut, no outline), a jute twine
- * bow tied across the top-right corner and a sprig of dried baby's breath laid along the right edge.
+ * A card of thick handmade cotton paper: soft, feathered deckle edges (no straight cut, no outline) and a jute
+ * twine bow tied across the top-right corner.
  *
  * The deckle edge is an SVG mask built for the card's exact size (rebuilt when it resizes): an uneven outer fringe
  * of thinner, half-translucent paper and the full-strength sheet just inside it.
@@ -91,7 +91,7 @@ export function DeckleCard({
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const paperRef = useRef<HTMLDivElement>(null);
-  const { cardTwine, cardSprig } = wedding.images;
+  const { cardTwine } = wedding.images;
 
   useEffect(() => {
     const card = cardRef.current;
@@ -119,15 +119,6 @@ export function DeckleCard({
         <div ref={paperRef} className="deckle__paper" />
       </div>
       {children}
-      <Image
-        src={cardSprig.src}
-        alt={cardSprig.alt}
-        width={cardSprig.width}
-        height={cardSprig.height}
-        sizes="120px"
-        className="deckle__sprig"
-        draggable={false}
-      />
       <Image
         src={cardTwine.src}
         alt={cardTwine.alt}

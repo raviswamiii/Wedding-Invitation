@@ -89,9 +89,7 @@ export const wedding: WeddingData = {
     },
     closingView: { src: "/images/sections/closing-wide-v2.webp", alt: "", width: 2560, height: 1460 },
     closingViewTall: { src: "/images/sections/closing-tall-v2.webp", alt: "", width: 1200, height: 1700 },
-    cardTwine: { src: "/images/cards/twine-bow.webp", alt: "", width: 520, height: 520 },
-    cardSprig: { src: "/images/cards/dried-sprig.webp", alt: "", width: 400, height: 920 },
-  },
+    cardTwine: { src: "/images/cards/twine-bow.webp", alt: "", width: 520, height: 520 },  },
 
   opening: {
     tapLabel: "Pull the ribbon to open",

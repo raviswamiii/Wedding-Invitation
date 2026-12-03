@@ -172,7 +172,7 @@ body {
 
 /*
  * Handmade-paper card (see DeckleCard.tsx): thick cream cotton paper with soft deckled edges, lying on the page
- * with a close and a wide shadow, a jute twine bow across its top-right corner and dried baby's breath at its side.
+ * with a close and a wide shadow, and a jute twine bow across its top-right corner.
  */
 .deckle {
   position: relative;
@@ -216,20 +216,6 @@ body {
   z-index: 2;
   width: clamp(72px, 9vw, 128px);
   height: auto;
-  pointer-events: none;
-}
-
-/* dried baby's breath laid along the right edge, its stem running past the foot of the card */
-.deckle__sprig {
-  position: absolute;
-  right: calc(-1 * clamp(34px, 3.2vw, 46px));
-  bottom: calc(-1 * clamp(14px, 2vw, 28px));
-  z-index: 2;
-  width: clamp(56px, 6.6vw, 96px);
-  height: auto;
-  rotate: 7deg;
-  transform-origin: 50% 100%;
-  filter: drop-shadow(1px 3px 3px rgb(40 28 16 / 0.22));
   pointer-events: none;
 }
 

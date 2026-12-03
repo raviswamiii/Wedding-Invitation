@@ -91,10 +91,7 @@ export interface WeddingData {
     /** Painting behind the thank-you card on tall screens (phones). */
     closingViewTall: ImageAsset;
     /** Jute twine bow (transparent) tied across the top-right corner of every card. */
-    cardTwine: ImageAsset;
-    /** Sprig of dried baby's breath (transparent) laid along the right edge of every card. */
-    cardSprig: ImageAsset;
-  };
+    cardTwine: ImageAsset;  };
   opening: {
     /** Short prompt shown under the bow until the guest touches the ribbon. */
     tapLabel: string;
