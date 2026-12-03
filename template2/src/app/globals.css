@@ -255,6 +255,20 @@ body {
 
 .envelope {
   --flap-tip: 56%;
+  /* the flap: a V hinged on the top edge, its point softly rounded (a short curve instead of a sharp tip) */
+  --flap-shape: polygon(
+    0 0,
+    100% 0,
+    53% calc(var(--flap-tip) * 0.94),
+    52.25% calc(var(--flap-tip) * 0.9531),
+    51.5% calc(var(--flap-tip) * 0.9625),
+    50.75% calc(var(--flap-tip) * 0.9681),
+    50% calc(var(--flap-tip) * 0.97),
+    49.25% calc(var(--flap-tip) * 0.9681),
+    48.5% calc(var(--flap-tip) * 0.9625),
+    47.75% calc(var(--flap-tip) * 0.9531),
+    47% calc(var(--flap-tip) * 0.94)
+  );
   position: fixed;
   inset: 0;
   z-index: 40;
@@ -302,7 +316,22 @@ body {
 }
 
 .envelope[data-phase="opening"] .envelope-body {
-  clip-path: polygon(0 0, 50% var(--flap-tip), 100% 0, 100% 100%, 0 100%);
+  /* the V, with its point softly rounded (the same curve as the flap's tip) */
+  clip-path: polygon(
+    0 0,
+    47% calc(var(--flap-tip) * 0.94),
+    47.75% calc(var(--flap-tip) * 0.9531),
+    48.5% calc(var(--flap-tip) * 0.9625),
+    49.25% calc(var(--flap-tip) * 0.9681),
+    50% calc(var(--flap-tip) * 0.97),
+    50.75% calc(var(--flap-tip) * 0.9681),
+    51.5% calc(var(--flap-tip) * 0.9625),
+    52.25% calc(var(--flap-tip) * 0.9531),
+    53% calc(var(--flap-tip) * 0.94),
+    100% 0,
+    100% 100%,
+    0 100%
+  );
 }
 
 /* Flap: the same painting, cut to a V, hinged on the top edge */
@@ -339,7 +368,7 @@ body {
 .envelope-flap-face {
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% var(--flap-tip));
+  clip-path: var(--flap-shape);
 }
 
 /* a touch more light on the flap than on the pocket, as a raised layer of paper catches it */
@@ -354,7 +383,7 @@ body {
 /* inside of the flap: plain cotton paper, seen only while it swings up */
 .envelope-flap-back {
   transform: rotateY(180deg);
-  clip-path: polygon(0 0, 100% 0, 50% var(--flap-tip));
+  clip-path: var(--flap-shape);
   background-color: #efe9dd;
   background-image:
     linear-gradient(0deg, rgb(60 46 32 / 0.16), rgb(60 46 32 / 0) 60%),
