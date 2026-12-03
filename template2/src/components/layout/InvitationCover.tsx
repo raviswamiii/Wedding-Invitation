@@ -1,6 +1,5 @@
 "use client";
 
-import { getImageProps } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RibbonBow } from "@/components/layout/RibbonBow";
 import { wedding } from "@/data/wedding";
@@ -14,22 +13,25 @@ const OPENING_MS = 3200;
  * The painted envelope. Body and flap are cut from one painting, so the picture runs across the flap's edge
  * unbroken; the edge shows only through the soft shadow the flap casts. Portrait art on tall screens, landscape art
  * on wide ones.
+ *
+ * The files are used exactly as stored (not resized on request), the same files the page head preloads (see
+ * layout.tsx), so the painting is already there when the envelope is first drawn.
  */
 function EnvelopeArt() {
   const { envelopePortrait, envelopeLandscape } = wedding.images;
-  const common = { alt: "", sizes: "100vw", fetchPriority: "high" as const, loading: "eager" as const };
-  const {
-    props: { srcSet: wide },
-  } = getImageProps({ ...common, ...envelopeLandscape });
-  const {
-    props: { srcSet: tall, ...rest },
-  } = getImageProps({ ...common, ...envelopePortrait });
   return (
     <picture className="envelope-art">
-      <source media="(orientation: landscape)" srcSet={wide} />
-      <source srcSet={tall} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- decorative, alt="" comes from getImageProps */}
-      <img {...rest} draggable={false} />
+      <source media="(orientation: landscape)" srcSet={envelopeLandscape.src} />
+      <img
+        src={envelopePortrait.src}
+        alt=""
+        width={envelopePortrait.width}
+        height={envelopePortrait.height}
+        fetchPriority="high"
+        loading="eager"
+        decoding="sync"
+        draggable={false}
+      />
     </picture>
   );
 }
@@ -49,6 +51,12 @@ export function InvitationCover({ onOpened }: { onOpened: () => void }) {
     return () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
+  }, []);
+
+  // a refresh always starts at the top, under the envelope (the browser must not restore an old scroll position)
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   const handleTouched = useCallback(() => setTouched(true), []);

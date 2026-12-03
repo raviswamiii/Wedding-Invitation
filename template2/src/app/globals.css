@@ -397,6 +397,14 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/*
+ * Envelope-coloured fill from the very first frame, while sealed, so nothing behind it (the invitation) can show
+ * while its painting arrives (the painting is preloaded in the page head). It goes as soon as the envelope opens.
+ */
+.envelope[data-phase="sealed"] {
+  background: linear-gradient(180deg, #e4ddd0 0%, #ddd6c8 28%, #b7aa8f 52%, #bfc2bf 78%, #cbcfcd 100%);
+}
+
 .envelope-art,
 .envelope-art img {
   position: absolute;
