@@ -3,15 +3,14 @@ import { InvitationExperience } from "@/components/layout/InvitationExperience";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 import { CountdownSection } from "@/components/sections/CountdownSection";
 import { EventsSection } from "@/components/sections/EventsSection";
-import { HeroSection } from "@/components/sections/HeroSection";
+import { InvitationCardSection } from "@/components/sections/InvitationCardSection";
 import { VenueSection } from "@/components/sections/VenueSection";
-import { wedding } from "@/data/wedding";
 
-/** Envelope & cardstock textures fetched immediately so the opening screen appears crisp. */
+/** Silk ribbon textures fetched first, so the bow is drawn together with the envelope painting. */
 const OPENING_ASSETS = [
-  "/images/wedding/paper-seamless.webp",
-  "/images/satin-texture.webp",
-  wedding.images.oliveBranch.src,
+  "/images/opening/ribbon-silk.webp",
+  "/images/opening/ribbon-silk-end.webp",
+  "/images/opening/ribbon-gather.webp",
 ];
 
 export default function Home() {
@@ -22,7 +21,7 @@ export default function Home() {
   return (
     <InvitationExperience>
       <main id="main" tabIndex={-1}>
-        <HeroSection />
+        <InvitationCardSection />
         <CountdownSection />
         <EventsSection />
         <VenueSection />

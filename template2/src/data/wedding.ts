@@ -129,47 +129,34 @@ export const wedding: WeddingData = {
       width: 204,
       height: 204,
     },
-    satinBow: {
-      src: "/images/wedding/satin-bow.webp",
+    envelopePortrait: {
+      src: "/images/opening/envelope-portrait.webp",
       alt: "",
-      width: 900,
-      height: 640,
+      width: 1600,
+      height: 2400,
     },
-    bowLoopLeft: {
-      src: "/images/wedding/bow-loop-left.webp",
+    envelopeLandscape: {
+      src: "/images/opening/envelope-landscape.webp",
       alt: "",
-      width: 380,
-      height: 260,
+      width: 2560,
+      height: 1600,
     },
-    bowLoopRight: {
-      src: "/images/wedding/bow-loop-right.webp",
+    cardPortrait: {
+      src: "/images/opening/card-portrait.webp",
       alt: "",
-      width: 380,
-      height: 260,
+      width: 1600,
+      height: 2400,
     },
-    bowTailLeft: {
-      src: "/images/wedding/bow-tail-left.webp",
+    cardLandscape: {
+      src: "/images/opening/card-landscape.webp",
       alt: "",
-      width: 260,
-      height: 380,
-    },
-    bowTailRight: {
-      src: "/images/wedding/bow-tail-right.webp",
-      alt: "",
-      width: 260,
-      height: 380,
-    },
-    bowKnot: {
-      src: "/images/wedding/bow-knot.webp",
-      alt: "",
-      width: 120,
-      height: 120,
+      width: 2560,
+      height: 1600,
     },
   },
 
   opening: {
-    eyebrow: "You are invited",
-    tapLabel: "Tap the ribbon to untie",
+    tapLabel: "Pull the ribbon to open",
     openLabel: "Untie the ribbon and open the wedding invitation",
   },
 
@@ -272,6 +259,41 @@ export const wedding: WeddingData = {
   },
 
   credits: [
+    {
+      what: "Envelope painting (cropped, repainted)",
+      title: "Lake at Oodeypore, India",
+      author: "Edwin Lord Weeks",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Edwin_lord_weeks_lake_at_oodeypore_india_060944).jpg",
+    },
+    {
+      what: "Card painting, phones (repainted)",
+      title: "Pichola Lake and Island of Jagmandir, Udaipur (1878)",
+      author: "Marianne North",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Pichola_Lake_and_Island_of_Jagmandir,_Udaipur._%27Decr._1878%27_-_WD3251_-_British_Library.jpg",
+    },
+    {
+      what: "Card painting, wide screens (repainted)",
+      title: "Jagniwas Palace, Udaipur (1879)",
+      author: "Marianne North",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Jagniwas_Palace,_Udaipur._%27Janr._1879%27_-_WD3252_-_British_Library.jpg",
+    },
+    {
+      what: "Frangipani blossoms",
+      title: "Flowers of Jasmine Mango or Frangipani",
+      author: "Marianne North",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Flowers_of_Jasmine_Mango_or_Frangipani,_Brazil_-_MN170_-_Marianne_North_Gallery.jpg",
+    },
+    {
+      what: "Leaves behind the blossoms",
+      title: "Jasmine",
+      author: "Janet Dick",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Janet_Dick_-_Jasmine_-_8261.jpg",
+    },
     {
       what: "Paper texture",
       title: "Old Paper Texture",

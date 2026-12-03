@@ -1,0 +1,157 @@
+- generic [active] [ref=e1]:
+  - main [ref=e3]:
+    - region [ref=e4]:
+      - generic [ref=e7]:
+        - paragraph [ref=e8]: Together with their families
+        - heading [level=1] [ref=e9]:
+          - generic [ref=e10]: Diana
+          - generic [aria-hidden] [ref=e11]: "&"
+          - generic [ref=e12]: and
+          - generic [ref=e13]: Richard
+        - paragraph [ref=e14]: cordially invite you to celebrate their wedding
+        - time [ref=e15]:
+          - generic [ref=e16]: Tuesday
+          - generic [ref=e17]: "27"
+          - generic [ref=e18]: July 2027
+        - paragraph [ref=e19]: 17:00
+        - paragraph [ref=e20]:
+          - text: Son Marroig
+          - generic [ref=e21]: Deià, Mallorca
+      - link [ref=e22] [cursor=pointer]:
+        - /url: "#countdown"
+        - text: Scroll to explore
+    - region [ref=e23]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - heading [level=2] [ref=e31]: Countdown
+          - paragraph [ref=e32]: This July twenty-seventh
+        - timer [ref=e33]:
+          - generic [ref=e34]:
+            - generic [ref=e35]: "236"
+            - generic [ref=e36]: Days
+          - generic [ref=e37]:
+            - generic [ref=e38]: "08"
+            - generic [ref=e39]: Hours
+          - generic [ref=e40]:
+            - generic [ref=e41]: "08"
+            - generic [ref=e42]: Minutes
+          - generic [ref=e43]:
+            - generic [ref=e44]: "18"
+            - generic [ref=e45]: Seconds
+        - paragraph [ref=e46]: Tuesday, 27 July 2027 · Son Marroig, Deià
+    - region [ref=e47]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - paragraph [ref=e52]: Join us by the sea
+          - heading [level=2] [ref=e53]: The Celebration
+          - paragraph [ref=e54]: Three sun-drenched days of toasts, music, and coastal dinners in Deià.
+        - generic [ref=e56]:
+          - heading [level=3] [ref=e57]: Son Marroig
+          - paragraph [ref=e58]: Carretera de Valldemossa a Deià, km 65, 07179 Deià, Mallorca · 17:00
+          - link [ref=e59] [cursor=pointer]:
+            - /url: https://www.google.com/maps/search/?api=1&query=Son%20Marroig%2C%20Dei%C3%A0%2C%20Mallorca
+            - text: View in map
+        - generic [ref=e60]:
+          - article [ref=e62]:
+            - generic [ref=e63]: Mon 26 Jul
+            - heading [level=3] [ref=e64]: Welcome Drinks
+            - paragraph [ref=e65]: Sunset aperitivo on the terrace
+            - paragraph [ref=e66]: An unhurried evening of chilled citrus spritzes, local tapas, and warm reunions above the olive groves.
+            - generic [ref=e67]:
+              - generic [ref=e68]:
+                - strong [ref=e69]: When
+                - text: 18:30 – 21:30
+              - generic [ref=e70]:
+                - strong [ref=e71]: Where
+                - text: Mirador Terrace, Hotel Belmond La Residencia
+            - link [ref=e72] [cursor=pointer]:
+              - /url: https://www.google.com/maps/search/?api=1&query=La%20Residencia%2C%20Dei%C3%A0%2C%20Mallorca
+              - text: View in map
+          - article [ref=e74]:
+            - generic [ref=e75]: Tue 27 Jul
+            - heading [level=3] [ref=e76]: The Ceremony
+            - paragraph [ref=e77]: Vows overlooking the sea
+            - paragraph [ref=e78]: Exchange of vows beneath the white marble pavilion with panoramic views across the Mediterranean cliffs.
+            - generic [ref=e79]:
+              - generic [ref=e80]:
+                - strong [ref=e81]: When
+                - text: 17:00 – 18:15
+              - generic [ref=e82]:
+                - strong [ref=e83]: Where
+                - text: The Marble Pavilion, Son Marroig
+            - link [ref=e84] [cursor=pointer]:
+              - /url: https://www.google.com/maps/search/?api=1&query=Son%20Marroig%2C%20Dei%C3%A0%2C%20Mallorca
+              - text: View in map
+          - article [ref=e86]:
+            - generic [ref=e87]: Tue 27 Jul
+            - heading [level=3] [ref=e88]: Dinner & Dancing
+            - paragraph [ref=e89]: Candlelit courtyard feast
+            - paragraph [ref=e90]: Long tables beneath olive trees, heartfelt toasts, and dancing under the summer stars until late.
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - strong [ref=e93]: When
+                - text: 18:30 – 1:00
+              - generic [ref=e94]:
+                - strong [ref=e95]: Where
+                - text: Son Marroig
+            - link [ref=e96] [cursor=pointer]:
+              - /url: https://www.google.com/maps/search/?api=1&query=Son%20Marroig%2C%20Dei%C3%A0%2C%20Mallorca
+              - text: View in map
+          - article [ref=e98]:
+            - generic [ref=e99]: Wed 28 Jul
+            - heading [level=3] [ref=e100]: Farewell Brunch
+            - paragraph [ref=e101]: Morning coffee & sea breeze
+            - paragraph [ref=e102]: Fresh pastries, espresso, and one last afternoon swim before everyone travels onward.
+            - generic [ref=e103]:
+              - generic [ref=e104]:
+                - strong [ref=e105]: When
+                - text: 11:00 – 14:00
+              - generic [ref=e106]:
+                - strong [ref=e107]: Where
+                - text: Cala Deià Seaside Terrace
+            - link [ref=e108] [cursor=pointer]:
+              - /url: https://www.google.com/maps/search/?api=1&query=Cala%20Dei%C3%A0%2C%20Mallorca
+              - text: View in map
+    - region [ref=e109]:
+      - generic [ref=e110]:
+        - paragraph [ref=e111]: The Estate
+        - heading [level=2] [ref=e112]: Son Marroig
+        - paragraph [ref=e113]: Carretera de Valldemossa a Deià, km 65, 07179 Deià, Mallorca
+        - link [ref=e114] [cursor=pointer]:
+          - /url: https://www.google.com/maps/search/?api=1&query=Son%20Marroig%2C%20Dei%C3%A0%2C%20Mallorca
+          - text: View in map
+      - generic [ref=e115]:
+        - generic [ref=e120]:
+          - heading [level=3] [ref=e121]: Getting there
+          - list [ref=e122]:
+            - listitem [ref=e123]: 35 minutes by car from Palma de Mallorca Airport along the scenic Serra de Tramuntana coast
+            - listitem [ref=e124]: Private shuttle transfers depart Palma and Deià village hotels starting at 4:00 pm
+            - listitem [ref=e125]: Valet arrival at the main stone courtyard gate
+        - generic [ref=e130]:
+          - heading [level=3] [ref=e131]: Celebrations here
+          - generic [ref=e132]:
+            - generic [ref=e133]:
+              - heading [level=4] [ref=e134]: The Ceremony
+              - paragraph [ref=e135]: Tuesday 27 July · 17:00 – 18:15
+            - generic [ref=e136]:
+              - heading [level=4] [ref=e137]: Dinner & Dancing
+              - paragraph [ref=e138]: Tuesday 27 July · 18:30 – 1:00
+    - region [ref=e139]:
+      - generic [ref=e145]:
+        - paragraph [ref=e146]: With love & gratitude
+        - heading [level=2] [ref=e147]: Thank You
+        - paragraph [ref=e148]: For travelling across land and sea to share in the joy of our beginning.
+        - paragraph [ref=e149]: Diana & Richard
+        - paragraph [ref=e150]: Tuesday, 27 July 2027
+        - link [ref=e151] [cursor=pointer]:
+          - /url: "#home"
+          - text: Back to top
+      - generic [ref=e152]:
+        - generic [ref=e153]: Diana & Richard
+        - generic [ref=e154]: "#DianaAndRichard"
+        - generic [ref=e155]: Deià, Mallorca
+  - generic [ref=e156]:
+    - button "Untie the ribbon and open the wedding invitation" [ref=e166]
+    - paragraph [aria-hidden]: Pull the ribbon to open
+  - button "Open Next.js Dev Tools" [ref=e172] [cursor=pointer]
+  - alert [ref=e176]

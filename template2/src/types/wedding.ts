@@ -77,19 +77,19 @@ export interface WeddingData {
     floralCluster: ImageAsset;
     oliveBranch: ImageAsset;
     tileMosaic: ImageAsset;
-    satinBow: ImageAsset;
-    bowLoopLeft: ImageAsset;
-    bowLoopRight: ImageAsset;
-    bowTailLeft: ImageAsset;
-    bowTailRight: ImageAsset;
-    bowKnot: ImageAsset;
+    /** Painted envelope front for tall screens (phones). The flap is cut from the same painting. */
+    envelopePortrait: ImageAsset;
+    /** Painted envelope front for wide screens. */
+    envelopeLandscape: ImageAsset;
+    /** Painted frame of the invitation card found inside the envelope, tall screens. */
+    cardPortrait: ImageAsset;
+    /** Painted frame of the invitation card, wide screens. */
+    cardLandscape: ImageAsset;
   };
   opening: {
-    /** Small line on the folded card peeking out of the envelope. */
-    eyebrow: string;
-    /** Text prompt below the ribbon bow. */
+    /** Short prompt shown under the bow until the guest touches the ribbon. */
     tapLabel: string;
-    /** Accessible button label. */
+    /** Accessible label of the bow (for keyboard and screen-reader users). */
     openLabel: string;
   };
   hero: {

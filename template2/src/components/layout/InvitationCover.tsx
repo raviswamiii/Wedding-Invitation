@@ -1,24 +1,49 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { SilkRibbon } from "@/components/layout/SilkRibbon";
+import { RibbonBow } from "@/components/layout/RibbonBow";
 import { wedding } from "@/data/wedding";
 
-type CoverPhase = "idle" | "opening";
+type CoverPhase = "sealed" | "opening";
 
-const OPENING_MS = 2400;
+/** Time from the ribbon sliding off to the envelope being gone (flap lifts, then the envelope slides away). */
+const OPENING_MS = 2300;
 
 /**
- * Full-screen cotton-paper envelope:
- * - Top V-shaped flap that hinges and lifts upward in 3D when opened.
- * - Bottom M-shaped pocket that slides down.
- * - Interactive ivory silk satin ribbon & bow (`SilkRibbon`) that unties visibly
- *   via drag/pull or tap before the envelope begins opening.
+ * The painted envelope. Body and flap are cut from one painting, so the picture runs across the flap's edge
+ * unbroken; the edge shows only through the soft shadow the flap casts. Portrait art on tall screens, landscape art
+ * on wide ones.
+ */
+function EnvelopeArt() {
+  const { envelopePortrait, envelopeLandscape } = wedding.images;
+  const common = { alt: "", sizes: "100vw", fetchPriority: "high" as const, loading: "eager" as const };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, ...envelopeLandscape });
+  const {
+    props: { srcSet: tall, ...rest },
+  } = getImageProps({ ...common, ...envelopePortrait });
+  return (
+    <picture className="envelope-art">
+      <source media="(orientation: landscape)" srcSet={wide} />
+      <source srcSet={tall} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- decorative, alt="" comes from getImageProps */}
+      <img {...rest} draggable={false} />
+    </picture>
+  );
+}
+
+/**
+ * Full-screen envelope tied with a silk ribbon.
+ * 1. The guest pulls (or taps) the ribbon; it unties and slides off.
+ * 2. The flap lifts on its top hinge, the envelope slides down, and the invitation card behind it is revealed.
  */
 export function InvitationCover({ onOpened }: { onOpened: () => void }) {
-  const [phase, setPhase] = useState<CoverPhase>("idle");
+  const [phase, setPhase] = useState<CoverPhase>("sealed");
+  const [touched, setTouched] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const { opening } = wedding;
 
   useEffect(() => {
     return () => {
@@ -26,57 +51,38 @@ export function InvitationCover({ onOpened }: { onOpened: () => void }) {
     };
   }, []);
 
-  const handleRibbonUntied = useCallback(() => {
-    if (phase !== "idle") return;
+  const handleTouched = useCallback(() => setTouched(true), []);
+
+  const handleUntied = useCallback(() => {
     setPhase("opening");
-
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timerRef.current = window.setTimeout(onOpened, reduced ? 80 : OPENING_MS);
-  }, [onOpened, phase]);
-
-  const { images, opening } = wedding;
+    timerRef.current = window.setTimeout(onOpened, reduced ? 250 : OPENING_MS);
+  }, [onOpened]);
 
   return (
-    <div
-      className={`invitation-cover${phase === "opening" ? " is-opening" : ""}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label={opening.openLabel}
-    >
-      {/* Bottom M-Shaped Envelope Pocket: clean plain thick textured cream cardstock */}
-      <div className="cover-bottom-part" aria-hidden="true">
-        <div className="cover-bottom-m-shell">
-          <div className="cover-bottom-base" />
+    <div className="envelope" data-phase={phase} data-touched={touched || undefined}>
+      <div className="envelope-body-wrap" aria-hidden="true">
+        <div className="envelope-body">
+          <EnvelopeArt />
         </div>
       </div>
 
-      {/* Top V-Shaped Envelope Flap: lifts in 3D from top hinge */}
-      <div className="cover-top-part" aria-hidden="true">
-        <div className="cover-top-v-shell">
-          <div className="cover-top-flap">
-            <div className="cover-top-flap__paper" />
-            <Image
-              src={images.oliveBranch.src}
-              alt=""
-              width={images.oliveBranch.width}
-              height={images.oliveBranch.height}
-              priority
-              className="cover-top-flap__olive"
-            />
-            <Image
-              src={images.floralCluster.src}
-              alt=""
-              width={images.floralCluster.width}
-              height={images.floralCluster.height}
-              priority
-              className="cover-top-flap__florals"
-            />
+      <div className="envelope-flap" aria-hidden="true">
+        <div className="envelope-flap-front">
+          <div className="envelope-flap-face">
+            <EnvelopeArt />
           </div>
         </div>
+        <div className="envelope-flap-back" />
       </div>
 
-      {/* Interactive Ivory Silk Satin Ribbon & Bow */}
-      <SilkRibbon onUntied={handleRibbonUntied} label={opening.openLabel} />
+      {phase === "sealed" ? (
+        <RibbonBow label={opening.openLabel} onTouched={handleTouched} onUntied={handleUntied} />
+      ) : null}
+
+      <p className="envelope-hint" aria-hidden="true">
+        {opening.tapLabel}
+      </p>
     </div>
   );
 }
