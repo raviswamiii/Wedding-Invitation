@@ -1,1 +1,200 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-paper: #faf3e6;
+  --color-cream: #fcf8ef;
+  --color-sand: #f1e5d0;
+  --color-sandstone: #d4a678;
+  --color-maroon: #7d3428;
+  --color-cocoa: #462c22;
+  --color-umber: #6e5243;
+  --color-gold: #b88b4a;
+  --color-saffron: #d97724;
+  --color-sage: #4a6b52;
+
+  --font-display: var(--nf-display), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--nf-body), "EB Garamond", Georgia, serif;
+  --font-caps: var(--nf-caps), "Marcellus", Georgia, serif;
+  --font-script: var(--nf-script), "Pinyon Script", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-cocoa);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::selection {
+  background: #b88b4a;
+  color: #fffaf0;
+}
+
+/* Handmade sandstone-cotton paper grain */
+.paper-grain {
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgb(255 252 246 / 0.5), rgb(228 212 184 / 0.16)),
+    url("/images/ornaments/paper-texture.webp");
+  background-size: auto, 420px 420px;
+}
+
+/* Top scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 50;
+  pointer-events: none;
+  background: rgb(184 139 74 / 0.14);
+}
+
+.scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #d97724, #b88b4a, #7d3428);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-ready .reveal[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.motion-ready .reveal {
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 0.72, 0.16, 1),
+    transform 0.78s cubic-bezier(0.22, 0.72, 0.16, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+/* Ornate scalloped / notched wedding stationery plaque (00:05 & 00:10) */
+.mandir-plaque {
+  position: relative;
+  background: linear-gradient(175deg, #fffdf9 0%, #faf1e0 100%);
+  border: 1px solid rgb(184 139 74 / 0.55);
+  box-shadow:
+    0 2px 3px rgb(70 44 34 / 0.08),
+    0 14px 32px -12px rgb(70 44 34 / 0.24),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.mandir-plaque--grand {
+  border-radius: 180px 180px 18px 18px / 90px 90px 18px 18px;
+  padding: clamp(2.4rem, 5vw, 4rem) clamp(1.5rem, 4.5vw, 3.5rem);
+}
+
+.mandir-plaque--timeline {
+  border-radius: 26px;
+  padding: 1.75rem 1.15rem;
+}
+
+.mandir-plaque__inner-border {
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  border: 1px solid rgb(184 139 74 / 0.36);
+  border-radius: inherit;
+}
+
+.mandir-plaque--grand .mandir-plaque__inner-border {
+  inset: 14px;
+  border: 1.5px solid rgb(184 139 74 / 0.48);
+  box-shadow: inset 0 0 0 4px #fcf6ea, inset 0 0 0 5px rgb(184 139 74 / 0.22);
+}
+
+.mandir-plaque__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gentle swaying floral toran & temple bells */
+@keyframes toran-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.toran-sway-left {
+  transform-origin: top left;
+  animation: toran-sway 7s ease-in-out infinite;
+}
+
+.toran-sway-right {
+  transform-origin: top right;
+  animation: toran-sway 7.5s ease-in-out infinite reverse;
+}
+
+/* Soft circular mandala photo wheel (00:14 - 00:15) */
+@keyframes wheel-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wheel-counter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.mandala-wheel {
+  animation: wheel-orbit 44s linear infinite;
+}
+
+.mandala-wheel__item {
+  animation: wheel-counter 44s linear infinite;
+}
+
+.mandala-wheel-stage:hover .mandala-wheel,
+.mandala-wheel-stage:hover .mandala-wheel__item,
+.mandala-wheel-stage:focus-within .mandala-wheel,
+.mandala-wheel-stage:focus-within .mandala-wheel__item {
+  animation-play-state: paused;
+}
+
+/* Seamless top & bottom mist fade on panoramic scenes */
+.scene-mist-top {
+  background: linear-gradient(180deg, var(--color-paper) 0%, transparent 100%);
+}
+
+.scene-mist-bottom {
+  background: linear-gradient(0deg, var(--color-paper) 0%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
