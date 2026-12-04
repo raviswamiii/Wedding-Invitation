@@ -43,7 +43,12 @@ const raised: Variants = {
   shown: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.9, ease, delayChildren: 0.25, staggerChildren: 0.045 },
+    transition: {
+      duration: 0.9,
+      ease,
+      delayChildren: 0.25,
+      staggerChildren: 0.045,
+    },
   },
 };
 
@@ -93,9 +98,14 @@ export function InvitationCard3D() {
   // rise when the envelope starts to open
   useEffect(() => {
     let timer = 0;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const rise = () => {
-      timer = window.setTimeout(() => setRisen(true), reduced ? 0 : RISE_DELAY * 1000);
+      timer = window.setTimeout(
+        () => setRisen(true),
+        reduced ? 0 : RISE_DELAY * 1000,
+      );
     };
     if (document.body.classList.contains("invitation-is-open")) rise();
     window.addEventListener(ENVELOPE_OPENING_EVENT, rise, { once: true });
@@ -107,7 +117,8 @@ export function InvitationCard3D() {
 
   // then follow the pointer, or sway slowly where there is none
   useEffect(() => {
-    if (!risen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!risen || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       const move = (e: PointerEvent) => {
         tx.set((e.clientX / window.innerWidth - 0.5) * 2);
@@ -124,8 +135,18 @@ export function InvitationCard3D() {
         document.documentElement.removeEventListener("pointerleave", leave);
       };
     }
-    const swayX = animate(tx, [-0.5, 0.5], { duration: 7, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" });
-    const swayY = animate(ty, [-0.4, 0.4], { duration: 9.5, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" });
+    const swayX = animate(tx, [-0.5, 0.5], {
+      duration: 7,
+      repeat: Infinity,
+      repeatType: "mirror",
+      ease: "easeInOut",
+    });
+    const swayY = animate(ty, [-0.4, 0.4], {
+      duration: 9.5,
+      repeat: Infinity,
+      repeatType: "mirror",
+      ease: "easeInOut",
+    });
     return () => {
       swayX.stop();
       swayY.stop();
@@ -138,8 +159,14 @@ export function InvitationCard3D() {
         <motion.div
           className="invite3d"
           initial={{ opacity: 0, y: 220, rotateX: 64, scale: 0.84 }}
-          animate={risen ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : undefined}
-          transition={{ duration: 1.7, ease: [0.16, 1, 0.3, 1], opacity: { duration: 0.6 } }}
+          animate={
+            risen ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : undefined
+          }
+          transition={{
+            duration: 1.7,
+            ease: [0.16, 1, 0.3, 1],
+            opacity: { duration: 0.6 },
+          }}
         >
           <motion.div
             className="invite3d__tilt"
@@ -150,10 +177,29 @@ export function InvitationCard3D() {
               className="invite3d__back"
               aria-hidden="true"
               initial={{ opacity: 0, rotate: 0, x: 0, y: 0, z: -2, scale: 1 }}
-              animate={risen ? { opacity: 1, rotate: -4.2, x: -24, y: 18, z: -20, scale: 1.02 } : undefined}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.9 }}
+              animate={
+                risen
+                  ? {
+                      opacity: 1,
+                      rotate: -4.2,
+                      x: -24,
+                      y: 18,
+                      z: -20,
+                      scale: 1.02,
+                    }
+                  : undefined
+              }
+              transition={{
+                duration: 1.4,
+                ease: [0.16, 1, 0.3, 1],
+                delay: 0.9,
+              }}
             >
-              <ShapedCard bare className="invite3d__back-card" />
+              <ShapedCard
+                bare
+                shallowWhenWide
+                className="invite3d__back-card"
+              />
             </motion.div>
 
             <motion.div
@@ -162,53 +208,87 @@ export function InvitationCard3D() {
               initial="hidden"
               animate={risen ? "shown" : "hidden"}
             >
-              <ShapedCard className="invite-card__panel">
-                <motion.p variants={item} className="invite-card__preface">
-                  {hero.preface}
-                </motion.p>
+              <ShapedCard shallowWhenWide className="invite-card__panel">
+                {/* on wide screens these two halves sit side by side: the names, then the details */}
+                <div className="invite3d__side invite3d__side--names">
+                  <motion.p variants={item} className="invite-card__preface">
+                    {hero.preface}
+                  </motion.p>
 
-                <motion.div variants={raised} className="invite3d__raised">
-                  <h1
-                    id="invite-card-names"
-                    className="invite-card__names"
-                    aria-label={`${couple.partnerOne.firstName} and ${couple.partnerTwo.firstName}`}
+                  <motion.div variants={raised} className="invite3d__raised">
+                    <h1
+                      id="invite-card-names"
+                      className="invite-card__names"
+                      aria-label={`${couple.partnerOne.firstName} and ${couple.partnerTwo.firstName}`}
+                    >
+                      <Letters text={couple.partnerOne.firstName} />
+                      <motion.span
+                        variants={letter}
+                        className="invite-card__amp"
+                        aria-hidden="true"
+                      >
+                        &amp;
+                      </motion.span>
+                      <Letters text={couple.partnerTwo.firstName} />
+                    </h1>
+                  </motion.div>
+                </div>
+
+                <div className="invite3d__side invite3d__side--details">
+                  <motion.p variants={item} className="invite-card__invite">
+                    {hero.invite}
+                  </motion.p>
+
+                  {/* SATURDAY | FEBRUARY 20 2027 | AT 5:30 PM */}
+                  <motion.time
+                    variants={dateRow}
+                    className="invite-card__date"
+                    dateTime={weddingDate}
                   >
-                    <Letters text={couple.partnerOne.firstName} />
-                    <motion.span variants={letter} className="invite-card__amp" aria-hidden="true">
-                      &amp;
+                    <motion.span
+                      variants={item}
+                      className="invite-card__date-side"
+                    >
+                      {date.weekday}
                     </motion.span>
-                    <Letters text={couple.partnerTwo.firstName} />
-                  </h1>
-                </motion.div>
+                    <motion.span
+                      variants={rule}
+                      className="invite-card__date-rule"
+                      aria-hidden="true"
+                    />
+                    <motion.span
+                      variants={item}
+                      className="invite-card__date-middle"
+                    >
+                      <span className="invite-card__date-side">
+                        {date.month}
+                      </span>
+                      <span className="invite-card__date-day">{date.day}</span>
+                      <span className="invite-card__date-side">
+                        {date.year}
+                      </span>
+                    </motion.span>
+                    <motion.span
+                      variants={rule}
+                      className="invite-card__date-rule"
+                      aria-hidden="true"
+                    />
+                    <motion.span
+                      variants={item}
+                      className="invite-card__date-side"
+                    >
+                      {hero.timeLabel} {time}
+                    </motion.span>
+                  </motion.time>
 
-                <motion.p variants={item} className="invite-card__invite">
-                  {hero.invite}
-                </motion.p>
-
-                {/* SATURDAY | FEBRUARY 20 2027 | AT 5:30 PM */}
-                <motion.time variants={dateRow} className="invite-card__date" dateTime={weddingDate}>
-                  <motion.span variants={item} className="invite-card__date-side">
-                    {date.weekday}
-                  </motion.span>
-                  <motion.span variants={rule} className="invite-card__date-rule" aria-hidden="true" />
-                  <motion.span variants={item} className="invite-card__date-middle">
-                    <span className="invite-card__date-side">{date.month}</span>
-                    <span className="invite-card__date-day">{date.day}</span>
-                    <span className="invite-card__date-side">{date.year}</span>
-                  </motion.span>
-                  <motion.span variants={rule} className="invite-card__date-rule" aria-hidden="true" />
-                  <motion.span variants={item} className="invite-card__date-side">
-                    {hero.timeLabel} {time}
-                  </motion.span>
-                </motion.time>
-
-                <motion.div variants={item}>
-                  <Ornament />
-                </motion.div>
-                <motion.p variants={item} className="invite-card__venue">
-                  {venue.venue.name}
-                  <span>{location}</span>
-                </motion.p>
+                  <motion.div variants={item}>
+                    <Ornament />
+                  </motion.div>
+                  <motion.p variants={item} className="invite-card__venue">
+                    {venue.venue.name}
+                    <span>{location}</span>
+                  </motion.p>
+                </div>
               </ShapedCard>
             </motion.div>
           </motion.div>

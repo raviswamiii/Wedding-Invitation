@@ -22,7 +22,11 @@ type Geometry = { w: number; h: number; T: number; B: number; notch: number };
 
 const f = (n: number) => n.toFixed(1);
 
-function geometry(variant: ShapedVariant, w: number, h: number): Geometry {
+function geometry(variant: ShapedVariant, w: number, h: number, shallowWhenWide = false): Geometry {
+  // a landscape card keeps a lower dome, so the arch does not take half its height
+  if (variant === "full" && shallowWhenWide && w > h * 1.3) {
+    return { w, h, T: Math.min(h * 0.2, 110), B: Math.min(h * 0.05, 26), notch: Math.min(10, h * 0.02) };
+  }
   if (variant === "strip") return { w, h, T: 0, B: 0, notch: 0 };
   if (variant === "tile") return { w, h, T: Math.min(w * 0.26, 60), B: Math.min(w * 0.07, 12), notch: 0 };
   return { w, h, T: Math.min(w * 0.27, 150), B: Math.min(w * 0.07, 34), notch: Math.min(10, w * 0.022) };
@@ -75,12 +79,15 @@ export function ShapedCard({
   className = "",
   variant = "full",
   bare = false,
+  shallowWhenWide = false,
 }: {
   children?: ReactNode;
   className?: string;
   variant?: ShapedVariant;
   /** Only the cut card and its border: no lotus, no leaves (e.g. a backing card behind another). */
   bare?: boolean;
+  /** Use a lower arch when the card is clearly landscape (the home card on wide screens). */
+  shallowWhenWide?: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [shape, setShape] = useState<Shape | null>(null);
@@ -95,7 +102,7 @@ export function ShapedCard({
       const h = Math.round(card.offsetHeight);
       if (w < 40 || h < 30 || `${w}x${h}` === last) return;
       last = `${w}x${h}`;
-      const g = geometry(variant, w, h);
+      const g = geometry(variant, w, h, shallowWhenWide);
       const edge = outline(g, variant, 0);
       const mask = `url("data:image/svg+xml,${encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${edge}" fill="#000"/></svg>`,
@@ -117,7 +124,7 @@ export function ShapedCard({
     observer.observe(card);
     measure();
     return () => observer.disconnect();
-  }, [variant]);
+  }, [variant, shallowWhenWide]);
 
   return (
     <div

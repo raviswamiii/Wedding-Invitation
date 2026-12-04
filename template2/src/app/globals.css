@@ -1062,6 +1062,74 @@ body {
   translate: calc(var(--tx, 0) * 6px) calc(var(--ty, 0) * 4px);
 }
 
+/* the two halves of the card: stacked on phones and tall screens, side by side on wide ones */
+.invite3d__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+@media (orientation: landscape) and (min-width: 900px) {
+  .invite3d .invite-card__panel {
+    flex-direction: row;
+    align-items: center;
+    width: min(80vw, 1060px);
+    min-height: min(62svh, 520px);
+    padding-inline: clamp(88px, 8vw, 120px);
+  }
+
+  /* the sprigs sit in the corners beside the halves, so the content can be centred top to bottom */
+  .invite3d .shaped.shaped--full.invite-card__panel {
+    padding-top: calc(var(--arch-top, 100px) * 0.7 + 34px);
+    padding-bottom: calc(var(--arch-foot, 24px) + 40px);
+  }
+
+  .invite3d__side {
+    flex: 1 1 0;
+  }
+
+  .invite3d__side--names {
+    padding-right: clamp(26px, 3vw, 48px);
+  }
+
+  /* a fine rule fading out at both ends between the names and the details */
+  .invite3d__side--details {
+    position: relative;
+    align-self: stretch;
+    justify-content: center;
+    padding-left: clamp(26px, 3vw, 48px);
+  }
+
+  .invite3d__side--details::before {
+    content: "";
+    position: absolute;
+    top: 6%;
+    bottom: 6%;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgb(166 156 146 / 0),
+      rgb(166 156 146 / 0.7) 25%,
+      rgb(166 156 146 / 0.7) 75%,
+      rgb(166 156 146 / 0)
+    );
+  }
+
+  .invite3d__side--details .invite-card__invite {
+    margin-top: 0;
+  }
+
+  .invite3d__raised {
+    width: 100%;
+  }
+
+  .invite3d .invite-card__names {
+    font-size: clamp(3.2rem, 4.4vw, 4.4rem);
+  }
+}
+
 .invite3d__raised .invite-card__names {
   margin-top: 0;
 }
