@@ -145,7 +145,7 @@ body::selection {
 }
 
 .hero-names-initial {
-  transform: translate3d(0, 30svh, 0) scale(0.76) rotate(-4deg);
+  transform: translate3d(0, 62svh, 0) scale(0.76) rotate(-4deg);
 }
 
 .hero-bells-descend {

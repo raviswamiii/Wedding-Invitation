@@ -119,7 +119,7 @@ export function CinematicOpening() {
       gsap.set(poleWrapRef.current, { yPercent: 105 });
       gsap.set(clothGroupRef.current, { opacity: 0 });
       gsap.set(namesGroupRef.current, {
-        y: "30svh",
+        y: "62svh",
         scale: 0.76,
         rotation: -4,
         opacity: 1,
@@ -172,10 +172,10 @@ export function CinematicOpening() {
           y: 0,
           scale: 1,
           rotation: 0,
-          duration: 1.75,
+          duration: 1.85,
           ease: "power3.out",
         },
-        1.28,
+        1.15,
       );
     }, heroRef);
 
@@ -208,10 +208,10 @@ export function CinematicOpening() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
         </div>
 
-        {/* 5. Wedding typography reveal layer (z-15 behind z-20 temple; clipped at temple roof horizon) */}
+        {/* 5. Wedding typography reveal layer (z-15 behind z-20 temple; clipped inside wide mandapa body) */}
         <div
           style={{ clipPath: "inset(0 0 0 0)" }}
-          className="pointer-events-none absolute inset-x-0 top-0 bottom-[28svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[14svh] sm:bottom-[34svh] sm:pb-[16svh] lg:bottom-[44svh] lg:pb-[21.5svh]"
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[20svh] sm:bottom-[28svh] sm:pb-[22svh] lg:bottom-[34svh] lg:pb-[31.5svh]"
         >
           <div
             ref={namesGroupRef}
