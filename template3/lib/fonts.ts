@@ -1,11 +1,11 @@
 import {
   Cormorant_Garamond,
   EB_Garamond,
-  Marcellus,
+  Manrope,
   Pinyon_Script,
 } from "next/font/google";
 
-/** Regal editorial serif for names, temple titles, and section headings. */
+/** Regal high-contrast editorial serif for couple names and temple headings. */
 export const displayFont = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
@@ -14,7 +14,7 @@ export const displayFont = Cormorant_Garamond({
   display: "swap",
 });
 
-/** Warm readable book serif for invitation body copy. */
+/** Warm literary serif for invitation prose and ceremonies. */
 export const bodyFont = EB_Garamond({
   weight: ["400", "500"],
   style: ["normal", "italic"],
@@ -23,15 +23,15 @@ export const bodyFont = EB_Garamond({
   display: "swap",
 });
 
-/** Classic Roman small-caps for labels, timings, and dates. */
-export const capsFont = Marcellus({
-  weight: "400",
+/** Clean modern secondary sans-serif for timings, dates, and subtle metadata. */
+export const capsFont = Manrope({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--nf-caps",
   display: "swap",
 });
 
-/** Delicate cursive script for "weds" and intimate flourishes. */
+/** Delicate cursive script for connecting word ("weds") and signatures. */
 export const scriptFont = Pinyon_Script({
   weight: "400",
   subsets: ["latin"],

@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #faf3e6;
-  --color-cream: #fcf8ef;
-  --color-sand: #f1e5d0;
-  --color-sandstone: #d4a678;
-  --color-maroon: #7d3428;
-  --color-cocoa: #462c22;
-  --color-umber: #6e5243;
-  --color-gold: #b88b4a;
-  --color-saffron: #d97724;
-  --color-sage: #4a6b52;
+  --color-paper: #F5EFE5;
+  --color-cream: #F5EFE5;
+  --color-sand: #EEE3D3;
+  --color-sandstone: #BD8965;
+  --color-maroon: #A96F54;
+  --color-terracotta: #A96F54;
+  --color-cocoa: #594338;
+  --color-umber: #594338;
+  --color-gold: #B79A68;
+  --color-mist: #A6A49B;
+  --color-sage: #929581;
+  --color-bridal: #A63F36;
 
   --font-display: var(--nf-display), "Cormorant Garamond", Georgia, serif;
   --font-body: var(--nf-body), "EB Garamond", Georgia, serif;
-  --font-caps: var(--nf-caps), "Marcellus", Georgia, serif;
+  --font-caps: var(--nf-caps), "Manrope", system-ui, sans-serif;
   --font-script: var(--nf-script), "Pinyon Script", cursive;
 }
 
@@ -35,14 +37,14 @@ body {
 }
 
 body::selection {
-  background: #b88b4a;
-  color: #fffaf0;
+  background: #B79A68;
+  color: #F5EFE5;
 }
 
-/* Handmade sandstone-cotton paper grain */
+/* Handmade sandstone-ivory cotton paper grain */
 .paper-grain {
   background-image:
-    radial-gradient(ellipse at 50% 25%, rgb(255 252 246 / 0.5), rgb(228 212 184 / 0.16)),
+    radial-gradient(ellipse at 50% 25%, rgb(255 252 246 / 0.45), rgb(238 227 211 / 0.2)),
     url("/images/ornaments/paper-texture.webp");
   background-size: auto, 420px 420px;
 }
@@ -56,17 +58,17 @@ body::selection {
   height: 3px;
   z-index: 50;
   pointer-events: none;
-  background: rgb(184 139 74 / 0.14);
+  background: rgb(183 154 104 / 0.16);
 }
 
 .scroll-progress__bar {
   width: 100%;
   height: 100%;
   transform-origin: left center;
-  background: linear-gradient(90deg, #d97724, #b88b4a, #7d3428);
+  background: linear-gradient(90deg, #BD8965, #B79A68, #A96F54);
 }
 
-/* Scroll reveal */
+/* Scroll reveal for downstream sections */
 .reveal {
   opacity: 1;
   transform: none;
@@ -74,7 +76,7 @@ body::selection {
 
 .motion-ready .reveal[data-visible="false"] {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(20px);
 }
 
 .motion-ready .reveal {
@@ -84,15 +86,110 @@ body::selection {
   transition-delay: var(--reveal-delay, 0s);
 }
 
-/* Ornate scalloped / notched wedding stationery plaque (00:05 & 00:10) */
+/* -----------------------------------------------------------
+ * Cinematic Opening Stage (Scenes 01 - 07)
+ * ----------------------------------------------------------- */
+
+.opening-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background-color: #F5EFE5;
+}
+
+.opening-sky-wash {
+  background:
+    radial-gradient(ellipse at 50% 22%, #FBF7EF 0%, #F5EFE5 48%, #EEE3D3 100%);
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(1.5%, -0.8%, 0) scale(1.06);
+  }
+}
+
+.opening-cloud-drift {
+  animation: cloud-drift 28s ease-in-out infinite;
+}
+
+@keyframes flag-flutter {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  35% {
+    transform: skewY(-2.5deg) scaleX(0.95);
+  }
+  70% {
+    transform: skewY(1.8deg) scaleX(1.02);
+  }
+}
+
+.saffron-flag-flutter {
+  transform-origin: left center;
+  animation: flag-flutter 3.8s ease-in-out infinite;
+}
+
+@keyframes bell-swing {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.bell-swing-a {
+  transform-origin: top center;
+  animation: bell-swing 4.6s ease-in-out infinite;
+}
+
+.bell-swing-b {
+  transform-origin: top center;
+  animation: bell-swing 5.2s ease-in-out infinite reverse;
+}
+
+/* -----------------------------------------------------------
+ * Scalloped Arch & Timeline Printed Invitation Cards
+ * ----------------------------------------------------------- */
+
+/* Traditional printed Indian invitation card emerging from the pathway (no SaaS drop shadow) */
+.scalloped-arch-card {
+  position: relative;
+  background-color: #F5EFE5;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgb(255 253 249 / 0.72), rgb(238 227 211 / 0.35)),
+    url("/images/ornaments/paper-texture.webp");
+  background-size: auto, 420px 420px;
+  border: 1px solid rgb(183 154 104 / 0.55);
+  border-radius: 220px 220px 14px 14px / 110px 110px 14px 14px;
+  padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.5rem, 4.5vw, 3.25rem);
+}
+
+.scalloped-arch-card__double-border {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  border: 1.25px solid rgb(183 154 104 / 0.62);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 5px #F5EFE5,
+    inset 0 0 0 6px rgb(183 154 104 / 0.38);
+}
+
+/* Timeline scalloped plaques */
 .mandir-plaque {
   position: relative;
-  background: linear-gradient(175deg, #fffdf9 0%, #faf1e0 100%);
-  border: 1px solid rgb(184 139 74 / 0.55);
-  box-shadow:
-    0 2px 3px rgb(70 44 34 / 0.08),
-    0 14px 32px -12px rgb(70 44 34 / 0.24),
-    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  background: linear-gradient(175deg, #FAF6EE 0%, #EEE3D3 100%);
+  border: 1px solid rgb(183 154 104 / 0.55);
+  box-shadow: 0 2px 6px rgb(89 67 56 / 0.08);
 }
 
 .mandir-plaque--grand {
@@ -101,7 +198,7 @@ body::selection {
 }
 
 .mandir-plaque--timeline {
-  border-radius: 26px;
+  border-radius: 24px;
   padding: 1.75rem 1.15rem;
 }
 
@@ -109,14 +206,8 @@ body::selection {
   position: absolute;
   inset: 9px;
   pointer-events: none;
-  border: 1px solid rgb(184 139 74 / 0.36);
+  border: 1px solid rgb(183 154 104 / 0.42);
   border-radius: inherit;
-}
-
-.mandir-plaque--grand .mandir-plaque__inner-border {
-  inset: 14px;
-  border: 1.5px solid rgb(184 139 74 / 0.48);
-  box-shadow: inset 0 0 0 4px #fcf6ea, inset 0 0 0 5px rgb(184 139 74 / 0.22);
 }
 
 .mandir-plaque__content {
@@ -124,28 +215,7 @@ body::selection {
   z-index: 1;
 }
 
-/* Gentle swaying floral toran & temple bells */
-@keyframes toran-sway {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(1.6deg);
-  }
-}
-
-.toran-sway-left {
-  transform-origin: top left;
-  animation: toran-sway 7s ease-in-out infinite;
-}
-
-.toran-sway-right {
-  transform-origin: top right;
-  animation: toran-sway 7.5s ease-in-out infinite reverse;
-}
-
-/* Soft circular mandala photo wheel (00:14 - 00:15) */
+/* Soft circular mandala photo wheel */
 @keyframes wheel-orbit {
   from {
     transform: rotate(0deg);
@@ -179,7 +249,6 @@ body::selection {
   animation-play-state: paused;
 }
 
-/* Seamless top & bottom mist fade on panoramic scenes */
 .scene-mist-top {
   background: linear-gradient(180deg, var(--color-paper) 0%, transparent 100%);
 }

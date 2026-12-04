@@ -89,6 +89,80 @@ export const wedding: WeddingData = {
   location,
 
   images: {
+    opening: {
+      mistyMountains: {
+        src: "/images/opening/misty-mountains.webp",
+        alt: "Misty ivory mountain horizon beneath a pale cream sky",
+        width: 1376,
+        height: 768,
+      },
+      shikharaSmall: {
+        src: "/images/opening/Ornate Sandstone Hindu Temple Cutout.png",
+        alt: "Ornate carved sandstone temple shikhara and pillared mandapas",
+        width: 1672,
+        height: 941,
+      },
+      saffronFlag: {
+        src: "/images/opening/saffron-flag.webp",
+        alt: "",
+        width: 140,
+        height: 180,
+      },
+      floralCorner: {
+        src: "/images/opening/floral-corner.webp",
+        alt: "",
+        width: 990,
+        height: 820,
+      },
+      brassBell: {
+        src: "/images/opening/brass-bell.webp",
+        alt: "",
+        width: 568,
+        height: 1336,
+      },
+      grandTemple: {
+        src: "/images/opening/grand-temple.webp",
+        alt: "Grand symmetrical sandstone Ram Mandir temple and gardens",
+        width: 1376,
+        height: 768,
+      },
+      gardenWingLeft: {
+        src: "/images/opening/garden-wing-left.webp",
+        alt: "",
+        width: 520,
+        height: 768,
+      },
+      gardenWingRight: {
+        src: "/images/opening/garden-wing-right.webp",
+        alt: "",
+        width: 520,
+        height: 768,
+      },
+      terracottaPlanter: {
+        src: "/images/opening/terracotta-planter.webp",
+        alt: "",
+        width: 134,
+        height: 218,
+      },
+      ivoryPathway: {
+        src: "/images/opening/ivory-pathway.webp",
+        alt: "",
+        width: 840,
+        height: 560,
+      },
+      brideBack: {
+        src: "/images/opening/bride-back.webp",
+        alt: "Bride in traditional red bridal lehenga walking toward the temple",
+        width: 142,
+        height: 320,
+      },
+      groomBack: {
+        src: "/images/opening/groom-back.webp",
+        alt: "Groom in traditional ivory sherwani walking toward the temple",
+        width: 115,
+        height: 334,
+      },
+    },
     ramMandirHero: {
       src: "/images/scenes/ram-mandir-hero.webp",
       alt: "Sunlit sandstone Ram Mandir temple spires against a warm ivory morning sky",

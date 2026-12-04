@@ -84,6 +84,20 @@ export interface WeddingData {
   /** City and state shown across invitation cards. */
   location: string;
   images: {
+    opening: {
+      mistyMountains: ImageAsset;
+      shikharaSmall: ImageAsset;
+      saffronFlag: ImageAsset;
+      floralCorner: ImageAsset;
+      brassBell: ImageAsset;
+      grandTemple: ImageAsset;
+      gardenWingLeft: ImageAsset;
+      gardenWingRight: ImageAsset;
+      terracottaPlanter: ImageAsset;
+      ivoryPathway: ImageAsset;
+      brideBack: ImageAsset;
+      groomBack: ImageAsset;
+    };
     ramMandirHero: ImageAsset;
     toranGarland: ImageAsset;
     courtyardCouple: ImageAsset;
