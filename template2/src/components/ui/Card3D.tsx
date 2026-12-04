@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   animate,
   motion,
@@ -37,6 +37,32 @@ const RISES = {
   /** a small card flipping up into place */
   flip: { from: { opacity: 0, y: 40, rotateX: -80, scale: 0.92 }, duration: 1.1, content: 0.5 },
 };
+
+/**
+ * Where the sage backing card settles: set askew down and to the left. On phones it sits closer and less turned, so
+ * it never reaches the edge of the screen.
+ */
+const BACK_REST = {
+  wide: { opacity: 1, rotate: -4.2, x: -24, y: 18, z: -20, scale: 1.02 },
+  narrow: { opacity: 1, rotate: -3, x: -16, y: 16, z: -20, scale: 1.01 },
+};
+
+const NARROW_QUERY = "(max-width: 700px)";
+
+function subscribeNarrow(onChange: () => void) {
+  const query = window.matchMedia(NARROW_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+/** Whether the screen is phone-narrow (false while rendering on the server). */
+function useNarrow() {
+  return useSyncExternalStore(
+    subscribeNarrow,
+    () => window.matchMedia(NARROW_QUERY).matches,
+    () => false,
+  );
+}
 
 /** The card's content: its children appear one after another once the card has risen. */
 const content: Variants = {
@@ -134,6 +160,7 @@ export function Card3D({
   const risen = trigger === "envelope" ? envelopeOpen : seen;
   const wait = delay + (trigger === "envelope" ? ENVELOPE_RISE_DELAY : 0);
   const preset = RISES[rise];
+  const backRest = BACK_REST[useNarrow() ? "narrow" : "wide"];
 
   // tilt, -1..1 on each axis, eased by springs
   const tx = useMotionValue(0);
@@ -205,7 +232,7 @@ export function Card3D({
                 className="card3d__back"
                 aria-hidden="true"
                 initial={{ opacity: 0, rotate: 0, x: 0, y: 0, z: -2, scale: 1 }}
-                animate={risen ? { opacity: 1, rotate: -4.2, x: -24, y: 18, z: -20, scale: 1.02 } : undefined}
+                animate={risen ? backRest : undefined}
                 transition={{ duration: 1.4, ease, delay: wait + 0.9 }}
               >
                 <ShapedCard bare variant={variant} shallowWhenWide={shallowWhenWide} className="card3d__back-card" />

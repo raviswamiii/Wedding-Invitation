@@ -1257,8 +1257,15 @@ body {
     padding: clamp(48px, 9svh, 110px) 20px clamp(24px, 4svh, 56px);
   }
 
+  /* the sage card behind peeks out to the left: shift the pair a little right so it sits centred */
+  .invite3d,
+  .venue3d {
+    translate: 10px 0;
+  }
+
+  /* narrow enough that the sage card behind keeps clear of the screen's edges */
   .invite-card__panel {
-    width: min(86vw, 400px);
+    width: min(100vw - 76px, 400px);
     min-height: 0;
     padding-inline: 18px;
   }
@@ -2311,12 +2318,13 @@ body {
   }
 
   /* venue card fits one screen: a wider card, so the notes wrap less, and tighter, smaller notes */
+  /* narrow enough that the sage card behind keeps clear of the screen's edges */
   .venue-card-wrap {
-    width: calc(100% - 24px);
+    width: calc(100% - 76px);
   }
 
   .venue-card {
-    padding-inline: 28px;
+    padding-inline: 22px;
   }
 
   .venue-address {
