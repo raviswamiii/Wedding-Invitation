@@ -9,10 +9,11 @@ import { useEffect, useRef } from "react";
  * threads) is laid along each piece of ribbon in thin slices, so it bends like fabric. Light comes only from soft
  * shading on top of the silk and a blurred shadow underneath.
  *
- * The guest unties it like a real bow, by pulling only:
+ * The guest unties it like a real bow:
  *   - drag a tail: the tail follows the finger, the loops shrink into the knot, the knot loosens;
  *     let go after pulling far enough and it finishes on its own (otherwise it springs back);
- *   - a tap does nothing. Keyboard users can press Enter / Space on the (invisible) bow, which plays the pull.
+ *   - or tap / click the bow or the ribbon, which plays the same pull on its own. Keyboard users can press
+ *     Enter / Space on the (invisible) bow, which plays it too.
  * Once untied, the ribbon slides off the envelope (one end down and out with the pull, the other off the bottom)
  * and `onUntied` fires. Nothing fades out.
  */
@@ -679,7 +680,7 @@ export function RibbonBow({ label, onTouched, onUntied }: RibbonBowProps) {
       }, 2600);
     };
 
-    // --- pointer: drag a tail (or the bow) to pull; taps are ignored
+    // --- pointer: drag a tail (or the bow) to pull; a tap on the bow or the ribbon plays the pull
     let pointerId: number | null = null;
     let downAt: Vec = { x: 0, y: 0 };
     let grabOffset: Vec = { x: 0, y: 0 };
@@ -738,8 +739,12 @@ export function RibbonBow({ label, onTouched, onUntied }: RibbonBowProps) {
       if (e.pointerId !== pointerId) return;
       pointerId = null;
       if (layer.hasPointerCapture(e.pointerId)) layer.releasePointerCapture(e.pointerId);
-      // a tap does nothing: the ribbon only unties when it is actually pulled
-      if (!moved) return;
+      // a tap (or click) on the bow or the ribbon plays the whole pull, as if the tail had been drawn out
+      if (!moved) {
+        const onBand = Math.abs(downAt.x - g.cx) < Math.max(0.8 * g.r, 24);
+        if (e.type === "pointerup" && (onBow || onBand)) autoPull();
+        return;
+      }
       if (mode !== "drag") return;
       if (pose.p >= COMMIT_AT) autoPull();
       else springBack();
