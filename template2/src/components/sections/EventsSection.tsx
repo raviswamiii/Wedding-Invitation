@@ -40,12 +40,13 @@ function Medallion({ rules = false, className = "" }: { rules?: boolean; classNa
   );
 }
 
-function EventText({ item, weekday }: { item: WeddingEvent; weekday?: string }) {
+/** An event's lines. `date` (e.g. "Friday, 19 February") is shown before the time for the later events. */
+function EventText({ item, date }: { item: WeddingEvent; date?: string }) {
   const { site } = wedding;
   return (
     <>
       <p className="day__time">
-        {weekday ? <span className="day__time-weekday">{weekday} · </span> : null}
+        {date ? <span className="day__time-weekday">{date}</span> : null}
         {formatTimeRange(item.start, item.end, site)}
       </p>
       <h3 className="day__name">{item.name}</h3>
@@ -120,7 +121,7 @@ export function EventsSection() {
                       }
                     >
                       <Medallion rules className="day__later-mark" />
-                      <EventText item={item} weekday={day.date.weekday} />
+                      <EventText item={item} date={`${day.date.weekday}, ${day.date.day} ${day.date.month}`} />
                     </Reveal>
                   );
                 })}
