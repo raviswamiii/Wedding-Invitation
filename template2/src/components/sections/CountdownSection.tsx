@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Birds } from "@/components/ui/Birds";
 import { Card3D } from "@/components/ui/Card3D";
+import { Mehndi } from "@/components/ui/Mehndi";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { formatLongDate } from "@/utils/date";
@@ -100,6 +101,9 @@ export function CountdownSection() {
             </span>
           </Card3D>
         </div>
+
+        {/* a slim mehndi vine beneath the date */}
+        <Mehndi art="vine" className="countdown-vine" />
       </div>
     </section>
   );

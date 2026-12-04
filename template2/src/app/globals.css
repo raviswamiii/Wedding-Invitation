@@ -1248,6 +1248,217 @@ body {
 }
 
 /* -----------------------------------------------------------
+ * Mehndi line art (Mehndi.tsx): henna-brown ink that draws itself in when it scrolls into view, then its dots appear.
+ * The dhol gives a soft beat now and then; the shehnai tassels sway.
+ * ----------------------------------------------------------- */
+
+.mehndi {
+  color: #7a4429;
+  pointer-events: none;
+}
+
+.mehndi svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mehndi .s,
+.mehndi .dots {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the lines: hidden along their length, then drawn out */
+.mehndi .s {
+  stroke-width: 1.35;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.45, 0.05, 0.35, 1) var(--d, 0s);
+}
+
+.mehndi .dots {
+  stroke-width: 2.2;
+  stroke-dasharray: 0 6;
+}
+
+.mehndi .fill {
+  fill: currentColor;
+}
+
+.mehndi .dots,
+.mehndi .fill {
+  opacity: 0;
+  transition: opacity 0.9s ease calc(var(--d, 0s) + 1.4s);
+}
+
+.mehndi[data-drawn="true"] .s {
+  stroke-dashoffset: 0;
+}
+
+.mehndi[data-drawn="true"] .dots,
+.mehndi[data-drawn="true"] .fill {
+  opacity: 1;
+}
+
+/* once drawn, the dhol beats softly every few seconds and the tassels sway */
+.mehndi .dhol-body,
+.mehndi .tassel {
+  transform-box: fill-box;
+}
+
+.mehndi .dhol-body {
+  transform-origin: 50% 50%;
+}
+
+.mehndi[data-drawn="true"] .dhol-body {
+  animation: dhol-beat 3.4s ease-in-out 4s infinite;
+}
+
+.mehndi .tassel {
+  transform-origin: 50% 0;
+}
+
+.mehndi[data-drawn="true"] .tassel {
+  animation: tassel-sway 3.6s ease-in-out 3.5s infinite alternate;
+}
+
+@keyframes dhol-beat {
+  0%,
+  64%,
+  100% {
+    transform: scale(1);
+  }
+  70% {
+    transform: scale(1.035);
+  }
+  76% {
+    transform: scale(1);
+  }
+  82% {
+    transform: scale(1.02);
+  }
+  88% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tassel-sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* reduced motion: the art is simply there, fully drawn and still */
+@media (prefers-reduced-motion: reduce) {
+  .mehndi .s {
+    stroke-dashoffset: 0;
+  }
+
+  .mehndi .s,
+  .mehndi .dots,
+  .mehndi .fill {
+    transition: none;
+  }
+
+  .mehndi .dots,
+  .mehndi .fill {
+    opacity: 1;
+  }
+
+  .mehndi[data-drawn="true"] .dhol-body,
+  .mehndi[data-drawn="true"] .tassel {
+    animation: none;
+  }
+}
+
+/* the wedding days: lace in the top corners, the dhol and the shehnais at the foot, above the lake painting */
+.mehndi-field {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: clamp(230px, 32vw, 520px);
+  left: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.mehndi-corner {
+  position: absolute;
+  top: clamp(8px, 1.2vw, 20px);
+  width: clamp(120px, 15vw, 250px);
+}
+
+.mehndi-corner--left {
+  left: clamp(8px, 1.2vw, 20px);
+}
+
+.mehndi-corner--right {
+  right: clamp(8px, 1.2vw, 20px);
+  transform: scaleX(-1);
+}
+
+.mehndi-dhol,
+.mehndi-shehnai {
+  position: absolute;
+  bottom: clamp(10px, 2vw, 40px);
+}
+
+/* sized against the gap beside the later events, so mid-width screens get smaller pieces */
+.mehndi-dhol {
+  left: clamp(10px, 2.4vw, 50px);
+  width: clamp(170px, calc(32vw - 160px), 380px);
+}
+
+.mehndi-shehnai {
+  right: clamp(10px, 2.4vw, 50px);
+  width: clamp(150px, calc(28vw - 130px), 330px);
+}
+
+/* the countdown: a slim vine beneath the date */
+.countdown-vine {
+  width: min(92%, 560px);
+  margin: clamp(18px, 2.6vw, 30px) auto 0;
+}
+
+/* stacked layout: the programme is one narrow column, so the dhol and the shehnais get their own room beneath the
+   foot rule, flanking the space above the lake, instead of sitting beside text */
+@media (max-width: 900px) {
+  .days-inner {
+    padding-bottom: clamp(120px, 34vw, 230px);
+  }
+
+  .mehndi-field {
+    bottom: calc(clamp(200px, 56vw, 320px) + 8px);
+  }
+
+  .mehndi-dhol {
+    left: 5vw;
+    bottom: 0;
+    width: clamp(130px, 36vw, 250px);
+  }
+
+  .mehndi-shehnai {
+    right: 5vw;
+    bottom: 0;
+    width: clamp(115px, 31vw, 220px);
+  }
+}
+
+@media (max-width: 700px) {
+  .mehndi-corner {
+    width: 21vw;
+  }
+}
+
+/* -----------------------------------------------------------
  * 2. Countdown
  * ----------------------------------------------------------- */
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { Mehndi } from "@/components/ui/Mehndi";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import type { WeddingEvent } from "@/types/wedding";
@@ -75,6 +76,13 @@ export function EventsSection() {
 
   return (
     <section className="days" id="events" aria-labelledby="events-title">
+      {/* mehndi line art around the programme: lace in the top corners, the dhol and the shehnais at the foot */}
+      <div className="mehndi-field">
+        <Mehndi art="corner" className="mehndi-corner mehndi-corner--left" />
+        <Mehndi art="corner" className="mehndi-corner mehndi-corner--right" />
+        <Mehndi art="dhol" className="mehndi-dhol" />
+        <Mehndi art="shehnai" className="mehndi-shehnai" />
+      </div>
       <div className="days-inner">
         <Reveal className="section-heading days-heading">
           <Medallion rules className="days-rule" />
