@@ -1,6 +1,10 @@
+"use client";
+
 import { getImageProps } from "next/image";
+import { motion } from "motion/react";
 import { Birds } from "@/components/ui/Birds";
-import { Ornament, ShapedCard } from "@/components/ui/ShapedCard";
+import { Card3D, item, Letters, raised } from "@/components/ui/Card3D";
+import { Ornament } from "@/components/ui/ShapedCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { coupleDisplayNames, formatLongDate } from "@/utils/date";
@@ -27,7 +31,8 @@ function ClosingArt() {
 
 /**
  * Closing: the lake from a palm-lined terrace fills the screen, softly fading in from the paper above,
- * with a clean ivory card in the middle. A quiet line of names, hashtag and date closes the page.
+ * with the layered 3D card in the middle (see Card3D): it swings up as it scrolls into view, the title rising letter
+ * by letter in a raised panel. A quiet line of names, hashtag and date closes the page.
  */
 export function ClosingSection() {
   const { closing, couple, site, weddingDate } = wedding;
@@ -42,18 +47,28 @@ export function ClosingSection() {
       </Reveal>
 
       <div className="closing-stage">
-        <Reveal variant="zoom" className="closing-card-reveal">
-          <ShapedCard className="closing-card">
-            <p className="eyebrow-caps">{closing.eyebrow}</p>
-            <h2 id="closing-title" className="closing-title settle">
-              {closing.title}
+        <Card3D back className="closing-card" stageClassName="closing-card-reveal closing3d">
+          <motion.p variants={item} className="eyebrow-caps">
+            {closing.eyebrow}
+          </motion.p>
+          <motion.div variants={raised} className="card3d__raised">
+            <h2 id="closing-title" className="closing-title" aria-label={closing.title}>
+              <Letters text={closing.title} />
             </h2>
+          </motion.div>
+          <motion.div variants={item}>
             <Ornament />
-            <p className="closing-message">{closing.message}</p>
-            <p className="closing-signature">{names}</p>
-            <p className="closing-date">{date}</p>
-          </ShapedCard>
-        </Reveal>
+          </motion.div>
+          <motion.p variants={item} className="closing-message">
+            {closing.message}
+          </motion.p>
+          <motion.p variants={item} className="closing-signature">
+            {names}
+          </motion.p>
+          <motion.p variants={item} className="closing-date">
+            {date}
+          </motion.p>
+        </Card3D>
       </div>
 
       <footer className="closing-footer">

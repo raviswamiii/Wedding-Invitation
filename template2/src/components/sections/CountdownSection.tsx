@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Birds } from "@/components/ui/Birds";
-import { ShapedCard } from "@/components/ui/ShapedCard";
+import { Card3D } from "@/components/ui/Card3D";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { formatLongDate } from "@/utils/date";
@@ -73,8 +73,9 @@ export function CountdownSection() {
                     ? String(unit.value)
                     : String(unit.value).padStart(2, "0");
               return (
-                <Reveal key={unit.key} delay={0.15 + index * 0.12} className="countdown-unit">
-                  <ShapedCard className="countdown-tile" variant="tile">
+                <div key={unit.key} className="countdown-unit">
+                  {/* each card flips up into place in turn, then tilts with the others */}
+                  <Card3D variant="tile" rise="flip" delay={0.15 + index * 0.14} tilt={0.9} className="countdown-tile">
                     <span className="countdown-number">
                       {/* a new key on each change replays the flip */}
                       <span key={text} className="countdown-digits">
@@ -83,22 +84,22 @@ export function CountdownSection() {
                     </span>
                     <span className="countdown-rule" aria-hidden="true" />
                     <span className="countdown-unit-label">{unit.label}</span>
-                  </ShapedCard>
-                </Reveal>
+                  </Card3D>
+                </div>
               );
             })}
           </div>
         )}
 
-        <Reveal delay={0.65} className="countdown-date-wrap">
-          <ShapedCard className="countdown-date" variant="strip">
+        <div className="countdown-date-wrap">
+          <Card3D variant="strip" rise="flip" delay={0.75} tilt={0.6} className="countdown-date">
             <span>{formatLongDate(weddingDate, site)}</span>
             <span className="gold-dot" aria-hidden="true" />
             <span>
               {venue.venue.name}, {city}
             </span>
-          </ShapedCard>
-        </Reveal>
+          </Card3D>
+        </div>
       </div>
     </section>
   );

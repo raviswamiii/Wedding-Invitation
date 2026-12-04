@@ -1,0 +1,231 @@
+"use client";
+
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  animate,
+  motion,
+  MotionConfig,
+  useInView,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type MotionStyle,
+  type Variants,
+} from "motion/react";
+import { ENVELOPE_OPENING_EVENT } from "@/components/layout/InvitationCover";
+import { ShapedCard, type ShapedVariant } from "@/components/ui/ShapedCard";
+
+/*
+ * The 3D paper card used across the invitation (the hero card, the venue and thank-you cards, the countdown cards):
+ *   - an optional sage backing card set askew behind (globals.css: .card3d__back);
+ *   - the die-cut card with a visible paper edge, a soft sheen and a shadow that move with the tilt;
+ *   - it rises into place (swinging up from lying back, or flipping up for small cards) when the envelope opens or
+ *     when it scrolls into view, and its content (elements using the variants below) appears line by line;
+ *   - then it tilts gently toward the pointer, or sways slowly on touch screens.
+ * --tx / --ty (-1..1) carry the tilt to the CSS.
+ */
+
+const ease = [0.16, 1, 0.3, 1] as const;
+const easeText = [0.2, 0.7, 0.2, 1] as const;
+
+/** Seconds after the ribbon is untied before the hero card rises (the envelope is sliding away by then). */
+const ENVELOPE_RISE_DELAY = 1.1;
+
+const RISES = {
+  /** a large card swinging up from lying back */
+  swing: { from: { opacity: 0, y: 220, rotateX: 64, scale: 0.84 }, duration: 1.7, content: 1.1 },
+  /** a small card flipping up into place */
+  flip: { from: { opacity: 0, y: 40, rotateX: -80, scale: 0.92 }, duration: 1.1, content: 0.5 },
+};
+
+/** The card's content: its children appear one after another once the card has risen. */
+const content: Variants = {
+  hidden: {},
+  shown: (delay: number) => ({ transition: { delayChildren: delay, staggerChildren: 0.14 } }),
+};
+
+/** A line of the card fading up into place. */
+export const item: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeText } },
+};
+
+/** A row whose own children appear one after another. */
+export const group: Variants = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.1 } },
+};
+
+/** The raised panel lifts off the card, then the letters inside it rise one by one. */
+export const raised: Variants = {
+  hidden: { opacity: 0, scale: 0.94 },
+  shown: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.9, ease: easeText, delayChildren: 0.25, staggerChildren: 0.04 },
+  },
+};
+
+export const letter: Variants = {
+  hidden: { opacity: 0, y: "0.45em", rotateX: -70 },
+  shown: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.7, ease: easeText } },
+};
+
+/** A fine upright rule drawing out from its middle. */
+export const rule: Variants = {
+  hidden: { scaleY: 0, opacity: 0 },
+  shown: { scaleY: 1, opacity: 0.7, transition: { duration: 0.9, ease: easeText } },
+};
+
+/** Text that rises letter by letter (inside a `raised` panel); words never break apart. Label the heading itself. */
+export function Letters({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <span className="card3d__name" aria-hidden="true">
+      {words.map((word, w) => (
+        <Fragment key={w}>
+          {w > 0 ? " " : null}
+          <span className="card3d__word">
+            {[...word].map((ch, i) => (
+              <motion.span key={i} variants={letter} className="card3d__letter">
+                {ch}
+              </motion.span>
+            ))}
+          </span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+export function Card3D({
+  children,
+  trigger = "view",
+  rise = "swing",
+  delay = 0,
+  back = false,
+  tilt = 1,
+  variant = "full",
+  shallowWhenWide = false,
+  className = "",
+  stageClassName = "",
+}: {
+  children: ReactNode;
+  /** Rise when the envelope opens (the hero card) or when the card scrolls into view. */
+  trigger?: "envelope" | "view";
+  rise?: keyof typeof RISES;
+  /** Extra seconds before rising (to stagger a row of cards). */
+  delay?: number;
+  /** Show the sage backing card behind. */
+  back?: boolean;
+  /** Tilt strength (1 = up to about 7 degrees). */
+  tilt?: number;
+  variant?: ShapedVariant;
+  shallowWhenWide?: boolean;
+  /** Class of the card itself (ShapedCard). */
+  className?: string;
+  /** Class of the outer stage (for sizing and layout). */
+  stageClassName?: string;
+}) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const seen = useInView(stageRef, { once: true, amount: 0.3 });
+  const onScreen = useInView(stageRef);
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
+  const risen = trigger === "envelope" ? envelopeOpen : seen;
+  const wait = delay + (trigger === "envelope" ? ENVELOPE_RISE_DELAY : 0);
+  const preset = RISES[rise];
+
+  // tilt, -1..1 on each axis, eased by springs
+  const tx = useMotionValue(0);
+  const ty = useMotionValue(0);
+  const sx = useSpring(tx, { stiffness: 50, damping: 16, mass: 1 });
+  const sy = useSpring(ty, { stiffness: 50, damping: 16, mass: 1 });
+  const rotateY = useTransform(sx, (v) => v * 7 * tilt);
+  const rotateX = useTransform(sy, (v) => v * -5 * tilt);
+
+  useEffect(() => {
+    if (trigger !== "envelope") return;
+    const open = () => setEnvelopeOpen(true);
+    if (document.body.classList.contains("invitation-is-open")) open();
+    window.addEventListener(ENVELOPE_OPENING_EVENT, open, { once: true });
+    return () => window.removeEventListener(ENVELOPE_OPENING_EVENT, open);
+  }, [trigger]);
+
+  // once risen and while on screen: follow the pointer, or sway slowly where there is none
+  useEffect(() => {
+    if (!risen || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const move = (e: PointerEvent) => {
+        tx.set((e.clientX / window.innerWidth - 0.5) * 2);
+        ty.set((e.clientY / window.innerHeight - 0.5) * 2);
+      };
+      const leave = () => {
+        tx.set(0);
+        ty.set(0);
+      };
+      window.addEventListener("pointermove", move, { passive: true });
+      document.documentElement.addEventListener("pointerleave", leave);
+      return () => {
+        window.removeEventListener("pointermove", move);
+        document.documentElement.removeEventListener("pointerleave", leave);
+      };
+    }
+    // each card sways at its own pace, so a row of them never moves in lockstep
+    const pace = 1 + (delay % 0.5);
+    const swayX = animate(tx, [-0.5, 0.5], {
+      duration: 7 * pace,
+      repeat: Infinity,
+      repeatType: "mirror",
+      ease: "easeInOut",
+    });
+    const swayY = animate(ty, [-0.4, 0.4], {
+      duration: 9.5 * pace,
+      repeat: Infinity,
+      repeatType: "mirror",
+      ease: "easeInOut",
+    });
+    return () => {
+      swayX.stop();
+      swayY.stop();
+    };
+  }, [risen, onScreen, delay, tx, ty]);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div ref={stageRef} className={`card3d-stage ${stageClassName}`.trim()}>
+        <motion.div
+          className="card3d"
+          initial={preset.from}
+          animate={risen ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : undefined}
+          transition={{ duration: preset.duration, ease, delay: wait, opacity: { duration: 0.6, delay: wait } }}
+        >
+          <motion.div className="card3d__tilt" style={{ rotateX, rotateY, "--tx": sx, "--ty": sy } as MotionStyle}>
+            {back ? (
+              <motion.div
+                className="card3d__back"
+                aria-hidden="true"
+                initial={{ opacity: 0, rotate: 0, x: 0, y: 0, z: -2, scale: 1 }}
+                animate={risen ? { opacity: 1, rotate: -4.2, x: -24, y: 18, z: -20, scale: 1.02 } : undefined}
+                transition={{ duration: 1.4, ease, delay: wait + 0.9 }}
+              >
+                <ShapedCard bare variant={variant} shallowWhenWide={shallowWhenWide} className="card3d__back-card" />
+              </motion.div>
+            ) : null}
+
+            <motion.div
+              className="card3d__front"
+              variants={content}
+              custom={wait + preset.content}
+              initial="hidden"
+              animate={risen ? "shown" : "hidden"}
+            >
+              <ShapedCard variant={variant} shallowWhenWide={shallowWhenWide} className={className}>
+                {children}
+              </ShapedCard>
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </MotionConfig>
+  );
+}

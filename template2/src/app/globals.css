@@ -968,34 +968,34 @@ body {
 }
 
 /*
- * The layered 3D invitation (InvitationCard3D.tsx). --tx / --ty (-1..1) follow the card's tilt: the paper edge, the
+ * The layered 3D cards (Card3D.tsx: the hero, venue, thank-you and countdown cards). --tx / --ty (-1..1) follow the card's tilt: the paper edge, the
  * shadow, the sheen and the raised panel all shift with them, so the layers read at different depths.
  */
-.invite3d-stage {
+.card3d-stage {
   perspective: 1500px;
   perspective-origin: 50% 35%;
 }
 
-.invite3d,
-.invite3d__tilt {
+.card3d,
+.card3d__tilt {
   transform-style: preserve-3d;
 }
 
-.invite3d__tilt {
+.card3d__tilt {
   display: grid;
 }
 
-.invite3d__back,
-.invite3d__front {
+.card3d__back,
+.card3d__front {
   grid-area: 1 / 1;
 }
 
-.invite3d__back {
+.card3d__back {
   display: grid;
 }
 
 /* the backing card: the same die-cut shape in a cool sage watercolour wash, a fine pale border */
-.invite3d__back .shaped__paper {
+.card3d__back .shaped__paper {
   background-color: #a7b8ae;
   background-image:
     radial-gradient(90% 70% at 28% 22%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 70%),
@@ -1007,18 +1007,18 @@ body {
   background-blend-mode: normal, normal, soft-light, multiply;
 }
 
-.invite3d__back .shaped__lines {
+.card3d__back .shaped__lines {
   stroke: rgb(250 247 240 / 0.8);
 }
 
-.invite3d__back .shaped__shadow {
+.card3d__back .shaped__shadow {
   filter:
     drop-shadow(0 1px 1px rgb(40 52 56 / 0.22))
     drop-shadow(0 18px 30px rgb(30 40 44 / 0.26));
 }
 
 /* the cream card: a crisp paper edge (two thin offset layers) and a soft shadow that moves against the tilt */
-.invite3d__front .shaped__shadow {
+.card3d__front .shaped__shadow {
   filter:
     drop-shadow(calc(var(--tx, 0) * -1.4px) 1.4px 0 #e2d6c0)
     drop-shadow(calc(var(--tx, 0) * -1.4px) 1.4px 0 #cdbd9f)
@@ -1027,7 +1027,7 @@ body {
 }
 
 /* a soft band of light crossing the paper as it tilts */
-.invite3d__front .shaped__paper::after {
+.card3d__front .shaped__paper::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1043,7 +1043,7 @@ body {
 }
 
 /* the raised panel holding the names: lighter paper with a fine inner border, lifted off the card */
-.invite3d__raised {
+.card3d__raised {
   position: relative;
   width: 86%;
   margin-top: clamp(10px, 2svh, 18px);
@@ -1121,7 +1121,7 @@ body {
     margin-top: 0;
   }
 
-  .invite3d__raised {
+  .invite3d .card3d__raised {
     width: 100%;
   }
 
@@ -1130,17 +1130,110 @@ body {
   }
 }
 
-.invite3d__raised .invite-card__names {
+.card3d__raised .invite-card__names,
+.card3d__raised .venue3d__title,
+.card3d__raised .closing-title {
   margin-top: 0;
 }
 
-.invite3d__name {
+.card3d__name {
   display: block;
 }
 
-.invite3d__letter,
+/* a word's letters rise one by one but never break across lines */
+.card3d__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.card3d__letter,
 .invite3d .invite-card__amp {
   display: inline-block;
+}
+
+/* the small countdown cards and the date strip: a shorter perspective, so their flip reads */
+.countdown-unit .card3d-stage {
+  perspective: 800px;
+}
+
+.countdown-date-wrap .card3d-stage {
+  perspective: 1100px;
+}
+
+/* the venue card: the palace's name and the arrival notes, stacked; side by side on wide screens */
+.venue3d__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.venue3d .card3d__raised {
+  width: min(100%, 560px);
+}
+
+.venue3d__title {
+  font-size: clamp(2.6rem, 8vw, 3.8rem);
+  line-height: 1.05;
+}
+
+@media (orientation: landscape) and (min-width: 900px) {
+  .venue3d .venue-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-inline: clamp(88px, 8vw, 120px);
+  }
+
+  .venue3d .shaped.shaped--full.venue-card {
+    padding-top: calc(var(--arch-top, 100px) * 0.7 + 34px);
+    padding-bottom: calc(var(--arch-foot, 24px) + 40px);
+  }
+
+  .venue3d__side {
+    flex: 1 1 0;
+  }
+
+  .venue3d__side--name {
+    padding-right: clamp(26px, 3vw, 48px);
+  }
+
+  .venue3d__side--arrival {
+    position: relative;
+    align-self: stretch;
+    justify-content: center;
+    padding-left: clamp(26px, 3vw, 48px);
+  }
+
+  .venue3d__side--arrival::before {
+    content: "";
+    position: absolute;
+    top: 6%;
+    bottom: 6%;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgb(166 156 146 / 0),
+      rgb(166 156 146 / 0.7) 25%,
+      rgb(166 156 146 / 0.7) 75%,
+      rgb(166 156 146 / 0)
+    );
+  }
+
+  .venue3d__ornament {
+    display: none;
+  }
+
+  .venue3d .venue-arrival {
+    grid-template-columns: 1fr;
+    gap: clamp(18px, 2.4vw, 28px);
+    margin-top: 0;
+  }
+
+  .venue3d .card3d__raised {
+    width: 100%;
+  }
 }
 
 @media (orientation: landscape) and (min-width: 768px) {
@@ -1611,6 +1704,11 @@ body {
 .closing-card {
   padding: clamp(56px, 7vw, 84px) clamp(30px, 6vw, 64px);
   text-align: center;
+}
+
+/* room under the date for the corner sprigs, so they never sit over it */
+.closing3d .shaped.shaped--full.closing-card {
+  padding-bottom: calc(var(--arch-foot, 24px) + clamp(84px, 8vw, 96px));
 }
 
 .closing-title {
