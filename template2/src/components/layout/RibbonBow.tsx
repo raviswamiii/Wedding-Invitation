@@ -148,6 +148,37 @@ function arcLength(pts: Vec[]) {
   return s;
 }
 
+/**
+ * Join two polylines (a ends where b begins) with a smooth bend instead of a sharp corner: `radius` px is trimmed
+ * from each side of the joint and bridged by a curve that leaves a and enters b along their own directions, so the
+ * silk bends like fabric rather than looking cut. Returns the points and the arc length at the middle of the bend.
+ */
+function joinSmooth(a: Vec[], b: Vec[], radius: number): { pts: Vec[]; joinAt: number } {
+  const la = arcLength(a);
+  const lb = arcLength(b);
+  const aPart = windowOf(a, 0, la - Math.min(radius, la * 0.5));
+  const bPart = windowOf(b, Math.min(radius, lb * 0.5), lb);
+  if (aPart.length < 2 || bPart.length < 2) return { pts: a.concat(b.slice(1)), joinAt: la };
+  const p0 = aPart[aPart.length - 1];
+  const p3 = bPart[0];
+  const t0 = norm(sub(p0, aPart[aPart.length - 2]));
+  const t3 = norm(sub(bPart[1], p3));
+  const k = len(sub(p3, p0)) * 0.5;
+  const bend = resample(cubicPts(p0, add(p0, mul(t0, k)), sub(p3, mul(t3, k)), p3));
+  return {
+    pts: aPart.concat(bend.slice(1), bPart.slice(1)),
+    joinAt: arcLength(aPart) + arcLength(bend) / 2,
+  };
+}
+
+/** How far the centreline turns at point i (radians), for closing the seams between slices on a curve. */
+function turnAt(pts: Vec[], i: number) {
+  if (i < 1 || i >= pts.length - 1) return 0;
+  const u = norm(sub(pts[i], pts[i - 1]));
+  const v = norm(sub(pts[i + 1], pts[i]));
+  return Math.abs(Math.atan2(u.x * v.y - u.y * v.x, u.x * v.x + u.y * v.y));
+}
+
 /** Knot position as shares of the layer's width and height (from `--knot-x` / `--knot-y`, set with the flap's shape). */
 function geometry(w: number, h: number, knotX = 0.5, knotY = KNOT_Y): Geometry {
   const r = Math.min(74, Math.max(40, Math.min(w, h) * 0.105));
@@ -201,11 +232,15 @@ function buildStrips(g: Geometry, pose: Pose): Strip[] {
       { x: cx + Math.sin(ky * 0.004) * r * 0.03, y: (h + ky) / 2 },
       bandTop,
     ]);
-    const tailEnd = { x: cx - side * 1.0 * r, y: ky + 3.1 * r };
-    const full = band.concat(resample(tailCurve(g, bandTop, tailEnd, -side, 0.8)).slice(1));
-    const bandLen = arcLength(band);
-    const tailLen = arcLength(full) - bandLen;
-    const pts = windowOf(full, 0, bandLen + tailLen * otherTail).map((v) => ({ x: v.x, y: v.y + slideDown }));
+    // as the bow unties, this tail is drawn up through the knot until it lies straight under the top band, where
+    // its cut end is hidden (shortening it in place would leave a torn-looking end showing at the knot)
+    const restTail = { x: cx - side * 1.0 * r, y: ky + 3.1 * r };
+    const tucked = { x: cx, y: ky - 1.3 * r };
+    const tailEnd = { x: lerp(tucked.x, restTail.x, otherTail), y: lerp(tucked.y, restTail.y, otherTail) };
+    const joined = joinSmooth(band, resample(tailCurve(g, bandTop, tailEnd, -side, 0.8 * otherTail)), 0.8 * r);
+    const full = joined.pts;
+    const bandLen = joined.joinAt;
+    const pts = full.map((v) => ({ x: v.x, y: v.y + slideDown }));
     if (pts.length > 1) {
       const total = arcLength(pts);
       strips.push({
@@ -246,9 +281,11 @@ function buildStrips(g: Geometry, pose: Pose): Strip[] {
     if (pose.travel > 0) {
       for (let s = STEP; s < pose.travel + STEP; s += STEP) beyond.push(add(lastPt, mul(away, s)));
     }
-    const path = band.concat(tail.slice(1), beyond);
-    const bandLen = arcLength(band);
-    const ribbonLen = bandLen + arcLength(tail);
+    // the band bends smoothly into the tail (a sharp corner would leave a wedge-shaped gap, like torn silk)
+    const joined = joinSmooth(band, tail, 0.8 * r);
+    const path = joined.pts.concat(beyond);
+    const bandLen = joined.joinAt;
+    const ribbonLen = arcLength(joined.pts);
     const pts = windowOf(path, pose.travel, pose.travel + ribbonLen);
     if (pts.length > 1) {
       const total = arcLength(pts);
@@ -378,7 +415,7 @@ function drawStrips(
       const wpx = strip.width(i / (pts.length - 1));
       if (wpx < 0.5) continue;
       sctx.setTransform(-u.y * sk, u.x * sk, u.x * sk, u.y * sk, a.x * sk, a.y * sk);
-      sctx.fillRect(-wpx * 0.46, 0, wpx * 0.92, l + 0.8);
+      sctx.fillRect(-wpx * 0.46, 0, wpx * 0.92, l + 0.8 + (wpx / 2) * turnAt(pts, i + 1));
     }
   }
   ctx.save();
@@ -408,7 +445,8 @@ function drawStrips(
       const u = { x: d.x / l, y: d.y / l };
       const texel = wpx / TEX_W; // CSS px per texel
       const srcH = Math.max(0.5, l / texel);
-      const h = l + 0.7;
+      // a little longer on a curve, so the outer edge stays closed where the slices fan out
+      const h = l + 0.7 + (wpx / 2) * turnAt(pts, i + 1);
       ctx.setTransform(-u.y * dpr, u.x * dpr, u.x * dpr, u.y * dpr, a.x * dpr, a.y * dpr);
 
       const fromEnd = total - s;

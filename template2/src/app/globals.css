@@ -764,19 +764,29 @@ body {
   z-index: 4;
   margin: 0;
   transform: translateX(-50%);
+  padding: 10px 6px;
   font-family: var(--font-caps);
-  font-size: clamp(0.68rem, 1.6vw, 0.8rem);
+  font-size: clamp(0.74rem, 1.7vw, 0.86rem);
+  font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--ink);
-  text-shadow:
-    0 0 6px rgb(255 250 240 / 0.95),
-    0 0 16px rgb(255 250 240 / 0.8);
+  color: #2b221b;
+  text-shadow: 0 0 3px rgb(252 247 236 / 0.95);
   pointer-events: none;
   opacity: 0;
   animation: envelope-hint-in 1.2s ease 1.4s forwards;
   transition: opacity 0.5s ease;
+}
+
+/* a soft, feathered wash of cream paper behind the words (no edge), so they read over the ribbon and the painting */
+.envelope-hint::before {
+  content: "";
+  position: absolute;
+  inset: -8px -34px;
+  z-index: -1;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(250 244 231 / 0.94) 58%, rgb(250 244 231 / 0));
 }
 
 .envelope[data-touched] .envelope-hint {
@@ -786,7 +796,7 @@ body {
 
 @keyframes envelope-hint-in {
   to {
-    opacity: 0.92;
+    opacity: 1;
   }
 }
 
@@ -799,7 +809,7 @@ body {
 
   .envelope-hint {
     animation: none;
-    opacity: 0.92;
+    opacity: 1;
   }
 }
 
