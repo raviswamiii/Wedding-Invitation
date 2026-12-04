@@ -82,8 +82,8 @@ export interface WeddingData {
     cardLandscape: ImageAsset;
     /** Wide painting above the countdown. */
     countdownView: ImageAsset;
-    /** Painting in the arched window over the wedding days. */
-    eventsArch: ImageAsset;
+    /** Lake panorama (island palace, hills) fading up from the foot of the wedding days. */
+    eventsLake: ImageAsset;
     /** Wide painting of the venue. */
     venueView: ImageAsset;
     /** Painting behind the thank-you card on wide screens. */

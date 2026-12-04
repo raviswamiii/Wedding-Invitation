@@ -1110,53 +1110,126 @@ body {
 
 .days {
   position: relative;
-  padding-top: clamp(20px, 3vw, 40px);
+  padding-top: clamp(30px, 4vw, 64px);
 }
 
-/* the palace-gate painting in an arched window with an ivory mount, resting across the band's top edge */
-.days-arch {
+.days-inner {
   position: relative;
   z-index: 2;
-  width: min(64vw, 400px);
-  aspect-ratio: 1000 / 1180;
-  margin: 0 auto calc(-1 * clamp(110px, 13vw, 190px));
-  border-radius: 50% 50% 4px 4px / 42.4% 42.4% 4px 4px;
-  box-shadow:
-    0 0 0 clamp(7px, 1vw, 11px) var(--ivory),
-    0 28px 60px -10px rgb(8 12 26 / 0.45);
+  width: min(100% - 40px, 1180px);
+  margin: 0 auto;
 }
 
-.days-band {
-  position: relative;
-  padding: clamp(150px, 18vw, 250px) 0 clamp(90px, 10vw, 150px);
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgb(62 82 132 / 0.35), rgb(62 82 132 / 0) 70%),
-    linear-gradient(180deg, var(--midnight) 0%, var(--midnight-deep) 100%);
+/* small ink medallion; with rules, two fine lines fading out either side of it */
+.medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-faint);
 }
 
-/* the faintest paper grain, so the midnight feels printed rather than flat */
-.days-band::before {
+.medallion svg {
+  flex: none;
+}
+
+.medallion--rules {
+  display: flex;
+  gap: 12px;
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.medallion--rules::before,
+.medallion--rules::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/images/wedding/paper-seamless.webp") 0 0 / 480px 480px;
-  mix-blend-mode: soft-light;
-  opacity: 0.35;
-  pointer-events: none;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(166 156 146 / 0), currentColor);
 }
 
-.days-band > * {
-  position: relative;
+.medallion--rules::after {
+  background: linear-gradient(270deg, rgb(166 156 146 / 0), currentColor);
 }
 
+.days-rule {
+  margin-bottom: clamp(16px, 2.2vw, 26px);
+}
+
+.days-rule--short {
+  width: min(64%, 240px);
+  margin: clamp(18px, 2.4vw, 28px) auto 0;
+}
+
+.days-rule--foot {
+  margin: clamp(44px, 5vw, 68px) auto 0;
+}
+
+/* one column per day (two tracks each); the later events share a centred row beneath */
 .days-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(36px, 5vw, 80px);
-  width: min(100% - 40px, 1180px);
-  margin: clamp(56px, 8vw, 100px) auto 0;
+  grid-template-columns: repeat(var(--day-tracks, 6), minmax(0, 1fr));
+  row-gap: clamp(40px, 4.6vw, 60px);
+  margin: clamp(44px, 5.6vw, 72px) auto 0;
   text-align: center;
-  color: var(--on-midnight);
+}
+
+.day {
+  display: contents;
+}
+
+.day__main,
+.day__later {
+  position: relative;
+  grid-column: var(--day-col);
+  padding: 0 clamp(16px, 2.6vw, 40px);
+}
+
+.day__main {
+  grid-row: 1;
+}
+
+/* a fine upright rule with a small medallion between the day columns */
+.day__divider {
+  position: absolute;
+  top: 2%;
+  bottom: 8%;
+  left: 0;
+  flex-direction: column;
+  gap: 10px;
+  translate: -50% 0;
+}
+
+.day__divider svg {
+  width: 20px;
+  height: 12px;
+}
+
+.day__divider::before,
+.day__divider::after {
+  content: "";
+  flex: 1;
+  width: 1px;
+  background: linear-gradient(180deg, rgb(166 156 146 / 0), currentColor 40%);
+}
+
+.day__divider::after {
+  background: linear-gradient(0deg, rgb(166 156 146 / 0), currentColor 40%);
+}
+
+/* between the later events: a fine upright rule */
+.day__later--next::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  bottom: 6%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(180deg, rgb(166 156 146 / 0), var(--ink-faint) 30%, var(--ink-faint) 70%, rgb(166 156 146 / 0));
+}
+
+.day__later-mark {
+  width: min(84%, 230px);
+  margin-bottom: clamp(14px, 1.6vw, 20px);
 }
 
 .day__weekday {
@@ -1165,85 +1238,93 @@ body {
   font-size: 12px;
   letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: var(--on-midnight-muted);
+  color: var(--ink-soft);
 }
 
 .day__number {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(5rem, 9vw, 8rem);
+  font-size: clamp(4.2rem, 7vw, 6.2rem);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
 }
 
 .day__month {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-family: var(--font-caps);
   font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--on-midnight-muted);
+  color: var(--ink-soft);
 }
 
-.day__events {
-  margin: clamp(30px, 4vw, 44px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* a soft dot between the events of a day */
-.day__events li + li::before {
-  content: "";
-  display: block;
-  width: 5px;
-  height: 5px;
-  margin: 30px auto;
-  border-radius: 50%;
-  background: var(--on-midnight-muted);
-  opacity: 0.8;
+.day__event {
+  margin-top: clamp(18px, 2.2vw, 26px);
 }
 
 .day__time {
   margin: 0;
   font-family: var(--font-caps);
   font-size: 11px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--on-midnight-muted);
+  color: var(--ink-soft);
 }
 
 .day__name {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 3.4vw, 3rem);
+  font-size: clamp(2.1rem, 3vw, 2.7rem);
   font-style: normal;
   font-weight: 500;
   line-height: 1.05;
-  color: var(--on-midnight);
+  color: #3b3029;
 }
 
 .day__tagline {
   margin: 4px 0 0;
-  font-size: 1.08rem;
-  font-style: normal;
-  color: var(--on-midnight-muted);
+  font-size: 1.05rem;
+  color: var(--ink-muted);
 }
 
 .day__venue {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-family: var(--font-caps);
   font-size: 11px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--on-midnight);
+  color: var(--ink);
 }
 
 .day__desc {
-  max-width: 24em;
+  max-width: 22em;
   margin: 10px auto 0;
   font-size: 15px;
   line-height: 1.6;
-  color: var(--on-midnight-muted);
+  color: var(--ink-muted);
+}
+
+/* Lake Pichola fading up from the foot of the section, its sky and edges melting into the paper */
+.days-lake {
+  position: relative;
+  z-index: 1;
+  height: clamp(230px, 32vw, 520px);
+  margin-top: clamp(4px, 1.2vw, 20px);
+  mask-image:
+    linear-gradient(180deg, transparent 0, #000 42%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0, #000 42%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+
+.days-lake img {
+  object-fit: cover;
+  object-position: 50% 70%;
 }
 
 /* -----------------------------------------------------------
@@ -1403,9 +1484,50 @@ body {
  * ----------------------------------------------------------- */
 
 @media (max-width: 900px) {
+  /* one column, in time order: each day, then its later events */
   .days-grid {
-    grid-template-columns: 1fr;
-    gap: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .day__main,
+  .day__later {
+    padding: 0;
+  }
+
+  .day__divider {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    width: min(64%, 240px);
+    margin: 0 auto 36px;
+    translate: none;
+  }
+
+  .day__divider::before,
+  .day__divider::after {
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgb(166 156 146 / 0), currentColor);
+  }
+
+  .day__divider::after {
+    background: linear-gradient(270deg, rgb(166 156 146 / 0), currentColor);
+  }
+
+  .day__later--next::before,
+  .day__time-weekday {
+    display: none;
+  }
+
+  .days-lake {
+    height: clamp(200px, 56vw, 320px);
+    margin-top: 8px;
+  }
+
+  .days-lake img {
+    object-position: 22% 70%;
   }
 }
 

@@ -75,12 +75,7 @@ export const wedding: WeddingData = {
     cardPortrait: { src: "/images/opening/card-portrait-v3.webp", alt: "", width: 1600, height: 2400 },
     cardLandscape: { src: "/images/opening/card-landscape-v3.webp", alt: "", width: 2560, height: 1600 },
     countdownView: { src: "/images/sections/countdown-bridge-v2.webp", alt: "", width: 2560, height: 900 },
-    eventsArch: {
-      src: "/images/sections/events-gate-v2.webp",
-      alt: "Painting of a palace gateway in Udaipur, with guests arriving",
-      width: 1000,
-      height: 1180,
-    },
+    eventsLake: { src: "/images/sections/events-lake-v2.webp", alt: "", width: 2560, height: 1000 },
     venueView: {
       src: "/images/sections/venue-wide.webp",
       alt: "Painting of Lake Pichola seen from a palace terrace, with the island palace and hills beyond",

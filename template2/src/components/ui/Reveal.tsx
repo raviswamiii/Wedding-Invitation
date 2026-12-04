@@ -11,12 +11,15 @@ export function Reveal({
   className = "",
   delay = 0,
   variant = "rise",
+  style,
 }: {
   children: ReactNode;
   className?: string;
   /** Seconds to wait after it comes into view. */
   delay?: number;
   variant?: RevealVariant;
+  /** Extra inline styles (e.g. grid placement). */
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -49,7 +52,7 @@ export function Reveal({
     <div
       ref={ref}
       className={`reveal ${className}`.trim()}
-      style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
+      style={{ ...style, "--reveal-delay": `${delay}s` } as CSSProperties}
       data-variant={variant}
       data-visible="false"
     >
