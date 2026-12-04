@@ -139,7 +139,7 @@ export function CinematicOpening() {
         </div>
 
         {/* Couple Name Display Above Temple */}
-        <div className="pointer-events-none absolute inset-x-0 top-[8.5svh] z-30 flex justify-center px-4 sm:top-[9.5svh]">
+        <div className="pointer-events-none absolute inset-x-0 top-[5.5svh] z-30 flex justify-center px-4 sm:top-[6.5svh]">
           <div className="flex max-w-xl flex-col items-center text-center">
             <p className="font-caps text-[10px] tracking-[0.26em] text-cocoa/80 sm:text-xs">
               {hero.preface}
@@ -147,7 +147,7 @@ export function CinematicOpening() {
 
             <h1
               id="hero-couple-names"
-              className="mt-2 flex flex-col items-center font-display text-[clamp(2.4rem,6.4vw,4.3rem)] font-medium leading-[0.98] tracking-[0.04em] text-terracotta"
+              className="mt-1.5 flex flex-col items-center font-display text-[clamp(2.3rem,6vw,4.1rem)] font-medium leading-[0.94] tracking-[0.04em] text-terracotta"
             >
               <span>{couple.partnerOne.firstName}</span>
               <span className="my-0.5 font-script text-[0.58em] font-normal tracking-normal text-gold">
@@ -158,7 +158,7 @@ export function CinematicOpening() {
 
             <a
               href="#invitation-card"
-              className="pointer-events-auto mt-4 font-caps text-[10px] uppercase tracking-[0.26em] text-cocoa/75 underline decoration-gold/60 underline-offset-4 transition hover:text-terracotta"
+              className="pointer-events-auto mt-3 font-caps text-[10px] uppercase tracking-[0.26em] text-cocoa/75 underline decoration-gold/60 underline-offset-4 transition hover:text-terracotta"
             >
               {hero.scrollLabel}
             </a>
@@ -166,11 +166,11 @@ export function CinematicOpening() {
         </div>
       </section>
 
-      {/* SECTION 2: Remaining Lower Half of Temple + Scalloped Ivory Ganesha Invitation Card */}
+      {/* SECTION 2: Remaining Lower 40% of Temple + Scalloped Ivory Ganesha Invitation Card */}
       <section
         id="invitation-card"
         aria-label="Wedding Invitation"
-        className="paper-grain relative z-10 overflow-x-clip bg-paper px-4 pt-[calc(min(53.47vw,248px)+36px)] pb-14 sm:pt-[calc(min(41.65vw,37.14svh)+48px)] sm:pb-20 lg:pt-[calc(min(29.27vw,42.77svh)+56px)]"
+        className="paper-grain relative z-10 overflow-x-clip bg-paper px-4 pt-[calc(min(42.77vw,198px)+36px)] pb-14 sm:pt-[calc(min(33.32vw,29.72svh)+48px)] sm:pb-20 lg:pt-[calc(min(23.41vw,34.22svh)+56px)]"
       >
         <div className="scalloped-arch-card mx-auto w-full max-w-xl text-center">
           <div className="scalloped-arch-card__double-border" aria-hidden="true" />
