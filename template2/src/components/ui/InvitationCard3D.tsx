@@ -17,7 +17,7 @@ export function InvitationCard3D() {
   const time = formatTime(weddingDate, site);
 
   return (
-    <Card3D trigger="envelope" back shallowWhenWide className="invite-card__panel" stageClassName="invite3d">
+    <Card3D trigger="envelope" back fit shallowWhenWide className="invite-card__panel" stageClassName="invite3d">
       <div className="invite3d__side invite3d__side--names">
         <motion.p variants={item} className="invite-card__preface">
           {hero.preface}

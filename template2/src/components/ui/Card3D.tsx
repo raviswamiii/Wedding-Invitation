@@ -133,6 +133,7 @@ export function Card3D({
   tilt = 1,
   variant = "full",
   shallowWhenWide = false,
+  fit = false,
   className = "",
   stageClassName = "",
 }: {
@@ -148,6 +149,8 @@ export function Card3D({
   tilt?: number;
   variant?: ShapedVariant;
   shallowWhenWide?: boolean;
+  /** Shrink the card (with its backing card) to fit inside its parent's content box, e.g. a section one screen tall. */
+  fit?: boolean;
   /** Class of the card itself (ShapedCard). */
   className?: string;
   /** Class of the outer stage (for sizing and layout). */
@@ -177,6 +180,61 @@ export function Card3D({
     window.addEventListener(ENVELOPE_OPENING_EVENT, open, { once: true });
     return () => window.removeEventListener(ENVELOPE_OPENING_EVENT, open);
   }, [trigger]);
+
+  // fit: scale the stage down (never up) until the card and its askew backing card fit the parent's content box
+  useEffect(() => {
+    const stage = stageRef.current;
+    const parent = stage?.parentElement;
+    if (!fit || !stage || !parent) return;
+    const measure = () => {
+      const css = getComputedStyle(parent);
+      const [padT, padR, padB, padL] = ["Top", "Right", "Bottom", "Left"].map((side) =>
+        parseFloat(css.getPropertyValue(`padding-${side.toLowerCase()}`)),
+      );
+      // layout size, unaffected by the scale set here or by the rise animation
+      const w = stage.offsetWidth;
+      const h = stage.offsetHeight;
+      if (!w || !h) return;
+      // the stage is centred in the parent's content box (and may be nudged sideways by a CSS translate); the
+      // card may use the padding around it, keeping a small gap from the parent's edges
+      const gap = 12;
+      const shift = parseFloat(getComputedStyle(stage).translate) || 0;
+      const centreX = padL + (parent.clientWidth - padL - padR) / 2 + shift;
+      const centreY = padT + (parent.clientHeight - padT - padB) / 2;
+      const room = {
+        left: centreX - gap,
+        right: parent.clientWidth - centreX - gap,
+        top: centreY - gap,
+        bottom: parent.clientHeight - centreY - gap,
+      };
+      // how far the card reaches from its centre on each side
+      const reach = { left: w / 2, right: w / 2, top: h / 2, bottom: h / 2 };
+      if (back) {
+        // the backing card at rest: turned, enlarged a touch and offset, so its corners reach past the card
+        const rest = BACK_REST[window.matchMedia(NARROW_QUERY).matches ? "narrow" : "wide"];
+        const turn = (Math.abs(rest.rotate) * Math.PI) / 180;
+        const backHalfW = rest.scale * ((w / 2) * Math.cos(turn) + (h / 2) * Math.sin(turn));
+        const backHalfH = rest.scale * ((w / 2) * Math.sin(turn) + (h / 2) * Math.cos(turn));
+        reach.left = Math.max(reach.left, backHalfW - rest.x);
+        reach.right = Math.max(reach.right, backHalfW + rest.x);
+        reach.top = Math.max(reach.top, backHalfH - rest.y);
+        reach.bottom = Math.max(reach.bottom, backHalfH + rest.y);
+      }
+      const scale = Math.min(
+        1,
+        room.left / reach.left,
+        room.right / reach.right,
+        room.top / reach.top,
+        room.bottom / reach.bottom,
+      );
+      stage.style.setProperty("--card-fit", scale.toFixed(4));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(parent);
+    observer.observe(stage);
+    measure();
+    return () => observer.disconnect();
+  }, [fit, back]);
 
   // once risen and while on screen: follow the pointer, or sway slowly where there is none
   useEffect(() => {

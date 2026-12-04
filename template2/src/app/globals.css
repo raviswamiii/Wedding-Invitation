@@ -817,11 +817,16 @@ body {
  * 1b. Invitation card (revealed inside the envelope)
  * ----------------------------------------------------------- */
 
+/* exactly one screen, tall and wide, on every device; the card shrinks to fit inside it (Card3D's fit) */
 .invite-card {
   position: relative;
   display: grid;
+  /* one cell the size of the content box, so a card larger than it stays centred while it is scaled down */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  min-height: 100svh;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
   /* more painting above the panel than below it, as on the printed card */
   padding: clamp(84px, 17svh, 170px) clamp(30px, 11vw, 72px) clamp(56px, 11svh, 110px);
   overflow: hidden;
@@ -974,6 +979,8 @@ body {
 .card3d-stage {
   perspective: 1500px;
   perspective-origin: 50% 35%;
+  /* set by Card3D's fit, so a card fills no more than its screen */
+  scale: var(--card-fit, 1);
 }
 
 .card3d,
@@ -1070,7 +1077,8 @@ body {
   width: 100%;
 }
 
-@media (orientation: landscape) and (min-width: 900px) {
+/* side by side on any landscape screen from phone size up: far shorter than stacked, so it fits a short screen */
+@media (orientation: landscape) and (min-width: 600px) {
   .invite3d .invite-card__panel {
     flex-direction: row;
     align-items: center;
