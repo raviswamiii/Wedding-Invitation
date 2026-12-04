@@ -2028,27 +2028,97 @@ body {
   pointer-events: none;
 }
 
+/* the closing words in deep navy ink; the fine line ornaments in a soft antique gold */
+.closing-text {
+  --closing-ink: #25304f;
+  --closing-line: #b19a66;
+}
+
 .closing-text .eyebrow-caps,
 .closing-text .closing-message,
 .closing-text .closing-date {
-  color: #3f342c;
+  color: var(--closing-ink);
+}
+
+.closing-text .eyebrow-caps {
+  margin-top: 6px;
+  font-size: clamp(0.72rem, 1.1vw, 0.86rem);
+  letter-spacing: 0.3em;
 }
 
 .closing-text .closing-message {
-  margin-top: 10px;
+  margin-top: clamp(8px, 1.2vw, 14px);
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-style: italic;
 }
 
 .closing-text .closing-signature {
-  margin-top: clamp(16px, 2vw, 24px);
-  font-size: clamp(2.3rem, 4.6vw, 3.3rem);
+  margin-top: clamp(12px, 1.8vw, 22px);
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
   font-weight: 500;
+  color: var(--closing-ink);
 }
 
 .closing-text .closing-date {
-  margin-top: 10px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.34em;
+  margin-top: 6px;
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+  letter-spacing: 0.3em;
+}
+
+/* a line-drawn lotus between two fine rules fading out at their ends */
+.closing-lotus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--closing-line);
+}
+
+.closing-lotus::before,
+.closing-lotus::after {
+  content: "";
+  width: clamp(70px, 14vw, 150px);
+  height: 1px;
+  background: linear-gradient(90deg, rgb(177 154 102 / 0), currentColor);
+}
+
+.closing-lotus::after {
+  background: linear-gradient(270deg, rgb(177 154 102 / 0), currentColor);
+}
+
+.closing-lotus svg {
+  display: block;
+  width: clamp(30px, 3vw, 40px);
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.closing-lotus-foot {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+/* the swash under the place name, fading out at both ends */
+.closing-flourish {
+  display: block;
+  width: min(78%, 440px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--closing-line);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+.closing-flourish__bead {
+  fill: var(--closing-line);
+  stroke: none;
 }
 
 .closing-title {
@@ -2062,39 +2132,41 @@ body {
   line-height: 1;
 }
 
-/* "See you in": small, widely spaced capitals */
+/* "See you in": widely spaced capitals */
 .closing-title__lead {
   /* the tracking adds space after the last letter too; pad the start to keep it centred */
-  padding-left: 0.5em;
+  padding-left: 0.28em;
   font-family: var(--font-caps);
-  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
-  font-weight: 600;
-  letter-spacing: 0.5em;
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #3f342c;
+  color: var(--closing-ink);
 }
 
-/* "Udaipur": very large across the sky, in the display face's flowing italic */
+/* "Udaipur": very large across the sky, in a flowing dip-pen script */
 .closing-title__word {
   position: relative;
   display: block;
-  margin-top: clamp(0px, 0.4vw, 6px);
-  padding: 0 0.12em 0.08em 0.06em;
-  font-size: clamp(4rem, 16vw, 11.5rem);
-  font-style: italic;
-  font-weight: 500;
+  margin-top: clamp(-6px, -0.2vw, 0px);
+  /* room for the script's swashes, which reach past the letters */
+  padding: 0.04em 0.3em 0.12em;
+  font-family: var(--font-script);
+  font-size: clamp(4.4rem, 17vw, 12rem);
+  font-style: normal;
+  font-weight: 400;
   font-kerning: none;
-  letter-spacing: 0.04em;
-  line-height: 1.05;
-  color: #2b221b;
+  letter-spacing: 0;
+  line-height: 1.12;
+  color: var(--closing-ink);
 }
 
 /* a copy of the word in pale light, shown only through a narrow band that sweeps across it now and then */
 .closing-title__sheen {
   position: absolute;
   inset: 0;
-  padding-left: inherit;
-  color: #8c7a6a;
+  padding: inherit;
+  color: #7d88a8;
   pointer-events: none;
   mask-image: linear-gradient(105deg, transparent 44%, rgb(0 0 0 / 0.75) 50%, transparent 56%);
   mask-size: 300% 100%;

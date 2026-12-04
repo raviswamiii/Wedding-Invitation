@@ -4,7 +4,6 @@ import { getImageProps } from "next/image";
 import { motion, MotionConfig, type Variants } from "motion/react";
 import { Birds } from "@/components/ui/Birds";
 import { item, Letters } from "@/components/ui/Card3D";
-import { Ornament } from "@/components/ui/ShapedCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { coupleDisplayNames, dateParts, formatLongDate } from "@/utils/date";
@@ -26,6 +25,34 @@ function ClosingArt() {
       {/* eslint-disable-next-line jsx-a11y/alt-text -- decorative, alt="" comes from getImageProps */}
       <img {...rest} draggable={false} />
     </picture>
+  );
+}
+
+/** A small line-drawn lotus between two fine rules fading out at their ends. */
+function LotusRule() {
+  return (
+    <span className="closing-lotus" aria-hidden="true">
+      <svg viewBox="0 0 40 24" width="40" height="24">
+        <path d="M20 3c-3.4 4.4-4.2 9.4 0 15 4.2-5.6 3.4-10.6 0-15Z" />
+        <path d="M20 18c-5-1-9-5-10.5-11 5.5 1 8.8 5 10.5 11Z" />
+        <path d="M20 18c5-1 9-5 10.5-11-5.5 1-8.8 5-10.5 11Z" />
+        <path d="M20 19c-6 .8-12-1-16.5-5 6-.6 12 1.4 16.5 5Z" />
+        <path d="M20 19c6 .8 12-1 16.5-5-6-.6-12 1.4-16.5 5Z" />
+      </svg>
+    </span>
+  );
+}
+
+/** A fine swash under the place name: two rules curling in towards a small diamond. */
+function Flourish() {
+  const half = "M6 12H138c10 0 14-6 9-9s-10 3-4 6c4 2 10 3 19 3h6";
+  return (
+    <svg className="closing-flourish" viewBox="0 0 360 24" aria-hidden="true">
+      <path d={half} />
+      <path d={half} transform="translate(360 0) scale(-1 1)" />
+      <path d="M180 6l6 6-6 6-6-6Z" />
+      <circle cx="180" cy="12" r="1.4" className="closing-flourish__bead" />
+    </svg>
   );
 }
 
@@ -55,9 +82,10 @@ const sheen: Variants = {
 
 /**
  * Closing: the lake from a palm-lined terrace fills the screen, softly fading in from the paper above. The closing
- * words sit over it on a soft haze of light so they read clearly: a small lead line, the place name set very large
- * (rising letter by letter, then a band of light sweeping across it now and then), a medallion, the message, the
- * names and the date. A quiet line of names, hashtag and date closes the page.
+ * words sit over it on a soft haze of light so they read clearly, in navy ink with fine antique-gold line ornaments:
+ * a lotus rule, the thanks, "See you in" in spaced capitals, the place name in a large flowing script (rising letter
+ * by letter, then a band of light sweeping across it now and then), a swash, the message, the names, a second lotus
+ * rule and the date. A quiet line of names, hashtag and date closes the page.
  */
 export function ClosingSection() {
   const { closing, couple, site, weddingDate } = wedding;
@@ -85,6 +113,9 @@ export function ClosingSection() {
             whileInView="shown"
             viewport={{ once: true, amount: 0.4 }}
           >
+            <motion.div variants={item}>
+              <LotusRule />
+            </motion.div>
             <motion.p variants={item} className="eyebrow-caps">
               {closing.eyebrow}
             </motion.p>
@@ -103,7 +134,7 @@ export function ClosingSection() {
               </motion.span>
             </motion.h2>
             <motion.div variants={item} className="closing-divider">
-              <Ornament />
+              <Flourish />
             </motion.div>
             <motion.p variants={item} className="closing-message">
               {closing.message}
@@ -111,6 +142,9 @@ export function ClosingSection() {
             <motion.p variants={item} className="closing-signature">
               {names}
             </motion.p>
+            <motion.div variants={item} className="closing-lotus-foot">
+              <LotusRule />
+            </motion.div>
             <motion.p variants={item} className="closing-date">
               <time dateTime={weddingDate}>
                 {[parts.weekday, parts.day, parts.month, parts.year].join(" · ")}
