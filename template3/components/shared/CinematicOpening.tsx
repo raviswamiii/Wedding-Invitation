@@ -1,28 +1,201 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import Image from "next/image";
 import { wedding } from "@/data/wedding";
 import { formatLongDate, formatTime } from "@/utils/date";
 
+/** Builds deformed swallow-tail dhwaja SVG geometry cleanly anchored at pole (x=18). */
+function computeDhwajaPaths(unfurl: number, phase: number, windAmp: number) {
+  const u = Math.max(0, Math.min(1, unfurl));
+  const width = 14 + 100 * u;
+  const sag = (1 - u) * 28;
+
+  const wy1 = Math.sin(phase - 1.1) * (1.2 * u) * windAmp;
+  const wy2 = Math.sin(phase - 2.3) * (2.6 * u) * windAmp;
+  const wy3 = Math.sin(phase - 3.5) * (4.2 * u) * windAmp;
+  const wxTip = Math.cos(phase - 3.1) * (1.8 * u) * windAmp;
+
+  const c1x = 18 + width * 0.35;
+  const c1y = 20 + sag * 0.14 + wy1;
+  const c2x = 18 + width * 0.7;
+  const c2y = 21 + sag * 0.3 + wy2;
+
+  const topTipX = 18 + width + wxTip;
+  const topTipY = 20 + sag * 0.45 + wy3;
+
+  const notchX = 18 + width * 0.82 + wxTip * 0.6;
+  const notchY = 46 + sag * 0.72 + wy2 * 1.15;
+
+  const botTipX = 18 + width + wxTip * 0.8;
+  const botTipY = 72 + sag + wy3 * 0.95;
+
+  const b2x = 18 + width * 0.7;
+  const b2y = 70 + sag * 0.56 + wy2 * 0.9;
+  const b1x = 18 + width * 0.35;
+  const b1y = 71 + sag * 0.24 + wy1 * 0.8;
+
+  const mainPath = [
+    `M 18 20`,
+    `C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${topTipX.toFixed(2)} ${topTipY.toFixed(2)}`,
+    `L ${notchX.toFixed(2)} ${notchY.toFixed(2)}`,
+    `L ${botTipX.toFixed(2)} ${botTipY.toFixed(2)}`,
+    `C ${b2x.toFixed(2)} ${b2y.toFixed(2)}, ${b1x.toFixed(2)} ${b1y.toFixed(2)}, 18 72 Z`,
+  ].join(" ");
+
+  const highlightPath = [
+    `M 19 25`,
+    `C ${c1x.toFixed(2)} ${(c1y + 5.5).toFixed(2)}, ${c2x.toFixed(2)} ${(c2y + 6.5).toFixed(2)}, ${(topTipX - 8 * u).toFixed(2)} ${(topTipY + 6.5).toFixed(2)}`,
+    `Q ${(18 + width * 0.52).toFixed(2)} ${(36 + sag * 0.36 + wy2).toFixed(2)}, 19 36 Z`,
+  ].join(" ");
+
+  return { mainPath, highlightPath, wy2, sag, u };
+}
+
+const INITIAL_FOLDED_PATHS = computeDhwajaPaths(0.08, 0, 0);
+const REDUCED_FULL_PATHS = computeDhwajaPaths(1, 0, 0);
+
 /**
  * Natural Top-to-Bottom Opening & Printed Invitation Flow:
- * - Section 1 (`#home`, 100svh): Misty mountain sky, marigold corners, swaying brass bells,
- *   couple names, and the upper half (50%) of the 2x ornate sandstone temple + saffron flag.
- * - Section 2 (`#invitation-card`): The remaining lower half of the ornate temple continues
- *   seamlessly onto the cotton paper canvas directly above the scalloped Ganesha invitation card.
+ * - Coordinated GSAP timeline reveals the rising flagpole, unfurling saffron dhwaja
+ *   with continuous wind deformation, and the couple typography rising cleanly from
+ *   behind the foreground temple silhouette via layer stacking and clip-path masking.
  */
 export function CinematicOpening() {
+  const heroRef = useRef<HTMLElement>(null);
+  const poleWrapRef = useRef<HTMLDivElement>(null);
+  const clothGroupRef = useRef<SVGGElement>(null);
+  const clothPathRef = useRef<SVGPathElement>(null);
+  const clothHighlightRef = useRef<SVGPathElement>(null);
+  const clothClipPathRef = useRef<SVGPathElement>(null);
+  const flagTextRef = useRef<SVGGElement>(null);
+  const namesGroupRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = heroRef.current;
+    if (!root) return;
+
+    const applyFlagFrame = (unfurl: number, phase: number, windAmp: number) => {
+      const { mainPath, highlightPath, wy2, sag, u } = computeDhwajaPaths(
+        unfurl,
+        phase,
+        windAmp,
+      );
+      clothPathRef.current?.setAttribute("d", mainPath);
+      clothClipPathRef.current?.setAttribute("d", mainPath);
+      clothHighlightRef.current?.setAttribute("d", highlightPath);
+
+      if (flagTextRef.current) {
+        const sx = (0.22 + 0.78 * u).toFixed(3);
+        const sy = (0.85 + 0.15 * u).toFixed(3);
+        const skewY = (wy2 * 0.85).toFixed(2);
+        const ty = (sag * 0.38 + wy2 * 0.45).toFixed(2);
+        flagTextRef.current.setAttribute(
+          "transform",
+          `translate(18, ${(46 + Number(ty)).toFixed(2)}) skewY(${skewY}) scale(${sx}, ${sy}) translate(-18, -46)`,
+        );
+      }
+    };
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    poleWrapRef.current?.classList.remove("hero-pole-initial");
+    clothGroupRef.current?.classList.remove("hero-flag-initial");
+    namesGroupRef.current?.classList.remove("hero-names-initial");
+
+    if (reduced) {
+      applyFlagFrame(1, 0, 0);
+      gsap.set(poleWrapRef.current, { yPercent: 0 });
+      gsap.set(clothGroupRef.current, { opacity: 1 });
+      gsap.set(namesGroupRef.current, { y: 0, scale: 1, rotation: 0, opacity: 1 });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      const flagState = { unfurl: 0.08, phase: 0, windAmp: 0.35 };
+
+      // STAGE A — Preparation: elements start concealed behind foreground temple silhouette
+      applyFlagFrame(flagState.unfurl, flagState.phase, flagState.windAmp);
+      gsap.set(poleWrapRef.current, { yPercent: 105 });
+      gsap.set(clothGroupRef.current, { opacity: 0 });
+      gsap.set(namesGroupRef.current, {
+        y: "30svh",
+        scale: 0.76,
+        rotation: -4,
+        opacity: 1,
+      });
+
+      // Independent continuous gentle wind loop keeping pole attachment fixed
+      gsap.to(flagState, {
+        phase: Math.PI * 2,
+        duration: 3.4,
+        repeat: -1,
+        ease: "none",
+        onUpdate: () =>
+          applyFlagFrame(flagState.unfurl, flagState.phase, flagState.windAmp),
+      });
+
+      // Dedicated coordinated hero entrance timeline
+      const heroTL = gsap.timeline();
+
+      // STAGE B — Flagpole emerges vertically from behind central shikhara (no pole scaling)
+      heroTL.to(
+        poleWrapRef.current,
+        { yPercent: 0, duration: 0.95, ease: "power2.out" },
+        0.15,
+      );
+
+      // STAGE C — Saffron fabric appears folded at mast and unfurls rightward into wind
+      heroTL
+        .to(
+          clothGroupRef.current,
+          { opacity: 1, duration: 0.16, ease: "power1.out" },
+          0.86,
+        )
+        .to(
+          flagState,
+          {
+            unfurl: 1,
+            windAmp: 1,
+            duration: 0.9,
+            ease: "power2.out",
+            onUpdate: () =>
+              applyFlagFrame(flagState.unfurl, flagState.phase, flagState.windAmp),
+          },
+          0.86,
+        );
+
+      // STAGE D — Wedding typography rises from behind foreground temple through masked reveal
+      heroTL.to(
+        namesGroupRef.current,
+        {
+          y: 0,
+          scale: 1,
+          rotation: 0,
+          duration: 1.75,
+          ease: "power3.out",
+        },
+        1.28,
+      );
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const { couple, hero, images, invitation, location, site, venueSection, weddingDate } =
     wedding;
   const { opening } = images;
 
   return (
     <>
-      {/* SECTION 1: Misty Sky, Corner Florals, Couple Names & Upper 50% of 2x Ornate Temple */}
+      {/* SECTION 1: Misty Sky, Corner Florals, Rising Flag & Typography Behind 2x Temple */}
       <section
+        ref={heroRef}
         id="home"
         aria-labelledby="hero-couple-names"
         className="opening-stage z-20 overflow-x-clip"
       >
-        {/* Pale Cloudy Sky & Misty Distant Mountains bounded to Section 1 with soft bottom fade */}
+        {/* 1. Background sky and misty mountains bounded cleanly to Section 1 */}
         <div className="opening-sky-wash pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <Image
             src={opening.mistyMountains.src}
@@ -35,9 +208,15 @@ export function CinematicOpening() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
         </div>
 
-        {/* Couple Name Display rising from behind temple spire matching reference video timing & arc */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[42svh] z-10 flex justify-center px-4 sm:bottom-[50svh] lg:bottom-[65.5svh]">
-          <div className="hero-names-rise flex max-w-2xl flex-col items-center text-center">
+        {/* 5. Wedding typography reveal layer (z-15 behind z-20 temple; clipped at temple roof horizon) */}
+        <div
+          style={{ clipPath: "inset(0 0 0 0)" }}
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-[28svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[14svh] sm:bottom-[34svh] sm:pb-[16svh] lg:bottom-[44svh] lg:pb-[21.5svh]"
+        >
+          <div
+            ref={namesGroupRef}
+            className="hero-names-initial flex max-w-2xl flex-col items-center text-center"
+          >
             <h1
               id="hero-couple-names"
               className="flex flex-col items-center font-hero text-[clamp(3.15rem,7.4vw,5.4rem)] font-semibold leading-[0.86] tracking-[-0.015em] text-[#A36656]"
@@ -55,76 +234,87 @@ export function CinematicOpening() {
           </div>
         </div>
 
-        {/* 2x Ornate Sandstone Temple (z-20 in front of rising flag & names; lower 40% extends into Section 2) */}
+        {/* 6. Foreground Temple Architecture (z-20) + 3/4. Rising Flagpole & Saffron Flag (z-10 behind temple) */}
         <div className="temple-half-reveal pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center">
           <div className="relative w-[190vw] max-w-[880px] shrink-0 sm:w-[min(148vw,132svh)] sm:max-w-none lg:w-[min(104vw,152svh)]">
-            {/* Saffron Ram Dhwaja Flag rising from behind temple (z-10) to crown the spire apex */}
+            {/* Rising flagpole & deformable saffron flag SVG anchored cleanly atop spire kalash */}
             <div
               aria-hidden="true"
-              className="hero-flag-rise absolute -top-[14.2%] left-[50.05%] z-10 w-[9.6%]"
+              className="absolute top-0 left-[50.06%] z-10 w-[10.2%] -translate-x-[11.4%] -translate-y-[60%]"
             >
-              <div className="saffron-flag-flutter -translate-x-[10%]">
+              <div ref={poleWrapRef} className="hero-pole-initial">
                 <svg
-                  viewBox="0 0 140 165"
+                  viewBox="0 0 150 175"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-auto w-full drop-shadow-[0_3px_6px_rgba(89,67,56,0.22)]"
+                  className="h-auto w-full overflow-visible drop-shadow-[0_3px_6px_rgba(89,67,56,0.22)]"
                 >
                   <defs>
-                    <linearGradient id="dhwajaCloth" x1="16" y1="18" x2="128" y2="74" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="dhwajaCloth" x1="18" y1="18" x2="132" y2="74" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stopColor="#EB5B1E" />
                       <stop offset="48%" stopColor="#D84110" />
                       <stop offset="100%" stopColor="#BE2F08" />
                     </linearGradient>
-                    <linearGradient id="brassMast" x1="12" y1="4" x2="17" y2="165" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="brassMast" x1="15" y1="4" x2="20" y2="175" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stopColor="#E4BE74" />
                       <stop offset="50%" stopColor="#C39447" />
                       <stop offset="100%" stopColor="#9A6D2A" />
                     </linearGradient>
+                    <clipPath id="dhwajaClothClip">
+                      <path ref={clothClipPathRef} d={INITIAL_FOLDED_PATHS.mainPath} />
+                    </clipPath>
                   </defs>
-                  {/* Brass flagpole & top finial kalash */}
-                  <rect x="13" y="13" width="3.4" height="152" rx="1.7" fill="url(#brassMast)" />
-                  <circle cx="14.7" cy="9.5" r="4.6" fill="#D4A656" stroke="#9A6D2A" strokeWidth="1" />
-                  {/* Swallow-tail saffron dhwaja pennant */}
-                  <path
-                    d="M16.5 19.5 C46 21.5, 86 24.5, 126 19.5 L108 46.5 L126 73 C86 68, 46 72, 16.5 74.5 Z"
-                    fill="url(#dhwajaCloth)"
-                    stroke="#E7BF73"
-                    strokeWidth="1.6"
-                    strokeLinejoin="round"
-                  />
-                  {/* Subtle inner fabric crease */}
-                  <path
-                    d="M18 25 C50 28, 78 30, 114 27 C90 36, 56 38, 18 35 Z"
-                    fill="#FF8C4A"
-                    fillOpacity="0.22"
-                  />
-                  {/* Golden Devanagari Sacred Inscription */}
-                  <text
-                    x="63"
-                    y="38"
-                    textAnchor="middle"
-                    fill="#FCE6B4"
-                    fontSize="11.5"
-                    fontWeight="600"
-                    fontFamily="'Nirmala UI', 'Noto Sans Devanagari', sans-serif"
-                  >
-                    जय श्री
-                  </text>
-                  <text
-                    x="62"
-                    y="61"
-                    textAnchor="middle"
-                    fill="#FCE6B4"
-                    fontSize="24"
-                    fontWeight="700"
-                    fontFamily="'Nirmala UI', 'Noto Sans Devanagari', sans-serif"
-                  >
-                    राम
-                  </text>
+
+                  {/* Mast + kalash sphere + attached saffron fabric */}
+                  <rect x="15.4" y="13" width="3.4" height="162" rx="1.7" fill="url(#brassMast)" />
+                  <circle cx="17.1" cy="9.5" r="4.6" fill="#D4A656" stroke="#9A6D2A" strokeWidth="1" />
+
+                  <g ref={clothGroupRef} className="hero-flag-initial">
+                    <path
+                      ref={clothPathRef}
+                      d={REDUCED_FULL_PATHS.mainPath}
+                      fill="url(#dhwajaCloth)"
+                      stroke="#E7BF73"
+                      strokeWidth="1.6"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      ref={clothHighlightRef}
+                      d={REDUCED_FULL_PATHS.highlightPath}
+                      fill="#FF8C4A"
+                      fillOpacity="0.22"
+                    />
+                    <g clipPath="url(#dhwajaClothClip)">
+                      <g ref={flagTextRef}>
+                        <text
+                          x="66"
+                          y="39"
+                          textAnchor="middle"
+                          fill="#FCE6B4"
+                          fontSize="11.5"
+                          fontWeight="600"
+                          fontFamily="'Nirmala UI', 'Noto Sans Devanagari', sans-serif"
+                        >
+                          जय श्री
+                        </text>
+                        <text
+                          x="65"
+                          y="61"
+                          textAnchor="middle"
+                          fill="#FCE6B4"
+                          fontSize="23.5"
+                          fontWeight="700"
+                          fontFamily="'Nirmala UI', 'Noto Sans Devanagari', sans-serif"
+                        >
+                          राम
+                        </text>
+                      </g>
+                    </g>
+                  </g>
                 </svg>
               </div>
             </div>
+
             <Image
               src={opening.shikharaSmall.src}
               alt={opening.shikharaSmall.alt}
@@ -136,7 +326,7 @@ export function CinematicOpening() {
           </div>
         </div>
 
-        {/* Corner Floral Decorations & Hanging Brass Bells bounded to Section 1 */}
+        {/* 7. Foreground Corner Floral Decorations & Descending Brass Bells bounded to Section 1 */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
           {/* Upper-Left Floral Arrangement */}
           <div className="absolute -top-2 -left-4 w-[42vw] max-w-[340px] sm:w-[30vw]">
@@ -210,7 +400,6 @@ export function CinematicOpening() {
             </div>
           </div>
         </div>
-
       </section>
 
       {/* SECTION 2: Remaining Lower 40% of Temple + Scalloped Ivory Ganesha Invitation Card */}
