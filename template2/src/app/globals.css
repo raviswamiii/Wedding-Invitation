@@ -1649,6 +1649,17 @@ body {
   text-align: center;
 }
 
+/* "The countdown" sits on the painting's fading foot: darker ink, a touch larger, and a soft paper glow behind the
+   letters so they read clearly over the paint */
+.countdown-content .eyebrow-caps {
+  font-size: clamp(12px, 1vw, 14px);
+  color: #46403b;
+  text-shadow:
+    0 0 4px rgb(245 236 220 / 1),
+    0 0 10px rgb(245 236 220 / 0.95),
+    0 0 22px rgb(245 236 220 / 0.85);
+}
+
 .countdown-row {
   display: flex;
   justify-content: center;
