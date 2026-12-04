@@ -7,8 +7,7 @@ import { wedding } from "@/data/wedding";
 /*
  * Die-cut invitation card, like printed Indian wedding stationery: cream card stock cut to a Mughal outline (a pointed
  * onion-dome top, small notches in the sides, a shallow point at the foot), a fine double border in soft ink
- * following the outline, a lotus at the top point, a silk tassel hanging from the right shoulder, watercolour leaf
- * sprigs on the left shoulder and at the foot, and a faint palace at the bottom.
+ * following the outline, a lotus at the top point, and painted leaf sprigs inside the top-left and bottom corners.
  *
  *   full  - the invitation, venue and thank-you cards (everything above)
  *   tile  - a small arched card (countdown numbers): the outline and border only
@@ -69,29 +68,6 @@ function outline(g: Geometry, variant: ShapedVariant, inset: number) {
   return d.join("");
 }
 
-/** Where the right shoulder's outline crosses x (for hanging the tassel on it). */
-function shoulderY(g: Geometry, x: number) {
-  const cx = g.w / 2;
-  const L = cx;
-  const p0 = [cx + L * 0.22, g.T * 0.28];
-  const p1 = [cx + L * 0.55, g.T * 0.62];
-  const p2 = [g.w, g.T * 0.5];
-  const p3 = [g.w, g.T];
-  let best = g.T * 0.4;
-  let bestDx = Infinity;
-  for (let i = 0; i <= 60; i++) {
-    const t = i / 60;
-    const u = 1 - t;
-    const px = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
-    const py = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
-    if (Math.abs(px - x) < bestDx) {
-      bestDx = Math.abs(px - x);
-      best = py;
-    }
-  }
-  return best;
-}
-
 type Shape = { w: number; h: number; line1: string; line2: string; style: CSSProperties };
 
 export function ShapedCard({
@@ -105,7 +81,7 @@ export function ShapedCard({
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [shape, setShape] = useState<Shape | null>(null);
-  const { cardTassel, cardLeavesTop, cardLeavesBottom, cardPalace } = wedding.images;
+  const { cardLeavesTop, cardLeavesBottom } = wedding.images;
 
   useEffect(() => {
     const card = cardRef.current;
@@ -122,9 +98,6 @@ export function ShapedCard({
         `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${edge}" fill="#000"/></svg>`,
       )}")`;
       const inner = variant === "strip" ? 5 : variant === "tile" ? 6 : 11;
-      const palaceW = Math.min(w * 0.56, 230);
-      // the tassel hangs near the right edge, well clear of the text
-      const tasselX = w * 0.9;
       setShape({
         w,
         h,
@@ -134,10 +107,6 @@ export function ShapedCard({
           "--shape-mask": mask,
           "--arch-top": `${f(g.T)}px`,
           "--arch-foot": `${f(g.B)}px`,
-          "--palace-w": `${f(palaceW)}px`,
-          "--palace-h": `${f(palaceW * (cardPalace.height / cardPalace.width))}px`,
-          "--tassel-x": `${f(tasselX)}px`,
-          "--tassel-y": `${f(shoulderY(g, tasselX))}px`,
         } as CSSProperties,
       });
     };
@@ -145,7 +114,7 @@ export function ShapedCard({
     observer.observe(card);
     measure();
     return () => observer.disconnect();
-  }, [variant, cardPalace.height, cardPalace.width]);
+  }, [variant]);
 
   return (
     <div
@@ -164,20 +133,7 @@ export function ShapedCard({
         </svg>
       ) : null}
 
-      {variant === "full" ? (
-        <>
-          <Image
-            src={cardPalace.src}
-            alt=""
-            width={cardPalace.width}
-            height={cardPalace.height}
-            sizes="300px"
-            className="shaped__palace"
-            draggable={false}
-          />
-          <Lotus />
-        </>
-      ) : null}
+      {variant === "full" ? <Lotus /> : null}
 
       {children}
 
@@ -208,15 +164,6 @@ export function ShapedCard({
             height={cardLeavesBottom.height}
             sizes="120px"
             className="shaped__leaves shaped__leaves--right"
-            draggable={false}
-          />
-          <Image
-            src={cardTassel.src}
-            alt=""
-            width={cardTassel.width}
-            height={cardTassel.height}
-            sizes="50px"
-            className="shaped__tassel"
             draggable={false}
           />
         </>

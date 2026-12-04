@@ -90,14 +90,10 @@ export interface WeddingData {
     closingView: ImageAsset;
     /** Painting behind the thank-you card on tall screens (phones). */
     closingViewTall: ImageAsset;
-    /** Cream silk tassel (transparent) hanging from the right shoulder of the cards. */
-    cardTassel: ImageAsset;
     /** Painted leaf sprig (transparent) inside the cards' top-left corner, running down the left edge. */
     cardLeavesTop: ImageAsset;
     /** Low painted leaf sprig (transparent) inside the cards' bottom corners (mirrored on the right). */
     cardLeavesBottom: ImageAsset;
-    /** Faint watercolour palace (transparent) at the foot of the cards. */
-    cardPalace: ImageAsset;
   };
   opening: {
     /** Short prompt shown under the bow until the guest touches the ribbon. */

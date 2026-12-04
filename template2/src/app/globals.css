@@ -175,8 +175,8 @@ body {
 
 /*
  * Die-cut invitation card (see ShapedCard.tsx): cream card stock cut to a Mughal outline, a fine double border in
- * soft ink, a lotus at the top point, a silk tassel on the right shoulder, watercolour leaves on the left shoulder
- * and at the foot, a faint palace at the bottom. Outline sizes come from the script as CSS variables.
+ * soft ink, a lotus at the top point, painted leaf sprigs inside the corners. Outline sizes come from the script as
+ * CSS variables.
  */
 .shaped {
   position: relative;
@@ -250,17 +250,6 @@ body {
   fill: var(--ink-faint);
 }
 
-.shaped__palace {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--arch-foot, 24px) * 0.55 + 12px);
-  z-index: -1;
-  width: var(--palace-w, 280px);
-  height: auto;
-  translate: -50% 0;
-  pointer-events: none;
-}
-
 .shaped__leaves {
   position: absolute;
   z-index: 2;
@@ -295,23 +284,10 @@ body {
   scale: -1 1;
 }
 
-/* the tassel hangs from the right shoulder, its cord on the card's edge */
-.shaped__tassel {
-  position: absolute;
-  top: var(--tassel-y, 40px);
-  left: var(--tassel-x, 75%);
-  z-index: 3;
-  width: clamp(24px, 2.6vw, 34px);
-  height: auto;
-  translate: -50% -6%;
-  filter: drop-shadow(1px 3px 3px rgb(40 28 16 / 0.25));
-  pointer-events: none;
-}
-
-/* room inside the full cards for the arch at the top and the palace at the foot */
+/* room inside the full cards for the arch at the top and the corner sprigs at the foot */
 .shaped.shaped--full {
   padding-top: calc(var(--arch-top, 120px) * 0.62 + 22px);
-  padding-bottom: calc(var(--palace-h, 100px) + var(--arch-foot, 24px) + 6px);
+  padding-bottom: calc(var(--arch-foot, 24px) + clamp(56px, 6.4vw, 88px));
 }
 
 .shaped.shaped--tile {
