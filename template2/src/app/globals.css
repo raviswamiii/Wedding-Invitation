@@ -1617,8 +1617,33 @@ body {
 .venue-view {
   position: relative;
   height: clamp(360px, 52vw, 760px);
-  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 70%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 70%, transparent 100%);
+  /* the sky melts slowly out of the paper (no seam), and the painting's scanned edges fade away at the sides */
+  mask-image:
+    linear-gradient(
+      180deg,
+      transparent 0,
+      rgb(0 0 0 / 0.12) 10%,
+      rgb(0 0 0 / 0.4) 20%,
+      rgb(0 0 0 / 0.78) 30%,
+      #000 40%,
+      #000 70%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(
+      180deg,
+      transparent 0,
+      rgb(0 0 0 / 0.12) 10%,
+      rgb(0 0 0 / 0.4) 20%,
+      rgb(0 0 0 / 0.78) 30%,
+      #000 40%,
+      #000 70%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
 }
 
 .venue-card-wrap {
