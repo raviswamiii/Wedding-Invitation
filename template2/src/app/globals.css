@@ -1732,7 +1732,7 @@ body {
 
 .closing-text {
   position: relative;
-  width: min(100%, 620px);
+  width: min(100%, 860px);
   text-align: center;
 }
 
@@ -1760,24 +1760,88 @@ body {
 }
 
 .closing-text .closing-message {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .closing-text .closing-signature {
-  margin-top: 16px;
+  margin-top: clamp(16px, 2vw, 24px);
+  font-size: clamp(2.3rem, 4.6vw, 3.3rem);
+  font-weight: 500;
 }
 
 .closing-text .closing-date {
+  margin-top: 10px;
+  font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: 0.34em;
 }
 
 .closing-title {
-  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: clamp(14px, 2vw, 22px) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.4vw, 4.8rem);
   font-style: normal;
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1;
+}
+
+/* "See you in": small, widely spaced capitals */
+.closing-title__lead {
+  /* the tracking adds space after the last letter too; pad the start to keep it centred */
+  padding-left: 0.5em;
+  font-family: var(--font-caps);
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: #3f342c;
+}
+
+/* "UDAIPUR": very large, tracked wide across the sky */
+.closing-title__word {
+  position: relative;
+  display: block;
+  margin-top: clamp(4px, 0.8vw, 10px);
+  padding-left: 0.14em;
+  font-size: clamp(3.1rem, 12.5vw, 9.5rem);
+  font-kerning: none;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2b221b;
+}
+
+/* a copy of the word in pale light, shown only through a narrow band that sweeps across it now and then */
+.closing-title__sheen {
+  position: absolute;
+  inset: 0;
+  padding-left: inherit;
+  color: rgb(255 251 242 / 0.9);
+  pointer-events: none;
+  mask-image: linear-gradient(105deg, transparent 42%, #000 50%, transparent 58%);
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(105deg, transparent 42%, #000 50%, transparent 58%);
+  -webkit-mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  animation: closing-sheen 7s cubic-bezier(0.45, 0, 0.3, 1) 1.2s infinite;
+}
+
+@keyframes closing-sheen {
+  from {
+    mask-position: 100% 0;
+    -webkit-mask-position: 100% 0;
+  }
+  40%,
+  to {
+    mask-position: 0 0;
+    -webkit-mask-position: 0 0;
+  }
+}
+
+.closing-divider {
+  margin-top: clamp(10px, 1.6vw, 18px);
 }
 
 .closing-message {
