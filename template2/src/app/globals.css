@@ -1247,6 +1247,63 @@ body {
   }
 }
 
+/*
+ * Phones: the invitation and the venue card fit on one screen. Type and spacing scale with the screen's height, so
+ * short phones get a tighter card and tall phones keep the roomier one.
+ */
+@media (max-width: 700px) {
+  /* invitation: less painting above and below the card */
+  .invite-card {
+    padding: clamp(48px, 9svh, 110px) 20px clamp(24px, 4svh, 56px);
+  }
+
+  .invite-card__panel {
+    width: min(86vw, 400px);
+    min-height: 0;
+    padding-inline: 18px;
+  }
+
+  .invite-card__names {
+    font-size: clamp(2rem, 5.4svh, 2.6rem);
+  }
+
+  .invite-card__invite {
+    margin-top: clamp(8px, 1.8svh, 20px);
+    font-size: clamp(0.94rem, 2.3svh, 1.05rem);
+    line-height: 1.38;
+  }
+
+  .invite-card__date {
+    margin-top: clamp(10px, 2svh, 24px);
+  }
+
+  .invite-card__date-day {
+    font-size: clamp(2rem, 5svh, 2.6rem);
+  }
+
+  .invite-card__venue {
+    margin-top: clamp(4px, 1.2svh, 22px);
+  }
+
+  /* the raised panel and the sprigs at the foot, a little tighter */
+  .card3d__raised {
+    padding: clamp(18px, 3.4svh, 34px) 12px clamp(10px, 1.8svh, 18px);
+  }
+
+  .shaped.shaped--full {
+    padding-bottom: calc(var(--arch-foot, 24px) + clamp(38px, 6svh, 56px));
+  }
+
+  .shaped__leaves--left,
+  .shaped__leaves--right {
+    width: clamp(44px, 7svh, 58px);
+  }
+
+  .venue3d__title {
+    font-size: clamp(2rem, 5svh, 2.6rem);
+  }
+}
+
 /* -----------------------------------------------------------
  * Mehndi line art (Mehndi.tsx): henna-brown ink that draws itself in when it scrolls into view, then its dots appear.
  * The dhol gives a soft beat now and then; the shehnai tassels sway.
@@ -2181,9 +2238,31 @@ body {
     display: none;
   }
 
+  /* venue card fits one screen: a wider card, so the notes wrap less, and tighter, smaller notes */
+  .venue-card-wrap {
+    width: calc(100% - 24px);
+  }
+
+  .venue-card {
+    padding-inline: 28px;
+  }
+
+  .venue-address {
+    margin-top: clamp(8px, 1.4svh, 16px);
+    font-size: clamp(0.94rem, 2.3svh, 1.1rem);
+    line-height: 1.4;
+  }
+
   .venue-arrival {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: clamp(10px, 2svh, 22px);
+    margin-top: clamp(8px, 1.6svh, 24px);
+  }
+
+  .venue-arrival dd {
+    margin-top: 4px;
+    font-size: clamp(1rem, 2.5svh, 1.2rem);
+    line-height: 1.3;
   }
 }
 
