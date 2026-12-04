@@ -1454,18 +1454,25 @@ body {
   pointer-events: none;
 }
 
+/* the corner lace: its size, and its inset from the sides */
+.days {
+  --mehndi-corner: clamp(120px, 15vw, 250px);
+  --mehndi-inset: clamp(8px, 1.2vw, 20px);
+}
+
+/* it hangs just below the heading's top rule (the section's top padding, the rule's 22px), with a small gap */
 .mehndi-corner {
   position: absolute;
-  top: clamp(8px, 1.2vw, 20px);
-  width: clamp(120px, 15vw, 250px);
+  top: calc(clamp(30px, 4vw, 64px) + 22px + 8px);
+  width: var(--mehndi-corner);
 }
 
 .mehndi-corner--left {
-  left: clamp(8px, 1.2vw, 20px);
+  left: var(--mehndi-inset);
 }
 
 .mehndi-corner--right {
-  right: clamp(8px, 1.2vw, 20px);
+  right: var(--mehndi-inset);
   transform: scaleX(-1);
 }
 
@@ -1516,9 +1523,24 @@ body {
   }
 }
 
+/* the heading's description wraps before it reaches the lace on either side */
+.days-heading .section-lede {
+  max-width: min(34em, 100vw - 2 * (var(--mehndi-inset) + var(--mehndi-corner) + 12px));
+}
+
+/* phones: the title runs nearly edge to edge, so it starts below the lace; the small lead line sits between the
+   two corners */
 @media (max-width: 700px) {
-  .mehndi-corner {
-    width: 21vw;
+  .days {
+    --mehndi-corner: 14vw;
+  }
+
+  .days-heading .eyebrow-caps {
+    margin-top: calc(var(--mehndi-corner) - 8px);
+  }
+
+  .days-heading .section-lede {
+    max-width: 34em;
   }
 }
 
