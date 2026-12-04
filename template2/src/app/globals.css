@@ -1618,22 +1618,23 @@ body {
 
 .venue {
   position: relative;
-  padding: clamp(40px, 6vw, 90px) 0 clamp(60px, 8vw, 120px);
+  padding: clamp(40px, 6vw, 90px) 0 clamp(150px, 16vw, 280px);
 }
 
+/* the painting fills the whole section, behind the card and below it, down into the closing painting */
 .venue-view {
-  position: relative;
-  height: clamp(360px, 52vw, 760px);
+  position: absolute;
+  inset: 0;
   /* the sky melts slowly out of the paper (no seam), and the painting's scanned edges fade away at the sides */
   mask-image:
     linear-gradient(
       180deg,
       transparent 0,
-      rgb(0 0 0 / 0.12) 10%,
-      rgb(0 0 0 / 0.4) 20%,
-      rgb(0 0 0 / 0.78) 30%,
-      #000 40%,
-      #000 70%,
+      rgb(0 0 0 / 0.12) 6%,
+      rgb(0 0 0 / 0.4) 12%,
+      rgb(0 0 0 / 0.78) 18%,
+      #000 25%,
+      #000 82%,
       transparent 100%
     ),
     linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
@@ -1642,11 +1643,11 @@ body {
     linear-gradient(
       180deg,
       transparent 0,
-      rgb(0 0 0 / 0.12) 10%,
-      rgb(0 0 0 / 0.4) 20%,
-      rgb(0 0 0 / 0.78) 30%,
-      #000 40%,
-      #000 70%,
+      rgb(0 0 0 / 0.12) 6%,
+      rgb(0 0 0 / 0.4) 12%,
+      rgb(0 0 0 / 0.78) 18%,
+      #000 25%,
+      #000 82%,
       transparent 100%
     ),
     linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
@@ -1657,7 +1658,12 @@ body {
   position: relative;
   z-index: 2;
   width: min(100% - 40px, 1000px);
-  margin: calc(-1 * clamp(110px, 14vw, 230px)) auto 0;
+  /* the palace and lake show above the card */
+  margin: clamp(200px, 30vw, 440px) auto 0;
+}
+
+.venue-view img {
+  object-position: 50% 30%;
 }
 
 .venue-card {
@@ -1700,7 +1706,8 @@ body {
 
 .closing {
   position: relative;
-  margin-top: clamp(30px, 5vw, 70px);
+  /* overlap the venue painting's fading foot, so the two paintings cross-fade with no bare paper between */
+  margin-top: calc(-1 * clamp(60px, 9vw, 160px));
 }
 
 /* the painting fills the screen, fading in from the paper above and out at the foot */
@@ -1817,12 +1824,12 @@ body {
   position: absolute;
   inset: 0;
   padding-left: inherit;
-  color: rgb(255 251 242 / 0.9);
+  color: #8c7a6a;
   pointer-events: none;
-  mask-image: linear-gradient(105deg, transparent 42%, #000 50%, transparent 58%);
+  mask-image: linear-gradient(105deg, transparent 44%, rgb(0 0 0 / 0.75) 50%, transparent 56%);
   mask-size: 300% 100%;
   mask-repeat: no-repeat;
-  -webkit-mask-image: linear-gradient(105deg, transparent 42%, #000 50%, transparent 58%);
+  -webkit-mask-image: linear-gradient(105deg, transparent 44%, rgb(0 0 0 / 0.75) 50%, transparent 56%);
   -webkit-mask-size: 300% 100%;
   -webkit-mask-repeat: no-repeat;
   animation: closing-sheen 7s cubic-bezier(0.45, 0, 0.3, 1) 1.2s infinite;
