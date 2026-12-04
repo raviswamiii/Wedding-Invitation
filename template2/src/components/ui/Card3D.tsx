@@ -13,6 +13,7 @@ import {
 } from "motion/react";
 import { ENVELOPE_OPENING_EVENT } from "@/components/layout/InvitationCover";
 import { ShapedCard, type ShapedVariant } from "@/components/ui/ShapedCard";
+import { useOnScreen } from "@/utils/useOnScreen";
 
 /*
  * The 3D paper card used across the invitation (the hero card, the venue and thank-you cards, the countdown cards):
@@ -158,7 +159,8 @@ export function Card3D({
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const seen = useInView(stageRef, { once: true, amount: 0.3 });
-  const onScreen = useInView(stageRef);
+  // data-on-screen on the stage while in view: the sway pauses off screen (CSS), the pointer is ignored
+  useOnScreen(stageRef);
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const risen = trigger === "envelope" ? envelopeOpen : seen;
   const wait = delay + (trigger === "envelope" ? ENVELOPE_RISE_DELAY : 0);
@@ -239,9 +241,11 @@ export function Card3D({
   // once risen and while on screen, with a mouse: follow the pointer. (Touch screens sway in CSS instead, see
   // .card3d__tilt[data-sway]: a rotation the GPU runs on its own, so it costs nothing per frame.)
   useEffect(() => {
-    if (!risen || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stage = stageRef.current;
+    if (!stage || !risen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const move = (e: PointerEvent) => {
+      if (!stage.hasAttribute("data-on-screen")) return;
       tx.set((e.clientX / window.innerWidth - 0.5) * 2);
       ty.set((e.clientY / window.innerHeight - 0.5) * 2);
     };
@@ -255,7 +259,7 @@ export function Card3D({
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
-  }, [risen, onScreen, tx, ty]);
+  }, [risen, tx, ty]);
 
   // each card sways at its own pace, so a row of them never moves in lockstep
   const swayPace = 1 + (delay % 0.5);
@@ -271,7 +275,7 @@ export function Card3D({
         >
           <motion.div
             className="card3d__tilt"
-            data-sway={risen && onScreen ? "" : undefined}
+            data-sway={risen ? "" : undefined}
             style={
               {
                 rotateX,

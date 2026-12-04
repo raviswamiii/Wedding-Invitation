@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { getImageProps } from "next/image";
 import { motion, MotionConfig, type Variants } from "motion/react";
 import { Birds } from "@/components/ui/Birds";
@@ -7,6 +8,7 @@ import { item, Letters } from "@/components/ui/Card3D";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { coupleDisplayNames, dateParts, formatLongDate } from "@/utils/date";
+import { useOnScreen } from "@/utils/useOnScreen";
 
 /** The terrace painting, landscape on wide screens and a tall crop on phones. */
 function ClosingArt() {
@@ -89,6 +91,9 @@ const sheen: Variants = {
  */
 export function ClosingSection() {
   const { closing, couple, site, weddingDate } = wedding;
+  // the sheen's sweep runs only while the word is on screen (data-on-screen)
+  const sheenRef = useRef<HTMLSpanElement>(null);
+  useOnScreen(sheenRef);
   const names = coupleDisplayNames(couple.partnerOne, couple.partnerTwo);
   const date = formatLongDate(weddingDate, site);
   const parts = dateParts(weddingDate, site);
@@ -128,7 +133,7 @@ export function ClosingSection() {
               <motion.span variants={word} className="closing-title__word">
                 <Letters text={place} />
                 {/* a band of light that sweeps across the word now and then */}
-                <motion.span variants={sheen} className="closing-title__sheen" aria-hidden="true">
+                <motion.span ref={sheenRef} variants={sheen} className="closing-title__sheen" aria-hidden="true">
                   {place}
                 </motion.span>
               </motion.span>

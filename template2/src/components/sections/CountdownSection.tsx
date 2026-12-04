@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Birds } from "@/components/ui/Birds";
 import { Card3D } from "@/components/ui/Card3D";
@@ -9,7 +9,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { formatLongDate } from "@/utils/date";
 
-function computeRemaining(targetMs: number, nowMs: number) {
+type Unit = "days" | "hours" | "minutes" | "seconds";
+
+function computeRemaining(targetMs: number, nowMs: number): Record<Unit, number> {
   const totalSeconds = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
   return {
     days: Math.floor(totalSeconds / 86400),
@@ -19,28 +21,71 @@ function computeRemaining(targetMs: number, nowMs: number) {
   };
 }
 
+/*
+ * One clock for the countdown, ticking once a second while anything reads it. Only the numbers read it, each on its
+ * own, so a tick re-renders just the digits that changed (never the cards, the painting or the mehndi around them).
+ */
+let clockNow = 0;
+let clockTimer: number | undefined;
+const clockListeners = new Set<() => void>();
+
+function subscribeClock(listener: () => void) {
+  clockListeners.add(listener);
+  if (clockTimer === undefined) {
+    clockNow = Date.now();
+    clockTimer = window.setInterval(() => {
+      clockNow = Date.now();
+      clockListeners.forEach((notify) => notify());
+    }, 1000);
+  }
+  return () => {
+    clockListeners.delete(listener);
+    if (clockListeners.size === 0) {
+      window.clearInterval(clockTimer);
+      clockTimer = undefined;
+    }
+  };
+}
+
+function readClock() {
+  return clockTimer === undefined ? Date.now() : clockNow;
+}
+
+/** One unit's number; a new key on each change replays the flip. */
+function CountdownDigits({ unit, targetMs }: { unit: Unit; targetMs: number }) {
+  const text = useSyncExternalStore(
+    subscribeClock,
+    () => {
+      const value = computeRemaining(targetMs, readClock())[unit];
+      return unit === "days" ? String(value) : String(value).padStart(2, "0");
+    },
+    () => "—",
+  );
+  return (
+    <span key={text} className="countdown-digits">
+      {text}
+    </span>
+  );
+}
+
 /**
  * Countdown: a wide painting of Udaipur's old bridge fading softly into the paper, then a title and the four numbers
  * in one row with small gold dots between them (two by two on phones). Each digit flips when it changes.
  */
 export function CountdownSection() {
   const { countdown, images, location, site, venue, weddingDate } = wedding;
-  const [now, setNow] = useState<number | null>(null);
   const targetMs = new Date(weddingDate).getTime();
-
-  useEffect(() => {
-    const tick = () => setNow(Date.now());
-    tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const remaining = computeRemaining(targetMs, now ?? targetMs);
-  const units = [
-    { key: "days", label: countdown.units.days, value: remaining.days },
-    { key: "hours", label: countdown.units.hours, value: remaining.hours },
-    { key: "minutes", label: countdown.units.minutes, value: remaining.minutes },
-    { key: "seconds", label: countdown.units.seconds, value: remaining.seconds },
+  // re-renders the section only once, when the day arrives
+  const done = useSyncExternalStore(
+    subscribeClock,
+    () => readClock() >= targetMs,
+    () => false,
+  );
+  const units: { key: Unit; label: string }[] = [
+    { key: "days", label: countdown.units.days },
+    { key: "hours", label: countdown.units.hours },
+    { key: "minutes", label: countdown.units.minutes },
+    { key: "seconds", label: countdown.units.seconds },
   ];
   const city = location.split(",")[0].trim();
   const view = images.countdownView;
@@ -60,35 +105,24 @@ export function CountdownSection() {
           </h2>
         </Reveal>
 
-        {now !== null && now >= targetMs ? (
+        {done ? (
           <p className="countdown-done" role="status">
             {countdown.doneLabel}
           </p>
         ) : (
           <div className="countdown-row" role="timer" aria-live="off" aria-label={countdown.title}>
-            {units.map((unit, index) => {
-              const text =
-                now === null
-                  ? "—"
-                  : unit.key === "days"
-                    ? String(unit.value)
-                    : String(unit.value).padStart(2, "0");
-              return (
-                <div key={unit.key} className="countdown-unit">
-                  {/* each card flips up into place in turn, then tilts with the others */}
-                  <Card3D variant="tile" rise="flip" delay={0.15 + index * 0.14} tilt={0.9} className="countdown-tile">
-                    <span className="countdown-number">
-                      {/* a new key on each change replays the flip */}
-                      <span key={text} className="countdown-digits">
-                        {text}
-                      </span>
-                    </span>
-                    <span className="countdown-rule" aria-hidden="true" />
-                    <span className="countdown-unit-label">{unit.label}</span>
-                  </Card3D>
-                </div>
-              );
-            })}
+            {units.map((unit, index) => (
+              <div key={unit.key} className="countdown-unit">
+                {/* each card flips up into place in turn, then tilts with the others */}
+                <Card3D variant="tile" rise="flip" delay={0.15 + index * 0.14} tilt={0.9} className="countdown-tile">
+                  <span className="countdown-number">
+                    <CountdownDigits unit={unit.key} targetMs={targetMs} />
+                  </span>
+                  <span className="countdown-rule" aria-hidden="true" />
+                  <span className="countdown-unit-label">{unit.label}</span>
+                </Card3D>
+              </div>
+            ))}
           </div>
         )}
 

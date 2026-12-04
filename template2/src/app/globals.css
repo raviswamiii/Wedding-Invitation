@@ -305,11 +305,12 @@ body {
   pointer-events: none;
 }
 
-/* off screen, every flock and wing holds still (Birds.tsx sets data-flying while the painting is in view) */
-.birds:not([data-flying]) .flock,
-.birds:not([data-flying]) .flock__drift,
-.birds:not([data-flying]) .bird::before {
-  animation-play-state: paused;
+/* off screen the flocks and wings stop entirely (Birds.tsx sets data-on-screen while the painting is in view): a
+   stopped animation drops its GPU layer, where a paused one keeps it, and fewer layers keep scrolling smooth */
+.birds:not([data-on-screen]) .flock,
+.birds:not([data-on-screen]) .flock__drift,
+.birds:not([data-on-screen]) .bird__wings {
+  animation: none;
 }
 
 .flock {
@@ -365,8 +366,7 @@ body {
   overflow: hidden;
 }
 
-.bird::before {
-  content: "";
+.bird__wings {
   position: absolute;
   inset: 0 auto 0 0;
   width: 800%;
@@ -374,7 +374,6 @@ body {
   background-repeat: no-repeat;
   background-size: 100% 100%;
   animation: bird-flap var(--bird-flap) steps(8) var(--bird-phase) infinite;
-  will-change: transform;
 }
 
 .bird--distant {
@@ -1088,6 +1087,11 @@ body {
   }
 }
 
+/* off screen the sway stops (Card3D marks its stage data-on-screen while in view); it starts again from rest */
+.card3d-stage:not([data-on-screen]) > .card3d > .card3d__tilt {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card3d__tilt[data-sway] {
     animation: none;
@@ -1460,10 +1464,10 @@ body {
   animation: tassel-sway 3.6s ease-in-out 3.5s infinite alternate;
 }
 
-/* off screen they hold still */
-.mehndi[data-on-screen="false"] .dhol-body,
-.mehndi[data-on-screen="false"] .tassel {
-  animation-play-state: paused;
+/* off screen they stop (data-on-screen, Mehndi.tsx) */
+.mehndi:not([data-on-screen]) .dhol-body,
+.mehndi:not([data-on-screen]) .tassel {
+  animation: none;
 }
 
 @keyframes dhol-beat {
@@ -2280,6 +2284,11 @@ body {
   -webkit-mask-size: 300% 100%;
   -webkit-mask-repeat: no-repeat;
   animation: closing-sheen 7s cubic-bezier(0.45, 0, 0.3, 1) 1.2s infinite;
+}
+
+/* the sweep repaints the word on every frame, so it stops while the word is off screen (ClosingSection.tsx) */
+.closing-title__sheen:not([data-on-screen]) {
+  animation: none;
 }
 
 @keyframes closing-sheen {

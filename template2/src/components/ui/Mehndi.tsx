@@ -2,6 +2,7 @@
 
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { useInView } from "motion/react";
+import { useOnScreen } from "@/utils/useOnScreen";
 
 /*
  * Henna (mehndi) line art in a deep henna-brown ink: a dhol, a pair of crossed shehnais, corner mandalas and a vine
@@ -369,17 +370,11 @@ const ART = { dhol: Dhol, shehnai: Shehnai, corner: Corner, vine: Vine };
 export function Mehndi({ art, className = "" }: { art: keyof typeof ART; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const drawn = useInView(ref, { once: true, amount: 0.3 });
-  // the dhol's beat and the tassels' sway run only while on screen
-  const onScreen = useInView(ref);
+  // the dhol's beat and the tassels' sway run only while on screen (data-on-screen, set without a re-render)
+  useOnScreen(ref);
   const Art = ART[art];
   return (
-    <div
-      ref={ref}
-      className={`mehndi mehndi--${art} ${className}`.trim()}
-      data-drawn={drawn}
-      data-on-screen={onScreen}
-      aria-hidden="true"
-    >
+    <div ref={ref} className={`mehndi mehndi--${art} ${className}`.trim()} data-drawn={drawn} aria-hidden="true">
       <Art />
     </div>
   );

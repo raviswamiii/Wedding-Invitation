@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useMemo, useRef, type CSSProperties } from "react";
 import { wedding } from "@/data/wedding";
+import { useOnScreen } from "@/utils/useOnScreen";
 
 /*
  * Painted birds drifting across a painting's sky: loose flocks of small grey-blue distant birds and, now and then, a
@@ -69,24 +70,13 @@ export function Birds({ seed = 1, className = "" }: { seed?: number; className?:
     "--bird-egret": `url("${birdEgret.src}")`,
   } as CSSProperties;
   const ref = useRef<HTMLDivElement>(null);
-
-  // fly only while on screen
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || !("IntersectionObserver" in window)) {
-      element?.setAttribute("data-flying", "");
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      element.toggleAttribute("data-flying", entry.isIntersecting);
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  // fly only while on screen (data-on-screen)
+  useOnScreen(ref);
+  const flocks = useMemo(() => makeFlocks(seed), [seed]);
 
   return (
     <div ref={ref} className={`birds ${className}`.trim()} style={sprites} aria-hidden="true">
-      {makeFlocks(seed).map((flock, index) => (
+      {flocks.map((flock, index) => (
         <div
           key={index}
           className={`flock${flock.reverse ? " flock--back" : ""}`}
@@ -112,7 +102,9 @@ export function Birds({ seed = 1, className = "" }: { seed?: number; className?:
                     "--bird-phase": `${bird.phase.toFixed(2)}s`,
                   } as CSSProperties
                 }
-              />
+              >
+                <span className="bird__wings" />
+              </span>
             ))}
           </div>
         </div>
