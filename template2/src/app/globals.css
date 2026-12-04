@@ -1536,15 +1536,15 @@ body {
   max-width: min(34em, 100vw - 2 * (var(--mehndi-inset) + var(--mehndi-corner) + 12px));
 }
 
-/* phones: the title runs nearly edge to edge, so it starts below the lace; the small lead line sits between the
-   two corners */
+/* phones: the heading's words run nearly edge to edge, so they all start below the lace, which hangs from the rule
+   at a good size */
 @media (max-width: 700px) {
   .days {
-    --mehndi-corner: 14vw;
+    --mehndi-corner: min(24vw, 120px);
   }
 
   .days-heading .eyebrow-caps {
-    margin-top: calc(var(--mehndi-corner) - 8px);
+    margin-top: calc(var(--mehndi-corner) + 12px);
   }
 
   .days-heading .section-lede {
