@@ -1806,16 +1806,18 @@ body {
   color: #3f342c;
 }
 
-/* "UDAIPUR": very large, tracked wide across the sky */
+/* "Udaipur": very large across the sky, in the display face's flowing italic */
 .closing-title__word {
   position: relative;
   display: block;
-  margin-top: clamp(4px, 0.8vw, 10px);
-  padding-left: 0.14em;
-  font-size: clamp(3.1rem, 12.5vw, 9.5rem);
+  margin-top: clamp(0px, 0.4vw, 6px);
+  padding: 0 0.12em 0.08em 0.06em;
+  font-size: clamp(4rem, 16vw, 11.5rem);
+  font-style: italic;
+  font-weight: 500;
   font-kerning: none;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
   color: #2b221b;
 }
 
