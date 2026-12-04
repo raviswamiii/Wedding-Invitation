@@ -89,7 +89,11 @@ export const wedding: WeddingData = {
     },
     closingView: { src: "/images/sections/closing-wide-v2.webp", alt: "", width: 2560, height: 1460 },
     closingViewTall: { src: "/images/sections/closing-tall-v2.webp", alt: "", width: 1200, height: 1700 },
-    cardTwine: { src: "/images/cards/twine-bow.webp", alt: "", width: 520, height: 520 },  },
+    cardTassel: { src: "/images/cards/tassel.webp", alt: "", width: 140, height: 460 },
+    cardLeavesTop: { src: "/images/cards/leaves-side.webp", alt: "", width: 180, height: 500 },
+    cardLeavesBottom: { src: "/images/cards/leaves-corner.webp", alt: "", width: 240, height: 220 },
+    cardPalace: { src: "/images/cards/palace-wash.webp", alt: "", width: 1200, height: 549 },
+  },
 
   opening: {
     tapLabel: "Pull the ribbon to open",

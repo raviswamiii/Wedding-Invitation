@@ -1,5 +1,5 @@
 import { getImageProps } from "next/image";
-import { DeckleCard, Ornament } from "@/components/ui/DeckleCard";
+import { Ornament, ShapedCard } from "@/components/ui/ShapedCard";
 import { wedding } from "@/data/wedding";
 import { dateParts, formatTime } from "@/utils/date";
 
@@ -36,8 +36,7 @@ export function InvitationCardSection() {
     <section className="invite-card" id="home" aria-labelledby="invite-card-names">
       <CardArt />
 
-      <DeckleCard className="invite-card__panel" seed={3}>
-        <Ornament />
+      <ShapedCard className="invite-card__panel">
         <p className="invite-card__preface">{hero.preface}</p>
 
         <h1 id="invite-card-names" className="invite-card__names">
@@ -71,7 +70,7 @@ export function InvitationCardSection() {
           {venue.venue.name}
           <span>{location}</span>
         </p>
-      </DeckleCard>
+      </ShapedCard>
     </section>
   );
 }

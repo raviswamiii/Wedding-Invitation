@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { ShapedCard } from "@/components/ui/ShapedCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { formatLongDate } from "@/utils/date";
@@ -71,25 +72,30 @@ export function CountdownSection() {
                     : String(unit.value).padStart(2, "0");
               return (
                 <Reveal key={unit.key} delay={0.15 + index * 0.12} className="countdown-unit">
-                  <span className="countdown-number">
-                    {/* a new key on each change replays the flip */}
-                    <span key={text} className="countdown-digits">
-                      {text}
+                  <ShapedCard className="countdown-tile" variant="tile">
+                    <span className="countdown-number">
+                      {/* a new key on each change replays the flip */}
+                      <span key={text} className="countdown-digits">
+                        {text}
+                      </span>
                     </span>
-                  </span>
-                  <span className="countdown-unit-label">{unit.label}</span>
+                    <span className="countdown-rule" aria-hidden="true" />
+                    <span className="countdown-unit-label">{unit.label}</span>
+                  </ShapedCard>
                 </Reveal>
               );
             })}
           </div>
         )}
 
-        <Reveal delay={0.6}>
-          <p className="countdown-date">
-            {formatLongDate(weddingDate, site)}
+        <Reveal delay={0.65} className="countdown-date-wrap">
+          <ShapedCard className="countdown-date" variant="strip">
+            <span>{formatLongDate(weddingDate, site)}</span>
             <span className="gold-dot" aria-hidden="true" />
-            {venue.venue.name}, {city}
-          </p>
+            <span>
+              {venue.venue.name}, {city}
+            </span>
+          </ShapedCard>
         </Reveal>
       </div>
     </section>

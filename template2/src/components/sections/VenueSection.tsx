@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { DeckleCard, Ornament } from "@/components/ui/DeckleCard";
+import { Ornament, ShapedCard } from "@/components/ui/ShapedCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 
@@ -19,7 +19,7 @@ export function VenueSection() {
 
       <div className="venue-card-wrap">
         <Reveal variant="rise">
-          <DeckleCard className="venue-card" seed={7}>
+          <ShapedCard className="venue-card">
             <p className="eyebrow-caps">{venue.eyebrow}</p>
             <h2 id="venue-title" className="section-title settle">
               {venue.venue.name}
@@ -35,7 +35,7 @@ export function VenueSection() {
                 </Reveal>
               ))}
             </dl>
-          </DeckleCard>
+          </ShapedCard>
         </Reveal>
       </div>
     </section>
