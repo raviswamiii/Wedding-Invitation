@@ -2315,6 +2315,21 @@ body {
   .days-lake img {
     object-position: 22% 70%;
   }
+
+  /* only the venue painting's empty sky would show above the card: bring the card up under the lake painting */
+  .venue {
+    padding-top: 0;
+  }
+
+  /* narrower, and shifted a little right, so the sage card peeking out on the left keeps clear of the edge */
+  .venue-card-wrap {
+    width: calc(100% - 120px);
+    margin-top: 64px;
+  }
+
+  .venue3d {
+    translate: 24px 0;
+  }
 }
 
 @media (max-width: 700px) {
@@ -2340,9 +2355,21 @@ body {
   }
 
   /* venue card fits one screen: a wider card, so the notes wrap less, and tighter, smaller notes */
-  /* narrow enough that the sage card behind keeps clear of the screen's edges */
+  /* on a narrow screen only the painting's empty sky shows above the card, so the card comes up close under the
+     lake painting above it */
+  .venue {
+    padding-top: 0;
+  }
+
+  /* narrow enough that the sage card behind keeps clear of the screen's edges (it sits closer on phones, so the
+     pair needs less of a shift to look centred) */
   .venue-card-wrap {
     width: calc(100% - 76px);
+    margin-top: 56px;
+  }
+
+  .venue3d {
+    translate: 10px 0;
   }
 
   .venue-card {
