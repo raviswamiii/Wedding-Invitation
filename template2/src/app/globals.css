@@ -967,6 +967,114 @@ body {
   color: var(--ink-muted);
 }
 
+/*
+ * The layered 3D invitation (InvitationCard3D.tsx). --tx / --ty (-1..1) follow the card's tilt: the paper edge, the
+ * shadow, the sheen and the raised panel all shift with them, so the layers read at different depths.
+ */
+.invite3d-stage {
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+}
+
+.invite3d,
+.invite3d__tilt {
+  transform-style: preserve-3d;
+}
+
+.invite3d__tilt {
+  display: grid;
+}
+
+.invite3d__back,
+.invite3d__front {
+  grid-area: 1 / 1;
+}
+
+.invite3d__back {
+  display: grid;
+}
+
+/* the backing card: the same die-cut shape in a cool sage watercolour wash, a fine pale border */
+.invite3d__back .shaped__paper {
+  background-color: #a7b8ae;
+  background-image:
+    radial-gradient(90% 70% at 28% 22%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 70%),
+    radial-gradient(80% 60% at 78% 82%, rgb(70 92 98 / 0.3), rgb(70 92 98 / 0) 72%),
+    url("/images/old-paper-texture.webp"),
+    url("/images/wedding/paper-seamless.webp");
+  background-size: auto, auto, cover, 480px 480px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-blend-mode: normal, normal, soft-light, multiply;
+}
+
+.invite3d__back .shaped__lines {
+  stroke: rgb(250 247 240 / 0.8);
+}
+
+.invite3d__back .shaped__shadow {
+  filter:
+    drop-shadow(0 1px 1px rgb(40 52 56 / 0.22))
+    drop-shadow(0 18px 30px rgb(30 40 44 / 0.26));
+}
+
+/* the cream card: a crisp paper edge (two thin offset layers) and a soft shadow that moves against the tilt */
+.invite3d__front .shaped__shadow {
+  filter:
+    drop-shadow(calc(var(--tx, 0) * -1.4px) 1.4px 0 #e2d6c0)
+    drop-shadow(calc(var(--tx, 0) * -1.4px) 1.4px 0 #cdbd9f)
+    drop-shadow(0 2px 3px rgb(60 42 22 / 0.2))
+    drop-shadow(calc(var(--tx, 0) * -16px) calc(26px + var(--ty, 0) * -12px) 36px rgb(40 28 16 / 0.32));
+}
+
+/* a soft band of light crossing the paper as it tilts */
+.invite3d__front .shaped__paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgb(255 253 246 / 0) 38%,
+    rgb(255 253 246 / 0.55) 49%,
+    rgb(255 253 246 / 0) 60%
+  );
+  background-size: 260% 100%;
+  background-position: calc(50% + var(--tx, 0) * 45%) 0;
+  mix-blend-mode: soft-light;
+}
+
+/* the raised panel holding the names: lighter paper with a fine inner border, lifted off the card */
+.invite3d__raised {
+  position: relative;
+  width: 86%;
+  margin-top: clamp(10px, 2svh, 18px);
+  padding: clamp(30px, 5svh, 46px) 16px clamp(16px, 2.6svh, 22px);
+  /* an arched top, like a palace window */
+  border-radius: 50% 50% 14px 14px / 38% 38% 14px 14px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(255 253 248 / 0.55), rgb(255 253 248 / 0) 70%),
+    #f8f2e6;
+  box-shadow:
+    inset 0 0 0 1px rgb(166 156 146 / 0.55),
+    inset 0 0 0 5px #f8f2e6,
+    inset 0 0 0 5.6px rgb(166 156 146 / 0.35),
+    0 1px 0 rgb(214 200 176 / 0.9),
+    calc(var(--tx, 0) * -6px) calc(8px + var(--ty, 0) * -5px) 16px -9px rgb(40 28 16 / 0.26);
+  translate: calc(var(--tx, 0) * 6px) calc(var(--ty, 0) * 4px);
+}
+
+.invite3d__raised .invite-card__names {
+  margin-top: 0;
+}
+
+.invite3d__name {
+  display: block;
+}
+
+.invite3d__letter,
+.invite3d .invite-card__amp {
+  display: inline-block;
+}
+
 @media (orientation: landscape) and (min-width: 768px) {
   .invite-card {
     padding-top: clamp(56px, 11svh, 120px);

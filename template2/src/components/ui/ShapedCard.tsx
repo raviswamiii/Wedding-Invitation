@@ -71,13 +71,16 @@ function outline(g: Geometry, variant: ShapedVariant, inset: number) {
 type Shape = { w: number; h: number; line1: string; line2: string; style: CSSProperties };
 
 export function ShapedCard({
-  children,
+  children = null,
   className = "",
   variant = "full",
+  bare = false,
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
   variant?: ShapedVariant;
+  /** Only the cut card and its border: no lotus, no leaves (e.g. a backing card behind another). */
+  bare?: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [shape, setShape] = useState<Shape | null>(null);
@@ -133,11 +136,11 @@ export function ShapedCard({
         </svg>
       ) : null}
 
-      {variant === "full" ? <Lotus /> : null}
+      {variant === "full" && !bare ? <Lotus /> : null}
 
       {children}
 
-      {variant === "full" ? (
+      {variant === "full" && !bare ? (
         <>
           <Image
             src={cardLeavesTop.src}

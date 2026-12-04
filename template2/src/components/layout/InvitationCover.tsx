@@ -41,6 +41,9 @@ function EnvelopeArt() {
  * 1. The guest pulls (or taps) the ribbon; it unties and slides off.
  * 2. The flap lifts on its top hinge, the envelope slides down, and the invitation card behind it is revealed.
  */
+/** Sent on window when the ribbon is untied and the envelope starts to open (the invitation card rises then). */
+export const ENVELOPE_OPENING_EVENT = "invitation:envelope-opening";
+
 export function InvitationCover({ onOpened }: { onOpened: () => void }) {
   const [phase, setPhase] = useState<CoverPhase>("sealed");
   const [touched, setTouched] = useState(false);
@@ -63,6 +66,7 @@ export function InvitationCover({ onOpened }: { onOpened: () => void }) {
 
   const handleUntied = useCallback(() => {
     setPhase("opening");
+    window.dispatchEvent(new Event(ENVELOPE_OPENING_EVENT));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     timerRef.current = window.setTimeout(onOpened, reduced ? 250 : OPENING_MS);
   }, [onOpened]);
