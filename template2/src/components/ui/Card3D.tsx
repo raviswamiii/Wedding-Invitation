@@ -2,7 +2,6 @@
 
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
-  animate,
   motion,
   MotionConfig,
   useInView,
@@ -18,11 +17,12 @@ import { ShapedCard, type ShapedVariant } from "@/components/ui/ShapedCard";
 /*
  * The 3D paper card used across the invitation (the hero card, the venue and thank-you cards, the countdown cards):
  *   - an optional sage backing card set askew behind (globals.css: .card3d__back);
- *   - the die-cut card with a visible paper edge, a soft sheen and a shadow that move with the tilt;
+ *   - the die-cut card with a visible paper edge, a soft shadow, and a sheen and raised panel that move with the tilt;
  *   - it rises into place (swinging up from lying back, or flipping up for small cards) when the envelope opens or
  *     when it scrolls into view, and its content (elements using the variants below) appears line by line;
- *   - then it tilts gently toward the pointer, or sways slowly on touch screens.
- * --tx / --ty (-1..1) carry the tilt to the CSS.
+ *   - then it tilts gently toward the pointer, or sways slowly on touch screens (a CSS animation, run by the GPU).
+ * --tx / --ty (-1..1) carry the pointer tilt to the CSS. The shadows are fixed: redrawing a large blurred shadow on
+ * every frame is what makes a page lag.
  */
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -236,44 +236,29 @@ export function Card3D({
     return () => observer.disconnect();
   }, [fit, back]);
 
-  // once risen and while on screen: follow the pointer, or sway slowly where there is none
+  // once risen and while on screen, with a mouse: follow the pointer. (Touch screens sway in CSS instead, see
+  // .card3d__tilt[data-sway]: a rotation the GPU runs on its own, so it costs nothing per frame.)
   useEffect(() => {
     if (!risen || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const move = (e: PointerEvent) => {
-        tx.set((e.clientX / window.innerWidth - 0.5) * 2);
-        ty.set((e.clientY / window.innerHeight - 0.5) * 2);
-      };
-      const leave = () => {
-        tx.set(0);
-        ty.set(0);
-      };
-      window.addEventListener("pointermove", move, { passive: true });
-      document.documentElement.addEventListener("pointerleave", leave);
-      return () => {
-        window.removeEventListener("pointermove", move);
-        document.documentElement.removeEventListener("pointerleave", leave);
-      };
-    }
-    // each card sways at its own pace, so a row of them never moves in lockstep
-    const pace = 1 + (delay % 0.5);
-    const swayX = animate(tx, [-0.5, 0.5], {
-      duration: 7 * pace,
-      repeat: Infinity,
-      repeatType: "mirror",
-      ease: "easeInOut",
-    });
-    const swayY = animate(ty, [-0.4, 0.4], {
-      duration: 9.5 * pace,
-      repeat: Infinity,
-      repeatType: "mirror",
-      ease: "easeInOut",
-    });
-    return () => {
-      swayX.stop();
-      swayY.stop();
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const move = (e: PointerEvent) => {
+      tx.set((e.clientX / window.innerWidth - 0.5) * 2);
+      ty.set((e.clientY / window.innerHeight - 0.5) * 2);
     };
-  }, [risen, onScreen, delay, tx, ty]);
+    const leave = () => {
+      tx.set(0);
+      ty.set(0);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+    };
+  }, [risen, onScreen, tx, ty]);
+
+  // each card sways at its own pace, so a row of them never moves in lockstep
+  const swayPace = 1 + (delay % 0.5);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -284,7 +269,20 @@ export function Card3D({
           animate={risen ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : undefined}
           transition={{ duration: preset.duration, ease, delay: wait, opacity: { duration: 0.6, delay: wait } }}
         >
-          <motion.div className="card3d__tilt" style={{ rotateX, rotateY, "--tx": sx, "--ty": sy } as MotionStyle}>
+          <motion.div
+            className="card3d__tilt"
+            data-sway={risen && onScreen ? "" : undefined}
+            style={
+              {
+                rotateX,
+                rotateY,
+                "--tx": sx,
+                "--ty": sy,
+                "--sway-y": `${(7 * swayPace).toFixed(2)}s`,
+                "--sway-x": `${(9.5 * swayPace).toFixed(2)}s`,
+              } as MotionStyle
+            }
+          >
             {back ? (
               <motion.div
                 className="card3d__back"

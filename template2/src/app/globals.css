@@ -305,6 +305,13 @@ body {
   pointer-events: none;
 }
 
+/* off screen, every flock and wing holds still (Birds.tsx sets data-flying while the painting is in view) */
+.birds:not([data-flying]) .flock,
+.birds:not([data-flying]) .flock__drift,
+.birds:not([data-flying]) .bird::before {
+  animation-play-state: paused;
+}
+
 .flock {
   position: absolute;
   top: var(--flock-top);
@@ -349,35 +356,46 @@ body {
   }
 }
 
+/* each bird is a window onto its 8-frame sprite strip; the strip slides one frame at a time. A slide (transform)
+   is run by the GPU, where stepping the background would repaint the bird on every frame */
 .bird {
   position: absolute;
   top: var(--bird-y);
   left: var(--bird-x);
+  overflow: hidden;
+}
+
+.bird::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 800%;
+  background-image: var(--bird-sprite);
   background-repeat: no-repeat;
-  background-size: 800% 100%;
+  background-size: 100% 100%;
   animation: bird-flap var(--bird-flap) steps(8) var(--bird-phase) infinite;
+  will-change: transform;
 }
 
 .bird--distant {
+  --bird-sprite: var(--bird-distant);
   width: calc(28px * var(--bird-size));
   aspect-ratio: 60 / 36;
-  background-image: var(--bird-distant);
   opacity: 0.75;
 }
 
 .bird--egret {
+  --bird-sprite: var(--bird-egret);
   width: calc(clamp(58px, 6vw, 84px) * var(--bird-size));
   aspect-ratio: 150 / 90;
-  background-image: var(--bird-egret);
-  filter: drop-shadow(0 2px 3px rgb(40 50 60 / 0.15));
 }
 
 @keyframes bird-flap {
   from {
-    background-position: 0 0;
+    transform: translateX(0);
   }
   to {
-    background-position: calc(100% * 8 / 7) 0;
+    transform: translateX(-100%);
   }
 }
 
@@ -1024,13 +1042,56 @@ body {
     drop-shadow(0 18px 30px rgb(30 40 44 / 0.26));
 }
 
-/* the cream card: a crisp paper edge (two thin offset layers) and a soft shadow that moves against the tilt */
+/* the cream card: a crisp paper edge (two thin offset layers) and a soft shadow. Fixed, not tied to the tilt:
+   a large blurred shadow redrawn on every frame is very costly */
 .card3d__front .shaped__shadow {
   filter:
-    drop-shadow(calc(var(--tx, 0) * -1.4px) 1.4px 0 #e2d6c0)
-    drop-shadow(calc(var(--tx, 0) * -1.4px) 1.4px 0 #cdbd9f)
+    drop-shadow(0 1.4px 0 #e2d6c0)
+    drop-shadow(0 1.4px 0 #cdbd9f)
     drop-shadow(0 2px 3px rgb(60 42 22 / 0.2))
-    drop-shadow(calc(var(--tx, 0) * -16px) calc(26px + var(--ty, 0) * -12px) 36px rgb(40 28 16 / 0.32));
+    drop-shadow(0 26px 36px rgb(40 28 16 / 0.32));
+}
+
+/* touch screens: a slow sway, two rotations at different paces, run by the GPU (no repaint per frame) */
+@media (hover: none), (pointer: coarse) {
+  .card3d__tilt[data-sway] {
+    animation:
+      card3d-sway-y var(--sway-y, 7s) ease-in-out infinite,
+      card3d-sway-x var(--sway-x, 9.5s) ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes card3d-sway-y {
+  0%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  25% {
+    transform: rotateY(3deg);
+  }
+  75% {
+    transform: rotateY(-3deg);
+  }
+}
+
+@keyframes card3d-sway-x {
+  0%,
+  100% {
+    rotate: x 0deg;
+  }
+  25% {
+    rotate: x -1.8deg;
+  }
+  75% {
+    rotate: x 1.8deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card3d__tilt[data-sway] {
+    animation: none;
+  }
 }
 
 /* a soft band of light crossing the paper as it tilts */
@@ -1065,7 +1126,8 @@ body {
     inset 0 0 0 5px #f8f2e6,
     inset 0 0 0 5.6px rgb(166 156 146 / 0.35),
     0 1px 0 rgb(214 200 176 / 0.9),
-    calc(var(--tx, 0) * -6px) calc(8px + var(--ty, 0) * -5px) 16px -9px rgb(40 28 16 / 0.26);
+    0 8px 16px -9px rgb(40 28 16 / 0.26);
+  /* it shifts with the pointer tilt (a cheap move); its shadow stays put */
   translate: calc(var(--tx, 0) * 6px) calc(var(--ty, 0) * 4px);
 }
 
@@ -1396,6 +1458,12 @@ body {
 
 .mehndi[data-drawn="true"] .tassel {
   animation: tassel-sway 3.6s ease-in-out 3.5s infinite alternate;
+}
+
+/* off screen they hold still */
+.mehndi[data-on-screen="false"] .dhol-body,
+.mehndi[data-on-screen="false"] .tassel {
+  animation-play-state: paused;
 }
 
 @keyframes dhol-beat {

@@ -369,9 +369,17 @@ const ART = { dhol: Dhol, shehnai: Shehnai, corner: Corner, vine: Vine };
 export function Mehndi({ art, className = "" }: { art: keyof typeof ART; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const drawn = useInView(ref, { once: true, amount: 0.3 });
+  // the dhol's beat and the tassels' sway run only while on screen
+  const onScreen = useInView(ref);
   const Art = ART[art];
   return (
-    <div ref={ref} className={`mehndi mehndi--${art} ${className}`.trim()} data-drawn={drawn} aria-hidden="true">
+    <div
+      ref={ref}
+      className={`mehndi mehndi--${art} ${className}`.trim()}
+      data-drawn={drawn}
+      data-on-screen={onScreen}
+      aria-hidden="true"
+    >
       <Art />
     </div>
   );

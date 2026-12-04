@@ -1,10 +1,13 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 import { wedding } from "@/data/wedding";
 
 /*
  * Painted birds drifting across a painting's sky: loose flocks of small grey-blue distant birds and, now and then, a
  * pair of white egrets. Each bird beats its wings (a painted sprite sheet stepped by CSS); each flock crosses slowly,
- * rising and falling a little, at its own height, speed and direction. Pure CSS motion, nothing to load or run.
+ * rising and falling a little, at its own height, speed and direction. CSS motion run by the GPU; the flocks fly only
+ * while their painting is on screen (paused otherwise, so the page does no work for birds nobody can see).
  * Place it inside a painting's box; it fills the box and never takes clicks. Hidden for reduced motion.
  */
 
@@ -65,9 +68,24 @@ export function Birds({ seed = 1, className = "" }: { seed?: number; className?:
     "--bird-distant": `url("${birdDistant.src}")`,
     "--bird-egret": `url("${birdEgret.src}")`,
   } as CSSProperties;
+  const ref = useRef<HTMLDivElement>(null);
+
+  // fly only while on screen
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !("IntersectionObserver" in window)) {
+      element?.setAttribute("data-flying", "");
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      element.toggleAttribute("data-flying", entry.isIntersecting);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className={`birds ${className}`.trim()} style={sprites} aria-hidden="true">
+    <div ref={ref} className={`birds ${className}`.trim()} style={sprites} aria-hidden="true">
       {makeFlocks(seed).map((flock, index) => (
         <div
           key={index}
