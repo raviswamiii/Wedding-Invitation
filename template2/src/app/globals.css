@@ -1131,8 +1131,7 @@ body {
 }
 
 .card3d__raised .invite-card__names,
-.card3d__raised .venue3d__title,
-.card3d__raised .closing-title {
+.card3d__raised .venue3d__title {
   margin-top: 0;
 }
 
@@ -1688,27 +1687,56 @@ body {
   height: 100%;
 }
 
+/* the closing words sit in the middle of the painting */
 .closing-stage {
   position: relative;
   z-index: 2;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-content: center;
   min-height: min(100svh, 1000px);
-  padding: clamp(110px, 14vw, 180px) 20px clamp(130px, 15vw, 200px);
+  padding: clamp(90px, 10vw, 150px) 20px;
 }
 
-.closing-card-reveal {
-  width: min(100%, 560px);
-}
-
-.closing-card {
-  padding: clamp(56px, 7vw, 84px) clamp(30px, 6vw, 64px);
+.closing-text {
+  position: relative;
+  width: min(100%, 620px);
   text-align: center;
 }
 
-/* room under the date for the corner sprigs, so they never sit over it */
-.closing3d .shaped.shaped--full.closing-card {
-  padding-bottom: calc(var(--arch-foot, 24px) + clamp(84px, 8vw, 96px));
+/* a soft haze of cream light behind the words, fading out at its edges, so they read over the sky */
+.closing-text::before {
+  content: "";
+  position: absolute;
+  inset: -18% -16%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgb(250 246 238 / 0.94),
+    rgb(250 246 238 / 0.82) 55%,
+    rgb(250 246 238 / 0.4) 80%,
+    rgb(250 246 238 / 0)
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.closing-text .eyebrow-caps,
+.closing-text .closing-message,
+.closing-text .closing-date {
+  color: #3f342c;
+}
+
+.closing-text .closing-message {
+  margin-top: 14px;
+}
+
+.closing-text .closing-signature {
+  margin-top: 16px;
+}
+
+.closing-text .closing-date {
+  font-weight: 600;
 }
 
 .closing-title {

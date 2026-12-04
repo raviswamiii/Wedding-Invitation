@@ -1,10 +1,9 @@
 "use client";
 
 import { getImageProps } from "next/image";
-import { motion } from "motion/react";
+import { motion, MotionConfig, type Variants } from "motion/react";
 import { Birds } from "@/components/ui/Birds";
-import { Card3D, item, Letters, raised } from "@/components/ui/Card3D";
-import { Ornament } from "@/components/ui/ShapedCard";
+import { item, Letters } from "@/components/ui/Card3D";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
 import { coupleDisplayNames, formatLongDate } from "@/utils/date";
@@ -29,10 +28,22 @@ function ClosingArt() {
   );
 }
 
+/** The closing lines appear one after another as they scroll into view. */
+const lines: Variants = {
+  hidden: {},
+  shown: { transition: { delayChildren: 0.2, staggerChildren: 0.18 } },
+};
+
+/** The title rises letter by letter. */
+const title: Variants = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.04 } },
+};
+
 /**
- * Closing: the lake from a palm-lined terrace fills the screen, softly fading in from the paper above,
- * with the layered 3D card in the middle (see Card3D): it swings up as it scrolls into view, the title rising letter
- * by letter in a raised panel. A quiet line of names, hashtag and date closes the page.
+ * Closing: the lake from a palm-lined terrace fills the screen, softly fading in from the paper above. The closing
+ * words sit in its sky, on a soft haze of light so they read clearly; the title rises letter by letter. A quiet line
+ * of names, hashtag and date closes the page.
  */
 export function ClosingSection() {
   const { closing, couple, site, weddingDate } = wedding;
@@ -47,28 +58,31 @@ export function ClosingSection() {
       </Reveal>
 
       <div className="closing-stage">
-        <Card3D back className="closing-card" stageClassName="closing-card-reveal closing3d">
-          <motion.p variants={item} className="eyebrow-caps">
-            {closing.eyebrow}
-          </motion.p>
-          <motion.div variants={raised} className="card3d__raised">
-            <h2 id="closing-title" className="closing-title" aria-label={closing.title}>
+        <MotionConfig reducedMotion="user">
+          <motion.div
+            className="closing-text"
+            variants={lines}
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.4 }}
+          >
+            <motion.p variants={item} className="eyebrow-caps">
+              {closing.eyebrow}
+            </motion.p>
+            <motion.h2 variants={title} id="closing-title" className="closing-title" aria-label={closing.title}>
               <Letters text={closing.title} />
-            </h2>
+            </motion.h2>
+            <motion.p variants={item} className="closing-message">
+              {closing.message}
+            </motion.p>
+            <motion.p variants={item} className="closing-signature">
+              {names}
+            </motion.p>
+            <motion.p variants={item} className="closing-date">
+              {date}
+            </motion.p>
           </motion.div>
-          <motion.div variants={item}>
-            <Ornament />
-          </motion.div>
-          <motion.p variants={item} className="closing-message">
-            {closing.message}
-          </motion.p>
-          <motion.p variants={item} className="closing-signature">
-            {names}
-          </motion.p>
-          <motion.p variants={item} className="closing-date">
-            {date}
-          </motion.p>
-        </Card3D>
+        </MotionConfig>
       </div>
 
       <footer className="closing-footer">
