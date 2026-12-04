@@ -9,11 +9,10 @@ import { CourtyardInvitation } from "@/components/shared/CourtyardInvitation";
 import { VenueAndDetails } from "@/components/shared/VenueAndDetails";
 import { wedding } from "@/data/wedding";
 
-/** Preload ONLY the initial Scene 01 sky, shikhara, flag, florals & bells per Part 7. */
+/** Preload active hero sky, ornate temple, florals & bells. */
 const OPENING_PRELOAD = [
   wedding.images.opening.mistyMountains.src,
   wedding.images.opening.shikharaSmall.src,
-  wedding.images.opening.saffronFlag.src,
   wedding.images.opening.floralCorner.src,
   wedding.images.opening.brassBell.src,
 ];

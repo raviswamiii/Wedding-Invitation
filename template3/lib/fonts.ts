@@ -1,11 +1,20 @@
 import {
+  Bodoni_Moda,
   Cormorant_Garamond,
   EB_Garamond,
   Manrope,
   Pinyon_Script,
 } from "next/font/google";
 
-/** Regal high-contrast editorial serif for couple names and temple headings. */
+/** High-contrast Didone display serif for the hero couple names lockup. */
+export const heroFont = Bodoni_Moda({
+  weight: ["500", "600"],
+  subsets: ["latin"],
+  variable: "--nf-hero",
+  display: "swap",
+});
+
+/** Regal high-contrast editorial serif for section headings and invitation details. */
 export const displayFont = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],

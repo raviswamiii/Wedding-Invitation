@@ -14,6 +14,7 @@
   --color-sage: #929581;
   --color-bridal: #A63F36;
 
+  --font-hero: var(--nf-hero), "Bodoni Moda", Georgia, serif;
   --font-display: var(--nf-display), "Cormorant Garamond", Georgia, serif;
   --font-body: var(--nf-body), "EB Garamond", Georgia, serif;
   --font-caps: var(--nf-caps), "Manrope", system-ui, sans-serif;
@@ -139,6 +140,80 @@ body::selection {
 .bell-swing-b {
   transform-origin: top center;
   animation: bell-swing 5.2s ease-in-out infinite reverse;
+}
+
+@keyframes hero-flag-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 195%, 0) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, 155%, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-names-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 44svh, 0) scale(0.68) rotate(-5.5deg);
+    filter: blur(2.5px);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 26svh, 0) scale(0.82) rotate(-3.5deg);
+    filter: blur(1.4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 7svh, 0) scale(0.95) rotate(-1deg);
+    filter: blur(0.4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes hero-bells-descend {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -34%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-flag-rise {
+  animation: hero-flag-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.hero-names-rise {
+  animation: hero-names-rise 1.7s cubic-bezier(0.22, 1, 0.36, 1) 1.3s both;
+}
+
+.hero-bells-descend {
+  animation: hero-bells-descend 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-cloud-drift,
+  .saffron-flag-flutter,
+  .bell-swing-a,
+  .bell-swing-b,
+  .hero-flag-rise,
+  .hero-names-rise,
+  .hero-bells-descend {
+    animation: none;
+    filter: none;
+  }
 }
 
 /* -----------------------------------------------------------
