@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Birds } from "@/components/ui/Birds";
 import { Ornament, ShapedCard } from "@/components/ui/ShapedCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
@@ -15,6 +16,7 @@ export function VenueSection() {
     <section className="venue" id="venue" aria-labelledby="venue-title">
       <Reveal variant="fade" className="venue-view kenburns">
         <Image src={view.src} alt={view.alt} fill sizes="100vw" loading="eager" />
+        <Birds seed={3} />
       </Reveal>
 
       <div className="venue-card-wrap">

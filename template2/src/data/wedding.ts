@@ -91,6 +91,8 @@ export const wedding: WeddingData = {
     closingViewTall: { src: "/images/sections/closing-tall-v2.webp", alt: "", width: 1200, height: 1700 },
     cardLeavesTop: { src: "/images/cards/leaves-side.webp", alt: "", width: 180, height: 500 },
     cardLeavesBottom: { src: "/images/cards/leaves-corner.webp", alt: "", width: 240, height: 220 },
+    birdDistant: { src: "/images/birds/bird-distant.webp", alt: "", width: 960, height: 72 },
+    birdEgret: { src: "/images/birds/bird-egret.webp", alt: "", width: 2400, height: 180 },
   },
 
   opening: {

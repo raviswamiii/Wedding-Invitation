@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { Birds } from "@/components/ui/Birds";
 import { ShapedCard } from "@/components/ui/ShapedCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
@@ -47,6 +48,7 @@ export function CountdownSection() {
     <section className="countdown" id="countdown" aria-labelledby="countdown-title">
       <Reveal variant="fade" className="countdown-view kenburns">
         <Image src={view.src} alt="" fill sizes="100vw" loading="eager" />
+        <Birds seed={2} />
       </Reveal>
 
       <div className="countdown-content">

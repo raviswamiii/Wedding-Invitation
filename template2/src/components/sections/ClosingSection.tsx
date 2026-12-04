@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image";
+import { Birds } from "@/components/ui/Birds";
 import { Ornament, ShapedCard } from "@/components/ui/ShapedCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/data/wedding";
@@ -37,6 +38,7 @@ export function ClosingSection() {
     <section className="closing" id="closing" aria-labelledby="closing-title">
       <Reveal variant="fade" className="closing-view kenburns">
         <ClosingArt />
+        <Birds seed={4} />
       </Reveal>
 
       <div className="closing-stage">

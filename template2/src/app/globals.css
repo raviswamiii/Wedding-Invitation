@@ -294,6 +294,104 @@ body {
   padding-top: calc(var(--arch-top, 30px) * 0.55 + 10px);
 }
 
+/*
+ * Painted birds (see Birds.tsx) crossing a painting's sky. Each flock flies across the box and drifts gently up and
+ * down; each bird beats its wings by stepping through its 8-frame painted sprite sheet.
+ */
+.birds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flock {
+  position: absolute;
+  top: var(--flock-top);
+  left: 0;
+  animation: flock-across var(--flock-duration) linear var(--flock-delay) infinite;
+}
+
+.flock--back {
+  animation-name: flock-back;
+}
+
+.flock--back .bird {
+  scale: -1 1;
+}
+
+.flock__drift {
+  position: relative;
+  animation: flock-drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes flock-across {
+  from {
+    translate: -260px 0;
+  }
+  to {
+    translate: calc(100vw + 60px) 0;
+  }
+}
+
+@keyframes flock-back {
+  from {
+    translate: calc(100vw + 60px) 0;
+  }
+  to {
+    translate: -260px 0;
+  }
+}
+
+@keyframes flock-drift {
+  to {
+    translate: 0 -16px;
+  }
+}
+
+.bird {
+  position: absolute;
+  top: var(--bird-y);
+  left: var(--bird-x);
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  animation: bird-flap var(--bird-flap) steps(8) var(--bird-phase) infinite;
+}
+
+.bird--distant {
+  width: calc(28px * var(--bird-size));
+  aspect-ratio: 60 / 36;
+  background-image: var(--bird-distant);
+  opacity: 0.75;
+}
+
+.bird--egret {
+  width: calc(clamp(58px, 6vw, 84px) * var(--bird-size));
+  aspect-ratio: 150 / 90;
+  background-image: var(--bird-egret);
+  filter: drop-shadow(0 2px 3px rgb(40 50 60 / 0.15));
+}
+
+@keyframes bird-flap {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: calc(100% * 8 / 7) 0;
+  }
+}
+
+/* over the invitation's painting, under the card */
+.invite-card__birds {
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birds {
+    display: none;
+  }
+}
+
 /* a small ink flourish between parts of a card, with fine rules fading out either side */
 .ornament {
   display: flex;

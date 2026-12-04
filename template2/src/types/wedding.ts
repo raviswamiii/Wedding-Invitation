@@ -94,6 +94,10 @@ export interface WeddingData {
     cardLeavesTop: ImageAsset;
     /** Low painted leaf sprig (transparent) inside the cards' bottom corners (mirrored on the right). */
     cardLeavesBottom: ImageAsset;
+    /** Small distant bird, a wing-beat sprite sheet of 8 frames side by side (facing right). */
+    birdDistant: ImageAsset;
+    /** White egret, a wing-beat sprite sheet of 8 frames side by side (facing right). */
+    birdEgret: ImageAsset;
   };
   opening: {
     /** Short prompt shown under the bow until the guest touches the ribbon. */
