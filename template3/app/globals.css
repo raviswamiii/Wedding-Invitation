@@ -385,3 +385,194 @@ body::selection {
     padding-bottom: 2rem;
   }
 }
+
+.wedding-countdown {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1rem clamp(0.65rem, 3vw, 1.5rem) 1.625rem;
+  background-color: #fff1e3;
+  background-image:
+    radial-gradient(ellipse at 0 0, rgb(222 177 103 / 0.14), transparent 38%),
+    radial-gradient(ellipse at 100% 100%, rgb(222 177 103 / 0.12), transparent 42%),
+    url("/images/ornaments/paper-texture.webp");
+  background-size: 100% 100%, 100% 100%, 420px 420px;
+  color: #793d20;
+}
+
+.wedding-countdown__inner {
+  width: min(100%, 660px);
+  margin-inline: auto;
+}
+
+.wedding-countdown__crest {
+  display: flex;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #a8772e;
+}
+
+.wedding-countdown__crest > span {
+  width: clamp(2rem, 12vw, 5.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c39248);
+}
+
+.wedding-countdown__crest > span:last-child {
+  transform: scaleX(-1);
+}
+
+.wedding-countdown__lotus {
+  width: 2.1rem;
+  height: 1.8rem;
+}
+
+.wedding-countdown__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 1.3vw, 0.8rem);
+  margin: 0.75rem 0 1rem;
+}
+
+.wedding-countdown__title-row h2 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #7e351b;
+  font-family: var(--font-display);
+  font-size: clamp(0.48rem, 2.4vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wedding-countdown__rule {
+  position: relative;
+  width: auto;
+  min-width: 0.75rem;
+  height: 1px;
+  flex: 1 1 4rem;
+  background: linear-gradient(90deg, transparent, #c39248);
+}
+
+.wedding-countdown__rule::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 4px;
+  height: 4px;
+  transform: translateY(-50%) rotate(45deg);
+  background: #a8772e;
+  content: "";
+}
+
+.wedding-countdown__rule:last-child {
+  transform: scaleX(-1);
+}
+
+.wedding-countdown__grid {
+  display: grid;
+  width: min(100%, 620px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.25rem, 2.5vw, 1.25rem);
+  margin-inline: auto;
+}
+
+.wedding-countdown__badge {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1.08 / 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #793719;
+}
+
+.wedding-countdown__badge-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wedding-countdown__badge-frame path {
+  fill: rgb(255 248 236 / 0.35);
+  stroke: #d2a15b;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.wedding-countdown__value,
+.wedding-countdown__unit {
+  position: relative;
+  z-index: 1;
+}
+
+.wedding-countdown__value {
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 5.8vw, 2.65rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.wedding-countdown__unit {
+  margin-top: 0.3rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.4rem, 1.8vw, 0.9rem);
+  line-height: 1;
+}
+
+.wedding-countdown__complete {
+  margin: 1.5rem 0;
+  color: #793719;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+@media (max-width: 420px) {
+  .wedding-countdown {
+    padding: 0.5rem 0.6rem 0.75rem;
+  }
+
+  .wedding-countdown__crest {
+    height: 1.5rem;
+  }
+
+  .wedding-countdown__lotus {
+    width: 1.6rem;
+    height: 1.3rem;
+  }
+
+  .wedding-countdown__title-row {
+    gap: 0.3rem;
+    margin: 0.45rem 0 0.55rem;
+  }
+
+  .wedding-countdown__title-row h2 {
+    font-size: clamp(0.42rem, 2.7vw, 0.62rem);
+    letter-spacing: 0.13em;
+  }
+
+  .wedding-countdown__grid {
+    gap: 0.18rem;
+  }
+
+  .wedding-countdown__value {
+    font-size: clamp(0.62rem, 6vw, 1rem);
+  }
+
+  .wedding-countdown__unit {
+    margin-top: 0.12rem;
+    font-size: clamp(0.34rem, 2.5vw, 0.5rem);
+  }
+}

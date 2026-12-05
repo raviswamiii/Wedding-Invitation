@@ -608,7 +608,7 @@ export const wedding: WeddingData = {
   // ───────────────────────────────────────────────────────────
 
   countdown: {
-    title: "The countdown begins",
+    title: "Countdown to our big day",
 
     subtitle:
       "Our celebrations are just around the corner, and we cannot wait to share these sacred moments with you.",

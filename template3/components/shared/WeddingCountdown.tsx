@@ -32,6 +32,56 @@ const units = [
   { key: "seconds", label: wedding.countdown.units.seconds },
 ] as const;
 
+function CountdownBadge({
+  value,
+  label,
+  announce = false,
+}: {
+  value: string;
+  label: string;
+  announce?: boolean;
+}) {
+  return (
+    <div className="wedding-countdown__badge">
+      <svg
+        className="wedding-countdown__badge-frame"
+        viewBox="0 0 150 140"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M75 4 C70 4 68 11 62 14 C57 17 51 13 45 13 C33 11 23 15 17 23 C11 31 13 39 17 46 C20 52 20 56 13 61 C7 66 7 74 13 79 C20 84 20 88 17 95 C13 102 11 109 17 117 C23 125 33 129 45 127 C51 127 57 123 62 126 C68 129 70 136 75 136 C80 136 82 129 88 126 C93 123 99 127 105 127 C117 129 127 125 133 117 C139 109 137 102 133 95 C130 88 130 84 137 79 C143 74 143 66 137 61 C130 56 130 52 133 46 C137 39 139 31 133 23 C127 15 117 11 105 13 C99 13 93 17 88 14 C82 11 80 4 75 4Z" />
+      </svg>
+      <span
+        className="wedding-countdown__value"
+        aria-live={announce ? "polite" : "off"}
+      >
+        {value}
+      </span>
+      <span className="wedding-countdown__unit">{label}</span>
+    </div>
+  );
+}
+
+function LotusOrnament() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="wedding-countdown__lotus"
+      viewBox="0 0 40 32"
+      fill="none"
+    >
+      <path
+        d="M20 5c-2 6-5 9-11 11 3 5 7 6 11 4-4 2-7 5-8 8 4 1 7-1 8-4 1 3 4 5 8 4-1-3-4-6-8-8 4 2 8 1 11-4-6-2-9-5-11-11Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.2"
+      />
+      <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
 export default function WeddingCountdown() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
@@ -56,45 +106,38 @@ export default function WeddingCountdown() {
     <section
       id="wedding-countdown"
       aria-label={wedding.countdown.title}
-      className="invitation-reveal w-full text-center"
+      className="wedding-countdown invitation-reveal w-full text-center"
     >
-      <div className="mx-auto max-w-md">
-        <p className="mb-3 font-serif text-[11px] uppercase tracking-[0.32em] text-[#A77B45]">
-          The Auspicious Day
-        </p>
+      <div className="wedding-countdown__inner">
+        <div className="wedding-countdown__crest" aria-hidden="true">
+          <span />
+          <LotusOrnament />
+          <span />
+        </div>
 
-        <h2 className="font-hero text-3xl font-medium leading-tight text-[#855638] sm:text-4xl">
-          {wedding.countdown.title}
-        </h2>
-
-        <p className="mx-auto mt-3 max-w-sm text-xs leading-6 text-[#8B7059] sm:text-sm">
-          {wedding.countdown.subtitle}
-        </p>
+        <div className="wedding-countdown__title-row">
+          <span className="wedding-countdown__rule" aria-hidden="true" />
+          <h2>{wedding.countdown.title}</h2>
+          <span className="wedding-countdown__rule" aria-hidden="true" />
+        </div>
 
         {timeLeft === null ? (
-          <div className="mt-8 h-24" aria-label="Loading countdown" />
-        ) : isComplete ? (
-          <p className="mt-8 font-hero text-2xl text-[#A36642]">
-            {wedding.countdown.doneLabel}
-          </p>
-        ) : (
-          <div className="mt-8 grid grid-cols-4 gap-2 sm:gap-4">
+          <div className="wedding-countdown__grid" aria-label="Loading countdown">
             {units.map((unit) => (
-              <div
+              <CountdownBadge key={unit.key} value="--" label={unit.label} />
+            ))}
+          </div>
+        ) : isComplete ? (
+          <p className="wedding-countdown__complete">{wedding.countdown.doneLabel}</p>
+        ) : (
+          <div className="wedding-countdown__grid">
+            {units.map((unit) => (
+              <CountdownBadge
                 key={unit.key}
-                className="flex min-w-0 flex-col items-center justify-center rounded-t-full border border-[#C49A61]/60 bg-[#FFF8ED]/65 px-1 py-4 shadow-[0_4px_14px_rgba(130,91,47,0.07)] sm:py-5"
-              >
-                <span
-                  className="font-hero text-2xl font-medium tabular-nums text-[#96633D] sm:text-3xl"
-                  aria-live={unit.key === "seconds" ? "off" : "polite"}
-                >
-                  {String(timeLeft[unit.key]).padStart(2, "0")}
-                </span>
-
-                <span className="mt-2 text-[9px] uppercase tracking-[0.12em] text-[#9B8065] sm:text-[10px]">
-                  {unit.label}
-                </span>
-              </div>
+                value={String(timeLeft[unit.key]).padStart(2, "0")}
+                label={unit.label}
+                announce={unit.key !== "seconds"}
+              />
             ))}
           </div>
         )}
