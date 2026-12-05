@@ -12,7 +12,7 @@ export default function InvitationContent() {
 
   return (
     <section
-      className="invitation-canvas z-50 border border-red-500"
+      className="invitation-canvas z-50"
       style={{
         position: "relative",
         isolation: "isolate",
