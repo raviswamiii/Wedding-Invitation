@@ -8,7 +8,9 @@ import {
   heroScriptFont,
   scriptFont,
 } from "@/lib/fonts";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
+import "lenis/dist/lenis.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(wedding.site.url),
@@ -28,7 +30,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang={wedding.site.language}
       className={`${heroFont.variable} ${heroScriptFont.variable} ${displayFont.variable} ${bodyFont.variable} ${capsFont.variable} ${scriptFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
