@@ -80,7 +80,7 @@ export default function WeddingEvents() {
       aria-labelledby="wedding-events-heading"
       className="invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8"
     >
-      <div className="mx-auto w-full max-w-[900px]">
+      <div className="w-full">
         <div className="flex items-center justify-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c5954b]" />
           <LotusDivider />
@@ -102,7 +102,7 @@ export default function WeddingEvents() {
           ✦
         </div>
 
-        <ol className="relative mx-auto mt-5 grid w-full max-w-[800px] gap-y-5 before:absolute before:bottom-[65px] before:left-[59px] before:top-[65px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-4 sm:gap-y-6 sm:before:bottom-[100px] sm:before:left-[91px] sm:before:top-[100px]">
+        <ol className="relative mt-5 grid w-full max-w-[800px] gap-y-5 before:absolute before:bottom-[65px] before:left-[59px] before:top-[65px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-4 sm:gap-y-6 sm:before:bottom-[100px] sm:before:left-[91px] sm:before:top-[100px]">
           {events.map((event) => {
             const eventNameSize =
               event.name.length > 14
@@ -122,7 +122,7 @@ export default function WeddingEvents() {
                   />
                 </div>
 
-                <div className="min-w-0 py-1">
+                <div className="text-right translate-x-[clamp(1rem,5vw,4rem)] py-1">
                   <h3 className={`font-display font-medium leading-none text-[#793719] ${eventNameSize}`}>
                     {event.name}
                   </h3>

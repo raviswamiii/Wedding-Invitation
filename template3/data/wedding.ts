@@ -452,7 +452,7 @@ export const wedding: WeddingData = {
 
       {
         id: "baraat-pheras",
-        name: "Varmala & Pheras",
+        name: "Wedding",
         tagline: "The Sacred Vows",
 
         start: weddingDate,
@@ -468,7 +468,7 @@ export const wedding: WeddingData = {
 
       {
         id: "reception",
-        name: "Aashirwad Feast",
+        name: "Reception",
         tagline: "Blessings & Dinner",
 
         start: eventDateTime("21:30"),
