@@ -277,7 +277,7 @@ export function CinematicOpening() {
         {/* 5. Wedding typography reveal layer (z-15 behind z-20 temple; clipped inside wide mandapa body) */}
         <div
           style={{ clipPath: "inset(0 0 0 0)" }}
-          className="pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[20svh] sm:bottom-[28svh] sm:pb-[23svh] lg:bottom-[34svh] lg:pb-[30.5svh]"
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[24svh] sm:bottom-[28svh] sm:pb-[27svh] lg:bottom-[34svh] lg:pb-[34.5svh]"
         >
           <div
             ref={namesGroupRef}
