@@ -102,7 +102,7 @@ export default function WeddingEvents() {
           ✦
         </div>
 
-        <ol className="relative mx-auto mt-5 grid w-full max-w-[640px] translate-x-[clamp(2rem,11vw,5rem)] gap-y-5 before:absolute before:bottom-[65px] before:left-[59px] before:top-[65px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-4 sm:gap-y-6 sm:before:bottom-[100px] sm:before:left-[91px] sm:before:top-[100px]">
+        <ol className="relative mx-auto mt-5 grid w-full max-w-[640px] translate-x-[clamp(2rem,11vw,5rem)] gap-y-5 before:absolute before:bottom-[65px] before:left-[11px] before:top-[65px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-4 sm:gap-y-6 sm:before:bottom-[100px] sm:before:left-[28px] sm:before:top-[100px]">
           {events.map((event) => {
             const eventNameSize =
               event.name.length > 14
@@ -114,7 +114,7 @@ export default function WeddingEvents() {
                 className="relative z-10 grid min-h-[130px] grid-cols-[120px_minmax(0,1fr)] items-center gap-6 sm:min-h-[200px] sm:grid-cols-[184px_minmax(0,1fr)] sm:gap-46"
                 key={event.id}
               >
-                <div className="relative flex items-center justify-center">
+                <div className="relative flex -translate-x-12 items-center justify-center sm:-translate-x-16">
                   <EventBadge eventId={event.id} />
                   <span
                     className="absolute left-[calc(50%+54px)] top-1/2 h-px w-6 -translate-y-1/2 bg-[#c99a52] after:absolute after:right-0 after:top-1/2 after:h-1.5 after:w-1.5 after:-translate-y-1/2 after:rounded-full after:bg-[#b98132] after:content-[''] sm:left-[calc(50%+86px)] sm:w-10"
