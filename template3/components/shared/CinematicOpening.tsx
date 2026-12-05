@@ -319,7 +319,7 @@ export function CinematicOpening() {
             {/* Rising flagpole & deformable saffron flag SVG anchored cleanly atop spire kalash */}
             <div
               aria-hidden="true"
-              className="absolute top-0 left-[50.06%] z-10 w-[8.2%] -translate-x-[11.4%] -translate-y-[60%]"
+              className="absolute top-0 left-[50.06%] z-10 w-[7%] -translate-x-[11.4%] -translate-y-[60%]"
             >
               <div ref={poleWrapRef} className="hero-pole-initial">
                 <svg
