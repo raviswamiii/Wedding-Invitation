@@ -71,6 +71,9 @@ export function CinematicOpening() {
   const clothClipPathRef = useRef<SVGPathElement>(null);
   const flagTextRef = useRef<SVGGElement>(null);
   const namesGroupRef = useRef<HTMLDivElement>(null);
+  const lineOneRef = useRef<HTMLSpanElement>(null);
+  const wedsRef = useRef<HTMLSpanElement>(null);
+  const lineTwoRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const root = heroRef.current;
@@ -102,27 +105,53 @@ export function CinematicOpening() {
     poleWrapRef.current?.classList.remove("hero-pole-initial");
     clothGroupRef.current?.classList.remove("hero-flag-initial");
     namesGroupRef.current?.classList.remove("hero-names-initial");
+    lineOneRef.current?.classList.remove("hero-line-one-initial");
+    wedsRef.current?.classList.remove("hero-weds-initial");
+    lineTwoRef.current?.classList.remove("hero-line-two-initial");
 
     if (reduced) {
       applyFlagFrame(1, 0, 0);
-      gsap.set(poleWrapRef.current, { yPercent: 0 });
+      gsap.set(poleWrapRef.current, { yPercent: 0, opacity: 1 });
       gsap.set(clothGroupRef.current, { opacity: 1 });
-      gsap.set(namesGroupRef.current, { y: 0, scale: 1, rotation: 0, opacity: 1 });
+      gsap.set(namesGroupRef.current, { y: 0, scale: 1, opacity: 1 });
+      gsap.set([lineOneRef.current, wedsRef.current, lineTwoRef.current], {
+        rotationZ: 0,
+        rotationY: 0,
+        rotationX: 0,
+        scale: 1,
+      });
       return;
     }
 
     const ctx = gsap.context(() => {
       const flagState = { unfurl: 0.08, phase: 0, windAmp: 0.35 };
+      const initialDropPx = Math.max(460, Math.round(window.innerHeight * 0.64));
 
       // STAGE A — Preparation: elements start concealed behind foreground temple silhouette
       applyFlagFrame(flagState.unfurl, flagState.phase, flagState.windAmp);
-      gsap.set(poleWrapRef.current, { yPercent: 105 });
+      gsap.set(poleWrapRef.current, { yPercent: 112, opacity: 0 });
       gsap.set(clothGroupRef.current, { opacity: 0 });
       gsap.set(namesGroupRef.current, {
-        y: "62svh",
-        scale: 0.76,
-        rotation: -4,
+        y: initialDropPx,
+        scale: 0.72,
         opacity: 1,
+      });
+      gsap.set(lineOneRef.current, {
+        transformPerspective: 900,
+        rotationZ: 22,
+        rotationY: 28,
+        rotationX: -16,
+      });
+      gsap.set(wedsRef.current, {
+        transformPerspective: 900,
+        rotationZ: -10,
+        scale: 0.8,
+      });
+      gsap.set(lineTwoRef.current, {
+        transformPerspective: 900,
+        rotationZ: -22,
+        rotationY: -28,
+        rotationX: 16,
       });
 
       // Independent continuous gentle wind loop keeping pole attachment fixed
@@ -139,11 +168,17 @@ export function CinematicOpening() {
       const heroTL = gsap.timeline();
 
       // STAGE B — Flagpole emerges vertically from behind central shikhara (no pole scaling)
-      heroTL.to(
-        poleWrapRef.current,
-        { yPercent: 0, duration: 0.95, ease: "power2.out" },
-        0.15,
-      );
+      heroTL
+        .to(
+          poleWrapRef.current,
+          { opacity: 1, duration: 0.2, ease: "power1.out" },
+          0.35,
+        )
+        .to(
+          poleWrapRef.current,
+          { yPercent: 0, duration: 0.95, ease: "power2.out" },
+          0.25,
+        );
 
       // STAGE C — Saffron fabric appears folded at mast and unfurls rightward into wind
       heroTL
@@ -165,18 +200,50 @@ export function CinematicOpening() {
           0.86,
         );
 
-      // STAGE D — Wedding typography rises from behind foreground temple through masked reveal
-      heroTL.to(
-        namesGroupRef.current,
-        {
-          y: 0,
-          scale: 1,
-          rotation: 0,
-          duration: 1.85,
-          ease: "power3.out",
-        },
-        1.15,
-      );
+      // STAGE D — Wedding typography rises from behind temple while fixing its opposing tilt
+      heroTL
+        .to(
+          namesGroupRef.current,
+          {
+            y: 0,
+            scale: 1,
+            duration: 1.9,
+            ease: "power3.out",
+          },
+          1.15,
+        )
+        .to(
+          lineOneRef.current,
+          {
+            rotationZ: 0,
+            rotationY: 0,
+            rotationX: 0,
+            duration: 1.95,
+            ease: "power2.out",
+          },
+          1.15,
+        )
+        .to(
+          wedsRef.current,
+          {
+            rotationZ: 0,
+            scale: 1,
+            duration: 1.95,
+            ease: "power2.out",
+          },
+          1.17,
+        )
+        .to(
+          lineTwoRef.current,
+          {
+            rotationZ: 0,
+            rotationY: 0,
+            rotationX: 0,
+            duration: 2.05,
+            ease: "power2.out",
+          },
+          1.18,
+        );
     }, heroRef);
 
     return () => ctx.revert();
@@ -211,7 +278,7 @@ export function CinematicOpening() {
         {/* 5. Wedding typography reveal layer (z-15 behind z-20 temple; clipped inside wide mandapa body) */}
         <div
           style={{ clipPath: "inset(0 0 0 0)" }}
-          className="pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[20svh] sm:bottom-[28svh] sm:pb-[22svh] lg:bottom-[34svh] lg:pb-[31.5svh]"
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[20svh] sm:bottom-[28svh] sm:pb-[23svh] lg:bottom-[34svh] lg:pb-[30.5svh]"
         >
           <div
             ref={namesGroupRef}
@@ -219,16 +286,29 @@ export function CinematicOpening() {
           >
             <h1
               id="hero-couple-names"
-              className="flex flex-col items-center font-hero text-[clamp(3.15rem,7.4vw,5.4rem)] font-semibold leading-[0.86] tracking-[-0.015em] text-[#A36656]"
+              className="flex flex-col items-center font-hero text-[clamp(3.35rem,7.6vw,5.7rem)] font-semibold leading-[0.86] tracking-[-0.015em] text-[#A36656]"
             >
-              <span className="inline-block origin-center scale-x-[0.84]">
-                {couple.partnerOne.firstName}
+              <span
+                ref={lineOneRef}
+                className="hero-line-one-initial inline-block origin-center"
+              >
+                <span className="inline-block origin-center scale-x-[0.84]">
+                  {couple.partnerOne.firstName}
+                </span>
               </span>
-              <span className="my-0.5 font-script text-[0.44em] font-normal italic leading-none tracking-normal text-[#7A6960]">
+              <span
+                ref={wedsRef}
+                className="hero-weds-initial my-0.5 inline-block origin-center font-script text-[0.44em] font-normal italic leading-none tracking-normal text-[#7A6960]"
+              >
                 {hero.connectorWord}
               </span>
-              <span className="inline-block origin-center scale-x-[0.84]">
-                {couple.partnerTwo.firstName}
+              <span
+                ref={lineTwoRef}
+                className="hero-line-two-initial inline-block origin-center"
+              >
+                <span className="inline-block origin-center scale-x-[0.84]">
+                  {couple.partnerTwo.firstName}
+                </span>
               </span>
             </h1>
           </div>
@@ -321,6 +401,7 @@ export function CinematicOpening() {
               width={opening.shikharaSmall.width}
               height={opening.shikharaSmall.height}
               priority
+              decoding="sync"
               className="relative z-20 h-auto w-full"
             />
           </div>

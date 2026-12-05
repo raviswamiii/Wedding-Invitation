@@ -137,7 +137,8 @@ body::selection {
 
 /* Initial pre-hydration positions to eliminate SSR flash before GSAP mounts */
 .hero-pole-initial {
-  transform: translate3d(0, 105%, 0);
+  opacity: 0;
+  transform: translate3d(0, 112%, 0);
 }
 
 .hero-flag-initial {
@@ -145,7 +146,19 @@ body::selection {
 }
 
 .hero-names-initial {
-  transform: translate3d(0, 62svh, 0) scale(0.76) rotate(-4deg);
+  transform: translate3d(0, 64svh, 0) scale(0.72);
+}
+
+.hero-line-one-initial {
+  transform: perspective(900px) rotateZ(22deg) rotateY(28deg) rotateX(-16deg);
+}
+
+.hero-weds-initial {
+  transform: perspective(900px) rotateZ(-10deg) scale(0.8);
+}
+
+.hero-line-two-initial {
+  transform: perspective(900px) rotateZ(-22deg) rotateY(-28deg) rotateX(16deg);
 }
 
 .hero-bells-descend {
@@ -161,10 +174,14 @@ body::selection {
   }
 
   .hero-pole-initial,
-  .hero-names-initial {
+  .hero-names-initial,
+  .hero-line-one-initial,
+  .hero-weds-initial,
+  .hero-line-two-initial {
     transform: none;
   }
 
+  .hero-pole-initial,
   .hero-flag-initial {
     opacity: 1;
   }
