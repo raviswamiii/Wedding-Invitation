@@ -315,7 +315,7 @@ export function CinematicOpening() {
 
         {/* 6. Foreground Temple Architecture (z-20) + 3/4. Rising Flagpole & Saffron Flag (z-10 behind temple) */}
         <div className="temple-half-reveal pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center">
-          <div className="relative w-[190vw] shrink-0 sm:w-[min(148vw,132svh)] sm:max-w-none lg:w-[min(104vw,152svh)]">
+          <div className="relative w-full max-w-none shrink-0">
             {/* Rising flagpole & deformable saffron flag SVG anchored cleanly atop spire kalash */}
             <div
               aria-hidden="true"
