@@ -41,6 +41,28 @@ export default function InvitationContent() {
             objectPosition: "top center",
           }}
         />
+
+      </div>
+
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          width: "100%",
+          aspectRatio: "1672 / 941",
+          zIndex: 2,
+          pointerEvents: "none",
+        }}
+      >
+        <Image
+          src="/images/ornaments/rajput-palace-garden-gateway.png"
+          alt=""
+          fill
+          sizes="100vw"
+          style={{ objectFit: "contain", objectPosition: "bottom center" }}
+        />
       </div>
 
       {/* Wedding information — always above the artwork */}
