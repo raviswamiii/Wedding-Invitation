@@ -55,14 +55,14 @@ function EventBadge({ eventId }: { eventId: string }) {
   const src = eventBadgeImages[eventId] ?? "/images/events/vedic-fire-emblem.png";
 
   return (
-    <div className="h-[84px] w-[84px] sm:h-32 sm:w-32">
+    <div className="h-[104px] w-[104px] sm:h-[176px] sm:w-[176px]">
       <Image
         src={src}
         alt=""
         aria-hidden="true"
         width={512}
         height={512}
-        sizes="(min-width: 640px) 128px, 84px"
+        sizes="(min-width: 640px) 176px, 104px"
         className="h-full w-full object-contain"
       />
     </div>
@@ -78,9 +78,9 @@ export default function WeddingEvents() {
     <section
       id="wedding-events"
       aria-labelledby="wedding-events-heading"
-      className="invitation-reveal relative left-1/2 w-screen -translate-x-1/2 bg-transparent px-4 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-7"
+      className="invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8"
     >
-      <div className="mx-auto w-full max-w-[680px]">
+      <div className="mx-auto w-full max-w-[900px]">
         <div className="flex items-center justify-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c5954b]" />
           <LotusDivider />
@@ -102,22 +102,22 @@ export default function WeddingEvents() {
           ✦
         </div>
 
-        <ol className="relative mx-auto mt-3 grid w-full max-w-[500px] gap-y-3 before:absolute before:bottom-[52px] before:left-[59px] before:top-[52px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-2 sm:gap-y-2 sm:before:bottom-[74px] sm:before:left-[67px] sm:before:top-[74px]">
+        <ol className="relative mx-auto mt-5 grid w-full max-w-[800px] gap-y-5 before:absolute before:bottom-[65px] before:left-[59px] before:top-[65px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-4 sm:gap-y-6 sm:before:bottom-[100px] sm:before:left-[91px] sm:before:top-[100px]">
           {events.map((event) => {
             const eventNameSize =
               event.name.length > 14
-                ? "text-[26px] sm:text-[39px]"
-                : "text-[30px] sm:text-[48px]";
+                ? "text-[28px] sm:text-[48px]"
+                : "text-[32px] sm:text-[58px]";
 
             return (
               <li
-                className="relative z-10 grid min-h-[104px] grid-cols-[120px_minmax(0,1fr)] items-center gap-3 sm:min-h-[148px] sm:grid-cols-[136px_minmax(0,1fr)] sm:gap-[52px]"
+                className="relative z-10 grid min-h-[130px] grid-cols-[120px_minmax(0,1fr)] items-center gap-6 sm:min-h-[200px] sm:grid-cols-[184px_minmax(0,1fr)] sm:gap-20"
                 key={event.id}
               >
                 <div className="relative flex items-center justify-center">
                   <EventBadge eventId={event.id} />
                   <span
-                    className="absolute left-[calc(50%+40px)] top-1/2 h-px w-6 -translate-y-1/2 bg-[#c99a52] after:absolute after:right-0 after:top-1/2 after:h-1.5 after:w-1.5 after:-translate-y-1/2 after:rounded-full after:bg-[#b98132] after:content-[''] sm:left-[calc(50%+62px)] sm:w-7"
+                    className="absolute left-[calc(50%+54px)] top-1/2 h-px w-6 -translate-y-1/2 bg-[#c99a52] after:absolute after:right-0 after:top-1/2 after:h-1.5 after:w-1.5 after:-translate-y-1/2 after:rounded-full after:bg-[#b98132] after:content-[''] sm:left-[calc(50%+86px)] sm:w-10"
                     style={{ position: "absolute" }}
                   />
                 </div>
@@ -126,7 +126,7 @@ export default function WeddingEvents() {
                   <h3 className={`font-display font-medium leading-none text-[#793719] ${eventNameSize}`}>
                     {event.name}
                   </h3>
-                  <p className="mt-2 font-body text-[13px] leading-tight text-[#793719] sm:mt-2.5 sm:text-[18px]">
+                  <p className="mt-3 font-body text-[14px] leading-snug text-[#793719] sm:mt-4 sm:text-[22px]">
                     {formatEventDate(event.start)}
                     <span className="mx-1.5 text-[#9b6c32] sm:mx-2">|</span>
                     <span className="uppercase">{formatEventTime(event.start)}</span>
