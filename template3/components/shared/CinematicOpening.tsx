@@ -280,8 +280,8 @@ export function CinematicOpening() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
         </div>
 
-        {/* 2. Transparent mountain artwork replaces the old lower horizon. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[72%] overflow-hidden">
+        {/* 2. Extend the transparent mountain landscape behind the temple. */}
+        <div className="pointer-events-none absolute inset-x-0 top-[28%] bottom-[-100%] z-10 overflow-hidden">
           <Image
             src="/images/opening/mountains.avif"
             alt=""
