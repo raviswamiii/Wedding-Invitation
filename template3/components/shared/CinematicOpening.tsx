@@ -261,7 +261,7 @@ export function CinematicOpening() {
         aria-labelledby="hero-couple-names"
         className="opening-stage z-20 overflow-x-clip"
       >
-        {/* 1. Background sky and misty mountains bounded cleanly to Section 1 */}
+        {/* 1. Keep the original sky and fade out its mountain layer. */}
         <div className="opening-sky-wash pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <Image
             src={opening.mistyMountains.src}
@@ -270,8 +270,26 @@ export function CinematicOpening() {
             priority
             sizes="100vw"
             className="opening-cloud-drift object-cover object-center opacity-95"
+            style={{
+              maskImage:
+                "linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%)",
+            }}
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
+        </div>
+
+        {/* 2. Transparent mountain artwork replaces the old lower horizon. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[72%] overflow-hidden">
+          <Image
+            src="/images/opening/mountains.avif"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-top"
+          />
         </div>
 
         {/* 5. Wedding typography reveal layer (z-15 behind z-20 temple; clipped inside wide mandapa body) */}

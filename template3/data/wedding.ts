@@ -92,7 +92,7 @@ export const wedding: WeddingData = {
     opening: {
       mistyMountains: {
         src: "/images/opening/misty-mountains.webp",
-        alt: "Misty ivory mountain horizon beneath a pale cream sky",
+        alt: "Soft ivory watercolor sky",
         width: 1376,
         height: 768,
       },
