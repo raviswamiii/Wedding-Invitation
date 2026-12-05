@@ -97,7 +97,7 @@ export const wedding: WeddingData = {
         height: 768,
       },
       shikharaSmall: {
-        src: "/images/opening/Ornate Sandstone Hindu Temple Cutout.png",
+        src: "/images/opening/template3-wedding-invitation.webp",
         alt: "Ornate carved sandstone temple shikhara and pillared mandapas",
         width: 1672,
         height: 941,

@@ -87,7 +87,7 @@ body::selection {
 }
 
 .temple-half-reveal {
-  transform: translateY(40%);
+  transform: translateY(92%);
 }
 
 @keyframes cloud-drift {

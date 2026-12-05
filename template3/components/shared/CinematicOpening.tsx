@@ -317,7 +317,7 @@ export function CinematicOpening() {
 
         {/* 6. Foreground Temple Architecture (z-20) + 3/4. Rising Flagpole & Saffron Flag (z-10 behind temple) */}
         <div className="temple-half-reveal pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center">
-          <div className="relative w-[190vw] max-w-[880px] shrink-0 sm:w-[min(148vw,132svh)] sm:max-w-none lg:w-[min(104vw,152svh)]">
+          <div className="relative w-[190vw] shrink-0 sm:w-[min(148vw,132svh)] sm:max-w-none lg:w-[min(104vw,152svh)]">
             {/* Rising flagpole & deformable saffron flag SVG anchored cleanly atop spire kalash */}
             <div
               aria-hidden="true"
@@ -421,6 +421,15 @@ export function CinematicOpening() {
         aria-label="Wedding Invitation"
         className="paper-grain relative z-10 overflow-x-clip bg-paper px-4 pt-[calc(min(42.77vw,198px)+36px)] pb-14 sm:pt-[calc(min(33.32vw,29.72svh)+48px)] sm:pb-20 lg:pt-[calc(min(23.41vw,34.22svh)+56px)]"
       >
+        <Image
+          src="/images/opening/golden-garden-ceremony-pathway.png"
+          alt="Golden garden pathway lined with flowers and leading to ceremony steps"
+          width={1672}
+          height={941}
+          sizes="(max-width: 1440px) 100vw, 1440px"
+          className="relative left-1/2 -mt-[36px] mb-8 h-auto w-screen max-w-none -translate-x-1/2 sm:-mt-[48px] lg:-mt-[56px]"
+        />
+
         <div className="scalloped-arch-card mx-auto w-full max-w-xl text-center">
           <div className="scalloped-arch-card__double-border" aria-hidden="true" />
           <div className="relative z-10">
