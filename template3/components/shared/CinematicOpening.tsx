@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Image from "next/image";
+import { HangingBells } from "@/components/shared/HangingBells";
 import { wedding } from "@/data/wedding";
 import { formatLongDate, formatTime } from "@/utils/date";
 
@@ -407,79 +408,10 @@ export function CinematicOpening() {
           </div>
         </div>
 
-        {/* 7. Foreground Corner Floral Decorations & Descending Brass Bells bounded to Section 1 */}
+        {/* 7. Traditional Antique-Brass Hanging Bells in Both Upper Hero Corners */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
-          {/* Upper-Left Floral Arrangement */}
-          <div className="absolute -top-2 -left-4 w-[42vw] max-w-[340px] sm:w-[30vw]">
-            <Image
-              src={opening.floralCorner.src}
-              alt=""
-              width={opening.floralCorner.width}
-              height={opening.floralCorner.height}
-              priority
-              className="h-auto w-full -scale-x-100"
-            />
-          </div>
-
-          {/* Upper-Right Floral Arrangement */}
-          <div className="absolute -top-2 -right-4 w-[42vw] max-w-[340px] sm:w-[30vw]">
-            <Image
-              src={opening.floralCorner.src}
-              alt=""
-              width={opening.floralCorner.width}
-              height={opening.floralCorner.height}
-              priority
-              className="h-auto w-full"
-            />
-          </div>
-
-          {/* Hanging Brass Bells (Left Edge) */}
-          <div className="hero-bells-descend absolute top-0 left-[2%] sm:left-[4%]">
-            <div className="bell-swing-a w-[34px] sm:w-[44px]">
-              <Image
-                src={opening.brassBell.src}
-                alt=""
-                width={opening.brassBell.width}
-                height={opening.brassBell.height}
-                priority
-                className="h-auto w-full"
-              />
-            </div>
-            <div className="bell-swing-b absolute top-0 left-[44px] hidden w-[28px] sm:block sm:left-[62px] sm:w-[34px]">
-              <Image
-                src={opening.brassBell.src}
-                alt=""
-                width={opening.brassBell.width}
-                height={opening.brassBell.height}
-                priority
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
-
-          {/* Hanging Brass Bells (Right Edge) */}
-          <div className="hero-bells-descend absolute top-0 right-[2%] sm:right-[4%]">
-            <div className="bell-swing-b w-[34px] sm:w-[44px]">
-              <Image
-                src={opening.brassBell.src}
-                alt=""
-                width={opening.brassBell.width}
-                height={opening.brassBell.height}
-                priority
-                className="h-auto w-full"
-              />
-            </div>
-            <div className="bell-swing-a absolute top-0 right-[44px] hidden w-[28px] sm:block sm:right-[62px] sm:w-[34px]">
-              <Image
-                src={opening.brassBell.src}
-                alt=""
-                width={opening.brassBell.width}
-                height={opening.brassBell.height}
-                priority
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
+          <HangingBells side="left" bellImage={opening.brassBell} />
+          <HangingBells side="right" bellImage={opening.brassBell} />
         </div>
       </section>
 

@@ -104,35 +104,49 @@ body::selection {
   animation: cloud-drift 28s ease-in-out infinite;
 }
 
-@keyframes bell-swing {
+@keyframes bell-sway-a {
   0%,
   100% {
-    transform: rotate(-1.6deg);
+    transform: rotate(-1.5deg);
   }
   50% {
-    transform: rotate(1.6deg);
+    transform: rotate(1.7deg);
   }
 }
 
-.bell-swing-a {
-  transform-origin: top center;
-  animation: bell-swing 4.6s ease-in-out infinite;
-}
-
-.bell-swing-b {
-  transform-origin: top center;
-  animation: bell-swing 5.2s ease-in-out infinite reverse;
-}
-
-@keyframes hero-bells-descend {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -34%, 0);
-  }
+@keyframes bell-sway-b {
+  0%,
   100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: rotate(1.9deg);
   }
+  50% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+@keyframes bell-sway-c {
+  0%,
+  100% {
+    transform: rotate(-1.1deg);
+  }
+  50% {
+    transform: rotate(1.3deg);
+  }
+}
+
+.bell-sway-1 {
+  transform-origin: top center;
+  animation: bell-sway-a 5.4s ease-in-out var(--bell-delay, 0s) infinite;
+}
+
+.bell-sway-2 {
+  transform-origin: top center;
+  animation: bell-sway-b 6.3s ease-in-out var(--bell-delay, 0s) infinite;
+}
+
+.bell-sway-3 {
+  transform-origin: top center;
+  animation: bell-sway-c 4.8s ease-in-out var(--bell-delay, 0s) infinite;
 }
 
 /* Initial pre-hydration positions to eliminate SSR flash before GSAP mounts */
@@ -161,15 +175,11 @@ body::selection {
   transform: perspective(900px) rotateZ(-22deg) rotateY(-28deg) rotateX(16deg);
 }
 
-.hero-bells-descend {
-  animation: hero-bells-descend 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .opening-cloud-drift,
-  .bell-swing-a,
-  .bell-swing-b,
-  .hero-bells-descend {
+  .bell-sway-1,
+  .bell-sway-2,
+  .bell-sway-3 {
     animation: none;
   }
 
