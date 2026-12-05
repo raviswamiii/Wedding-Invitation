@@ -257,27 +257,52 @@ export function CinematicOpening() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+
     const travelDistance = Math.max(window.innerHeight, 800);
-    const mountainMotion = { yPercent: 50 };
+
+    const mountainMotion = {
+      yPercent: reducedMotion ? 0 : 50,
+    };
+
     const applyMountainPosition = () => {
       mountainLayer.style.transform = `translate3d(0, ${mountainMotion.yPercent}%, 0)`;
     };
+
+    // Set the starting position before animating.
+    applyMountainPosition();
+
+    if (reducedMotion) {
+      mountainMotion.yPercent = 0;
+      applyMountainPosition();
+    } else {
+      // Entrance: mountain slides upward from 50% to its original 10% position.
+      gsap.to(mountainMotion, {
+        yPercent: 10,
+        duration: 1.8,
+        delay: 0.15,
+        ease: "power3.out",
+        onUpdate: applyMountainPosition,
+      });
+    }
+
     const easeMountainTo = gsap.quickTo(mountainMotion, "yPercent", {
-      duration: 3,
+      duration: 0.5,
       ease: "power2.out",
       onUpdate: applyMountainPosition,
     });
 
     const updateMountainFromPageScroll = () => {
-      const progress = Math.min(1, Math.max(0, window.scrollY / travelDistance));
-      easeMountainTo(reducedMotion ? 0 : 50 * (1 - progress));
+      const progress = Math.min(
+        1,
+        Math.max(0, window.scrollY / travelDistance),
+      );
+
+      easeMountainTo(reducedMotion ? 0 : 10 * (1 - progress));
     };
 
-    mountainLayer.style.transform = `translate3d(0, ${reducedMotion ? 0 : 50}%, 0)`;
     window.addEventListener("scroll", updateMountainFromPageScroll, {
       passive: true,
     });
-    updateMountainFromPageScroll();
 
     return () => {
       window.removeEventListener("scroll", updateMountainFromPageScroll);
@@ -319,7 +344,7 @@ export function CinematicOpening() {
         {/* 2. Extend the transparent mountain landscape behind the temple. */}
         <div
           ref={mountainLayerRef}
-          className="pointer-events-none absolute inset-x-0 top-[-170%] bottom-[-100%] z-10 overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-[28%] bottom-[-100%] z-10 overflow-hidden"
           style={{ transform: "translate3d(0, 50%, 0)" }}
         >
           <Image
@@ -387,24 +412,55 @@ export function CinematicOpening() {
                   className="h-auto w-full overflow-visible drop-shadow-[0_3px_6px_rgba(89,67,56,0.22)]"
                 >
                   <defs>
-                    <linearGradient id="dhwajaCloth" x1="18" y1="18" x2="132" y2="74" gradientUnits="userSpaceOnUse">
+                    <linearGradient
+                      id="dhwajaCloth"
+                      x1="18"
+                      y1="18"
+                      x2="132"
+                      y2="74"
+                      gradientUnits="userSpaceOnUse"
+                    >
                       <stop offset="0%" stopColor="#EB5B1E" />
                       <stop offset="48%" stopColor="#D84110" />
                       <stop offset="100%" stopColor="#BE2F08" />
                     </linearGradient>
-                    <linearGradient id="brassMast" x1="15" y1="4" x2="20" y2="175" gradientUnits="userSpaceOnUse">
+                    <linearGradient
+                      id="brassMast"
+                      x1="15"
+                      y1="4"
+                      x2="20"
+                      y2="175"
+                      gradientUnits="userSpaceOnUse"
+                    >
                       <stop offset="0%" stopColor="#E4BE74" />
                       <stop offset="50%" stopColor="#C39447" />
                       <stop offset="100%" stopColor="#9A6D2A" />
                     </linearGradient>
                     <clipPath id="dhwajaClothClip">
-                      <path ref={clothClipPathRef} d={INITIAL_FOLDED_PATHS.mainPath} />
+                      <path
+                        ref={clothClipPathRef}
+                        d={INITIAL_FOLDED_PATHS.mainPath}
+                      />
                     </clipPath>
                   </defs>
 
                   {/* Mast + kalash sphere + attached saffron fabric */}
-                  <rect x="15.4" y="13" width="3.4" height="162" rx="1.7" fill="url(#brassMast)" />
-                  <circle cx="17.1" cy="9.5" r="4.6" fill="#D4A656" stroke="#9A6D2A" strokeWidth="1" />
+                  <rect
+                    x="15.4"
+                    y="13"
+                    width="3.4"
+                    height="162"
+                    rx="1.7"
+                    fill="url(#brassMast)"
+                  />
+                  <circle
+                    cx="17.1"
+                    cy="9.5"
+                    r="4.6"
+                    fill="#D4A656"
+                    stroke="#9A6D2A"
+                    strokeWidth="1"
+                  />
 
                   <g ref={clothGroupRef} className="hero-flag-initial">
                     <path
@@ -465,12 +521,14 @@ export function CinematicOpening() {
         </div>
 
         {/* 7. Traditional Antique-Brass Hanging Bells in Both Upper Hero Corners */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
+        >
           <HangingBells side="left" bellImage={opening.brassBell} />
           <HangingBells side="right" bellImage={opening.brassBell} />
         </div>
       </section>
-
     </>
   );
 }
