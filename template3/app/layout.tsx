@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { wedding } from "@/data/wedding";
-import { bodyFont, capsFont, displayFont, heroFont, scriptFont } from "@/lib/fonts";
+import {
+  bodyFont,
+  capsFont,
+  displayFont,
+  heroFont,
+  heroScriptFont,
+  scriptFont,
+} from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={wedding.site.language}
-      className={`${heroFont.variable} ${displayFont.variable} ${bodyFont.variable} ${capsFont.variable} ${scriptFont.variable} h-full antialiased`}
+      className={`${heroFont.variable} ${heroScriptFont.variable} ${displayFont.variable} ${bodyFont.variable} ${capsFont.variable} ${scriptFont.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

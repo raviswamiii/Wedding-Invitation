@@ -1,4 +1,5 @@
 import {
+  Ballet,
   Bodoni_Moda,
   Cormorant_Garamond,
   EB_Garamond,
@@ -8,9 +9,17 @@ import {
 
 /** High-contrast Didone display serif for the hero couple names lockup. */
 export const heroFont = Bodoni_Moda({
-  weight: ["500", "600"],
+  weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--nf-hero",
+  display: "swap",
+});
+
+/** Flowing calligraphy reserved for the hero's connecting word. */
+export const heroScriptFont = Ballet({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--nf-hero-script",
   display: "swap",
 });
 

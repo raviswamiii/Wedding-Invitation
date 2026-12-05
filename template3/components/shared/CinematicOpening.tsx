@@ -285,19 +285,19 @@ export function CinematicOpening() {
           >
             <h1
               id="hero-couple-names"
-              className="flex flex-col items-center font-hero text-[clamp(3.65rem,8.4vw,6.3rem)] font-medium leading-[0.86] tracking-[-0.015em] text-[#A36656]"
+              className="flex flex-col items-center font-hero text-[clamp(3.65rem,8.4vw,6.3rem)] font-normal leading-[0.86] tracking-[-0.015em] text-[#A36656]"
             >
               <span
                 ref={lineOneRef}
                 className="hero-line-one-initial inline-block origin-center"
               >
-                <span className="inline-block origin-center scale-x-[0.84]">
+                <span className="inline-block origin-center">
                   {couple.partnerOne.firstName}
                 </span>
               </span>
               <span
                 ref={wedsRef}
-                className="hero-weds-initial my-[0.08em] inline-block origin-center font-script text-[0.62em] font-normal leading-none tracking-normal text-[#7A6960]"
+                className="hero-weds-initial my-[0.08em] inline-block origin-center font-hero-script text-[0.62em] font-normal leading-none tracking-normal text-[#A36656]"
               >
                 {hero.connectorWord}
               </span>
@@ -305,7 +305,7 @@ export function CinematicOpening() {
                 ref={lineTwoRef}
                 className="hero-line-two-initial inline-block origin-center"
               >
-                <span className="inline-block origin-center scale-x-[0.84]">
+                <span className="inline-block origin-center">
                   {couple.partnerTwo.firstName}
                 </span>
               </span>

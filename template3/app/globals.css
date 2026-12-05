@@ -15,6 +15,7 @@
   --color-bridal: #A63F36;
 
   --font-hero: var(--nf-hero), "Bodoni Moda", Georgia, serif;
+  --font-hero-script: var(--nf-hero-script), "Ballet", cursive;
   --font-display: var(--nf-display), "Cormorant Garamond", Georgia, serif;
   --font-body: var(--nf-body), "EB Garamond", Georgia, serif;
   --font-caps: var(--nf-caps), "Manrope", system-ui, sans-serif;
