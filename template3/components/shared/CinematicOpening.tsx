@@ -64,6 +64,7 @@ const REDUCED_FULL_PATHS = computeDhwajaPaths(1, 0, 0);
  */
 export function CinematicOpening() {
   const heroRef = useRef<HTMLElement>(null);
+  const mountainLayerRef = useRef<HTMLDivElement>(null);
   const poleWrapRef = useRef<HTMLDivElement>(null);
   const clothGroupRef = useRef<SVGGElement>(null);
   const clothPathRef = useRef<SVGPathElement>(null);
@@ -249,6 +250,41 @@ export function CinematicOpening() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const mountainLayer = mountainLayerRef.current;
+    if (!mountainLayer) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const travelDistance = Math.max(window.innerHeight * 0.68, 520);
+    const mountainMotion = { yPercent: 50 };
+    const applyMountainPosition = () => {
+      mountainLayer.style.transform = `translate3d(0, ${mountainMotion.yPercent}%, 0)`;
+    };
+    const easeMountainTo = gsap.quickTo(mountainMotion, "yPercent", {
+      duration: 0.55,
+      ease: "power2.out",
+      onUpdate: applyMountainPosition,
+    });
+
+    const updateMountainFromPageScroll = () => {
+      const progress = Math.min(1, Math.max(0, window.scrollY / travelDistance));
+      easeMountainTo(reducedMotion ? 0 : 50 * (1 - progress));
+    };
+
+    mountainLayer.style.transform = `translate3d(0, ${reducedMotion ? 0 : 50}%, 0)`;
+    window.addEventListener("scroll", updateMountainFromPageScroll, {
+      passive: true,
+    });
+    updateMountainFromPageScroll();
+
+    return () => {
+      window.removeEventListener("scroll", updateMountainFromPageScroll);
+      gsap.killTweensOf(mountainMotion);
+    };
+  }, []);
+
   const { couple, hero, images } = wedding;
   const { opening } = images;
 
@@ -281,7 +317,11 @@ export function CinematicOpening() {
         </div>
 
         {/* 2. Extend the transparent mountain landscape behind the temple. */}
-        <div className="pointer-events-none absolute inset-x-0 top-[28%] bottom-[-100%] z-10 overflow-hidden">
+        <div
+          ref={mountainLayerRef}
+          className="pointer-events-none absolute inset-x-0 top-[28%] bottom-[-100%] z-10 overflow-hidden"
+          style={{ transform: "translate3d(0, 50%, 0)" }}
+        >
           <Image
             src="/images/opening/mountains.avif"
             alt=""
