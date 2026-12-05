@@ -394,12 +394,7 @@ body::selection {
   isolation: isolate;
   overflow: hidden;
   padding: 1rem clamp(0.65rem, 3vw, 1.5rem) 1.625rem;
-  background-color: #fff1e3;
-  background-image:
-    radial-gradient(ellipse at 0 0, rgb(222 177 103 / 0.14), transparent 38%),
-    radial-gradient(ellipse at 100% 100%, rgb(222 177 103 / 0.12), transparent 42%),
-    url("/images/ornaments/paper-texture.webp");
-  background-size: 100% 100%, 100% 100%, 420px 420px;
+  background: transparent;
   color: #793d20;
 }
 
