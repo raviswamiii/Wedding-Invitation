@@ -111,7 +111,7 @@ export default function WeddingEvents() {
 
             return (
               <li
-                className="relative z-10 grid min-h-[130px] grid-cols-[120px_minmax(0,1fr)] items-center gap-6 sm:min-h-[200px] sm:grid-cols-[184px_minmax(0,1fr)] sm:gap-20"
+                className="relative z-10 grid min-h-[130px] grid-cols-[120px_minmax(0,1fr)] items-center gap-8 sm:min-h-[200px] sm:grid-cols-[184px_minmax(0,1fr)] sm:gap-32"
                 key={event.id}
               >
                 <div className="relative flex items-center justify-center">
