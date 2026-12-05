@@ -9,9 +9,9 @@ export function SmoothScroll() {
   useEffect(() => {
     const lenis = new Lenis({
       autoRaf: false,
-      lerp: 0.055,
+      lerp: 0.025,
       smoothWheel: true,
-      wheelMultiplier: 4,
+      wheelMultiplier: 1.8,
       touchMultiplier: 1,
       syncTouch: false,
       anchors: true,
