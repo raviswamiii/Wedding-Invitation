@@ -65,6 +65,7 @@ const REDUCED_FULL_PATHS = computeDhwajaPaths(1, 0, 0);
 export function CinematicOpening() {
   const heroRef = useRef<HTMLElement>(null);
   const mountainLayerRef = useRef<HTMLDivElement>(null);
+  const bellsRef = useRef<HTMLDivElement>(null);
   const poleWrapRef = useRef<HTMLDivElement>(null);
   const clothGroupRef = useRef<SVGGElement>(null);
   const clothPathRef = useRef<SVGPathElement>(null);
@@ -86,6 +87,7 @@ export function CinematicOpening() {
         phase,
         windAmp,
       );
+
       clothPathRef.current?.setAttribute("d", mainPath);
       clothClipPathRef.current?.setAttribute("d", mainPath);
       clothHighlightRef.current?.setAttribute("d", highlightPath);
@@ -95,6 +97,7 @@ export function CinematicOpening() {
         const sy = (0.85 + 0.15 * u).toFixed(3);
         const skewY = (wy2 * 0.85).toFixed(2);
         const ty = (sag * 0.38 + wy2 * 0.45).toFixed(2);
+
         flagTextRef.current.setAttribute(
           "transform",
           `translate(18, ${(46 + Number(ty)).toFixed(2)}) skewY(${skewY}) scale(${sx}, ${sy}) translate(-18, -46)`,
@@ -102,7 +105,10 @@ export function CinematicOpening() {
       }
     };
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     poleWrapRef.current?.classList.remove("hero-pole-initial");
     clothGroupRef.current?.classList.remove("hero-flag-initial");
     namesGroupRef.current?.classList.remove("hero-names-initial");
@@ -112,42 +118,66 @@ export function CinematicOpening() {
 
     if (reduced) {
       applyFlagFrame(1, 0, 0);
+
       gsap.set(poleWrapRef.current, { yPercent: 0, opacity: 1 });
       gsap.set(clothGroupRef.current, { opacity: 1 });
       gsap.set(namesGroupRef.current, { y: 0, scale: 1, opacity: 1 });
+
+      // BELLS: Show immediately when reduced motion is enabled.
+      gsap.set(bellsRef.current, {
+        yPercent: 0,
+        opacity: 1,
+      });
+
       gsap.set([lineOneRef.current, wedsRef.current, lineTwoRef.current], {
         rotationZ: 0,
         rotationY: 0,
         rotationX: 0,
         scale: 1,
       });
+
       return;
     }
 
     const ctx = gsap.context(() => {
       const flagState = { unfurl: 0.08, phase: 0, windAmp: 0.35 };
-      const initialDropPx = Math.max(460, Math.round(window.innerHeight * 0.64));
 
-      // STAGE A — Preparation: elements start concealed behind foreground temple silhouette
+      const initialDropPx = Math.max(
+        460,
+        Math.round(window.innerHeight * 0.64),
+      );
+
+      // STAGE A — Preparation
       applyFlagFrame(flagState.unfurl, flagState.phase, flagState.windAmp);
+
       gsap.set(poleWrapRef.current, { yPercent: 112, opacity: 0 });
       gsap.set(clothGroupRef.current, { opacity: 0 });
+
+      // BELLS: Start above the hero and remain invisible.
+      gsap.set(bellsRef.current, {
+        yPercent: -100,
+        opacity: 0,
+      });
+
       gsap.set(namesGroupRef.current, {
         y: initialDropPx,
         scale: 0.72,
         opacity: 1,
       });
+
       gsap.set(lineOneRef.current, {
         transformPerspective: 900,
         rotationZ: 22,
         rotationY: 28,
         rotationX: -16,
       });
+
       gsap.set(wedsRef.current, {
         transformPerspective: 900,
         rotationZ: -10,
         scale: 0.8,
       });
+
       gsap.set(lineTwoRef.current, {
         transformPerspective: 900,
         rotationZ: -22,
@@ -155,7 +185,7 @@ export function CinematicOpening() {
         rotationX: 16,
       });
 
-      // Independent continuous gentle wind loop keeping pole attachment fixed
+      // Independent continuous gentle wind loop keeping pole attachment fixed.
       gsap.to(flagState, {
         phase: Math.PI * 2,
         duration: 3.4,
@@ -165,10 +195,10 @@ export function CinematicOpening() {
           applyFlagFrame(flagState.unfurl, flagState.phase, flagState.windAmp),
       });
 
-      // Dedicated coordinated hero entrance timeline
+      // Dedicated coordinated hero entrance timeline.
       const heroTL = gsap.timeline();
 
-      // STAGE B — Flagpole emerges vertically from behind central shikhara (no pole scaling)
+      // STAGE B — Flagpole emerges vertically from behind central shikhara.
       heroTL
         .to(
           poleWrapRef.current,
@@ -181,7 +211,7 @@ export function CinematicOpening() {
           0.25,
         );
 
-      // STAGE C — Saffron fabric appears folded at mast and unfurls rightward into wind
+      // STAGE C — Saffron fabric appears folded at mast and unfurls rightward.
       heroTL
         .to(
           clothGroupRef.current,
@@ -196,12 +226,16 @@ export function CinematicOpening() {
             duration: 0.9,
             ease: "power2.out",
             onUpdate: () =>
-              applyFlagFrame(flagState.unfurl, flagState.phase, flagState.windAmp),
+              applyFlagFrame(
+                flagState.unfurl,
+                flagState.phase,
+                flagState.windAmp,
+              ),
           },
           0.86,
         );
 
-      // STAGE D — Wedding typography rises from behind temple while fixing its opposing tilt
+      // STAGE D — Wedding typography rises from behind temple.
       heroTL
         .to(
           namesGroupRef.current,
@@ -245,6 +279,18 @@ export function CinematicOpening() {
           },
           1.18,
         );
+
+      // STAGE E — Bells descend after the mountain, flag and names.
+      heroTL.to(
+        bellsRef.current,
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.5,
+          ease: "power3.out",
+        },
+        2.3,
+      );
     }, heroRef);
 
     return () => ctx.revert();
@@ -357,7 +403,7 @@ export function CinematicOpening() {
           />
         </div>
 
-        {/* 5. Wedding typography reveal layer (z-15 behind z-20 temple; clipped inside wide mandapa body) */}
+        {/* 5. Wedding typography reveal layer. */}
         <div
           style={{ clipPath: "inset(0 0 0 0)" }}
           className="pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[24svh] sm:bottom-[28svh] sm:pb-[27svh] lg:bottom-[34svh] lg:pb-[34.5svh]"
@@ -378,12 +424,14 @@ export function CinematicOpening() {
                   {couple.partnerOne.firstName}
                 </span>
               </span>
+
               <span
                 ref={wedsRef}
                 className="hero-weds-initial my-[0.08em] inline-block origin-center font-hero-script text-[0.62em] font-normal leading-none tracking-normal text-[#A36656]"
               >
                 {hero.connectorWord}
               </span>
+
               <span
                 ref={lineTwoRef}
                 className="hero-line-two-initial inline-block origin-center"
@@ -396,10 +444,10 @@ export function CinematicOpening() {
           </div>
         </div>
 
-        {/* 6. Foreground Temple Architecture (z-20) + 3/4. Rising Flagpole & Saffron Flag (z-10 behind temple) */}
+        {/* 6. Foreground Temple Architecture + Rising Flagpole & Saffron Flag. */}
         <div className="temple-half-reveal pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center">
           <div className="relative w-full max-w-none shrink-0">
-            {/* Rising flagpole & deformable saffron flag SVG anchored cleanly atop spire kalash */}
+            {/* Rising flagpole & deformable saffron flag SVG. */}
             <div
               aria-hidden="true"
               className="absolute top-0 left-[50.06%] z-10 w-[7%] -translate-x-[11.4%] -translate-y-[60%]"
@@ -424,6 +472,7 @@ export function CinematicOpening() {
                       <stop offset="48%" stopColor="#D84110" />
                       <stop offset="100%" stopColor="#BE2F08" />
                     </linearGradient>
+
                     <linearGradient
                       id="brassMast"
                       x1="15"
@@ -436,6 +485,7 @@ export function CinematicOpening() {
                       <stop offset="50%" stopColor="#C39447" />
                       <stop offset="100%" stopColor="#9A6D2A" />
                     </linearGradient>
+
                     <clipPath id="dhwajaClothClip">
                       <path
                         ref={clothClipPathRef}
@@ -444,7 +494,7 @@ export function CinematicOpening() {
                     </clipPath>
                   </defs>
 
-                  {/* Mast + kalash sphere + attached saffron fabric */}
+                  {/* Mast + kalash sphere + attached saffron fabric. */}
                   <rect
                     x="15.4"
                     y="13"
@@ -453,6 +503,7 @@ export function CinematicOpening() {
                     rx="1.7"
                     fill="url(#brassMast)"
                   />
+
                   <circle
                     cx="17.1"
                     cy="9.5"
@@ -471,12 +522,14 @@ export function CinematicOpening() {
                       strokeWidth="1.6"
                       strokeLinejoin="round"
                     />
+
                     <path
                       ref={clothHighlightRef}
                       d={REDUCED_FULL_PATHS.highlightPath}
                       fill="#FF8C4A"
                       fillOpacity="0.22"
                     />
+
                     <g clipPath="url(#dhwajaClothClip)">
                       <g ref={flagTextRef}>
                         <text
@@ -490,6 +543,7 @@ export function CinematicOpening() {
                         >
                           जय श्री
                         </text>
+
                         <text
                           x="65"
                           y="61"
@@ -520,8 +574,9 @@ export function CinematicOpening() {
           </div>
         </div>
 
-        {/* 7. Traditional Antique-Brass Hanging Bells in Both Upper Hero Corners */}
+        {/* 7. Traditional Antique-Brass Hanging Bells in Both Upper Hero Corners. */}
         <div
+          ref={bellsRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
         >
