@@ -1,12 +1,5 @@
 import { preload } from "react-dom";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { BrideAndGroom } from "@/components/shared/BrideAndGroom";
-import { CelebrationTimeline } from "@/components/shared/CelebrationTimeline";
 import { CinematicOpening } from "@/components/shared/CinematicOpening";
-import { ClosingLotusPond } from "@/components/shared/ClosingLotusPond";
-import { CountdownSection } from "@/components/shared/CountdownSection";
-import { CourtyardInvitation } from "@/components/shared/CourtyardInvitation";
-import { VenueAndDetails } from "@/components/shared/VenueAndDetails";
 import { wedding } from "@/data/wedding";
 
 /** Preload active hero sky, ornate temple & hanging brass bells. */
@@ -22,17 +15,8 @@ export default function Home() {
   }
 
   return (
-    <>
-      <ScrollProgress />
-      <main id="main">
-        <CinematicOpening />
-        <CourtyardInvitation />
-        <CelebrationTimeline />
-        <BrideAndGroom />
-        <VenueAndDetails />
-        <CountdownSection />
-        <ClosingLotusPond />
-      </main>
-    </>
+    <main id="main">
+      <CinematicOpening />
+    </main>
   );
 }

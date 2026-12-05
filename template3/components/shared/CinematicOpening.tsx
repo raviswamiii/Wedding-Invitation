@@ -5,7 +5,6 @@ import gsap from "gsap";
 import Image from "next/image";
 import { HangingBells } from "@/components/shared/HangingBells";
 import { wedding } from "@/data/wedding";
-import { formatLongDate, formatTime } from "@/utils/date";
 
 /** Builds deformed swallow-tail dhwaja SVG geometry cleanly anchored at pole (x=18). */
 function computeDhwajaPaths(unfurl: number, phase: number, windAmp: number) {
@@ -250,8 +249,7 @@ export function CinematicOpening() {
     return () => ctx.revert();
   }, []);
 
-  const { couple, hero, images, invitation, location, site, venueSection, weddingDate } =
-    wedding;
+  const { couple, hero, images } = wedding;
   const { opening } = images;
 
   return (
@@ -415,79 +413,6 @@ export function CinematicOpening() {
         </div>
       </section>
 
-      {/* SECTION 2: Remaining Lower 40% of Temple + Scalloped Ivory Ganesha Invitation Card */}
-      <section
-        id="invitation-card"
-        aria-label="Wedding Invitation"
-        className="paper-grain relative z-10 overflow-x-clip bg-paper px-4 pt-[calc(min(42.77vw,198px)+36px)] pb-14 sm:pt-[calc(min(33.32vw,29.72svh)+48px)] sm:pb-20 lg:pt-[calc(min(23.41vw,34.22svh)+56px)]"
-      >
-        <Image
-          src="/images/opening/golden-garden-ceremony-pathway.png"
-          alt="Golden garden pathway lined with flowers and leading to ceremony steps"
-          width={1672}
-          height={941}
-          sizes="(max-width: 1440px) 100vw, 1440px"
-          className="relative left-1/2 -mt-[36px] mb-8 h-auto w-screen max-w-none -translate-x-1/2 sm:-mt-[48px] lg:-mt-[56px]"
-        />
-
-        <div className="scalloped-arch-card mx-auto w-full max-w-xl text-center">
-          <div className="scalloped-arch-card__double-border" aria-hidden="true" />
-          <div className="relative z-10">
-            <div className="mx-auto mb-2.5 w-20 sm:w-24">
-              <Image
-                src={images.ganeshaEmblem.src}
-                alt={images.ganeshaEmblem.alt}
-                width={images.ganeshaEmblem.width}
-                height={images.ganeshaEmblem.height}
-                className="h-auto w-full"
-              />
-            </div>
-
-            <p className="font-caps text-[10px] tracking-[0.24em] text-gold">
-              {invitation.invocation}
-            </p>
-
-            <h2 className="mt-3 font-display text-xl font-medium text-cocoa sm:text-2xl">
-              {couple.partnerOne.parents}
-            </h2>
-
-            <p className="mx-auto mt-2 max-w-md font-body text-sm italic leading-relaxed text-cocoa/85 sm:text-base">
-              {invitation.inviteLine}
-            </p>
-
-            <div className="my-4 flex flex-col items-center">
-              <p className="font-display text-3xl font-medium tracking-[0.03em] text-terracotta sm:text-4xl">
-                {couple.partnerOne.firstName}
-              </p>
-              <span className="font-script text-2xl text-gold">
-                {hero.connectorWord}
-              </span>
-              <p className="font-display text-3xl font-medium tracking-[0.03em] text-terracotta sm:text-4xl">
-                {couple.partnerTwo.firstName}
-              </p>
-            </div>
-
-            <p className="font-caps text-[9px] uppercase tracking-[0.24em] text-cocoa/75">
-              {invitation.daughterOfLabel}
-            </p>
-            <p className="mt-0.5 font-display text-lg font-medium text-cocoa sm:text-xl">
-              {couple.partnerTwo.parents}
-            </p>
-
-            <div className="mx-auto my-4 h-px w-28 bg-gradient-to-r from-transparent via-gold/65 to-transparent" />
-
-            <p className="font-caps text-[10px] uppercase tracking-[0.22em] text-gold">
-              {invitation.dateLabel}
-            </p>
-            <p className="mt-1 font-display text-lg text-cocoa sm:text-xl">
-              {formatLongDate(weddingDate, site)} · {formatTime(weddingDate, site)}
-            </p>
-            <p className="mt-0.5 font-body text-sm italic text-cocoa/80">
-              {venueSection.venue.name}, {location}
-            </p>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
