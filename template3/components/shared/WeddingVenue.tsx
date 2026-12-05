@@ -134,16 +134,6 @@ export default function WeddingVenue() {
     event.target.value = "";
   }
 
-  function resetVenueImage() {
-    setVenueImage(defaultVenueImage);
-    setImageMessage("Restored the default image.");
-    try {
-      window.localStorage.removeItem(venueImageStorageKey);
-    } catch {
-      setImageMessage("Default image restored for this visit.");
-    }
-  }
-
   return (
     <section
       id="wedding-venue"
@@ -165,9 +155,20 @@ export default function WeddingVenue() {
         <span className="relative h-px flex-1 scale-x-[-1] bg-gradient-to-r from-transparent via-[#a8772e] to-[#a8772e] after:absolute after:right-0 after:top-1/2 after:h-1 after:w-1 after:-translate-y-1/2 after:rotate-45 after:bg-[#a8772e] after:content-['']" />
       </div>
 
-      <div
-        className="relative left-1/2 mt-5 aspect-[2153/730] -translate-x-1/2 sm:mt-7"
-        style={{ width: "min(calc(100% + 12rem), 100vw)" }}
+      <input
+        ref={uploadRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/avif"
+        className="sr-only"
+        aria-label="Choose a venue image"
+        onChange={handleImageChange}
+      />
+      <button
+        type="button"
+        aria-label="Change venue image"
+        className="relative left-1/2 mt-5 block aspect-[2153/730] -translate-x-1/2 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8772e] sm:mt-7"
+        style={{ width: "min(calc(100% + 20rem), 1200px, 100vw)" }}
+        onClick={() => uploadRef.current?.click()}
       >
         <Image
           src={venueImage}
@@ -178,33 +179,8 @@ export default function WeddingVenue() {
           className="object-contain"
           style={{ position: "absolute" }}
         />
-      </div>
-
-      <div className="mt-2 flex items-center justify-center gap-4 font-body text-xs text-[#7e351b] sm:justify-end">
-        <input
-          ref={uploadRef}
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/avif"
-          className="sr-only"
-          aria-label="Choose a venue image"
-          onChange={handleImageChange}
-        />
-        <button
-          type="button"
-          className="underline decoration-[#b78b53]/70 underline-offset-4"
-          onClick={() => uploadRef.current?.click()}
-        >
-          Change image
-        </button>
-        <button
-          type="button"
-          className="underline decoration-[#b78b53]/70 underline-offset-4"
-          onClick={resetVenueImage}
-        >
-          Restore default
-        </button>
-      </div>
-      <p className="mt-1 min-h-4 font-body text-[11px] text-[#8b7059]" aria-live="polite">
+      </button>
+      <p className="sr-only" aria-live="polite">
         {imageMessage}
       </p>
 
