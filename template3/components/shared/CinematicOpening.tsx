@@ -257,13 +257,13 @@ export function CinematicOpening() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const travelDistance = Math.max(window.innerHeight * 0.68, 520);
+    const travelDistance = Math.max(window.innerHeight, 800);
     const mountainMotion = { yPercent: 50 };
     const applyMountainPosition = () => {
       mountainLayer.style.transform = `translate3d(0, ${mountainMotion.yPercent}%, 0)`;
     };
     const easeMountainTo = gsap.quickTo(mountainMotion, "yPercent", {
-      duration: 0.55,
+      duration: 3,
       ease: "power2.out",
       onUpdate: applyMountainPosition,
     });
