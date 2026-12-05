@@ -1,6 +1,7 @@
 import { preload } from "react-dom";
 import { CinematicOpening } from "@/components/shared/CinematicOpening";
 import { wedding } from "@/data/wedding";
+import InvitationContent from "@/components/shared/InvitationContent";
 
 /** Preload active hero sky, ornate temple & hanging brass bells. */
 const OPENING_PRELOAD = [
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <main id="main">
       <CinematicOpening />
+      <InvitationContent />
     </main>
   );
 }

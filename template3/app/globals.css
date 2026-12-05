@@ -316,3 +316,72 @@ body::selection {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+.invitation-canvas {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Layer 1: Main invitation artwork */
+.invitation-background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.invitation-background-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: top center;
+}
+
+/* Layer 2: All wedding information */
+.invitation-details {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 74%;
+  gap: 4rem;
+  margin: 0;
+  padding: 0 0 4rem;
+  box-sizing: border-box;
+}
+
+.invitation-details,
+.invitation-details * {
+  position: relative;
+}
+
+.invitation-details {
+  position: absolute;
+}
+
+.couple-intro,
+.invitation-closing {
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .invitation-details {
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+}

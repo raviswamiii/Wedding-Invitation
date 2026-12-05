@@ -84,6 +84,7 @@ export interface WeddingData {
   /** City and state shown across invitation cards. */
   location: string;
   images: {
+    invitationBackground: ImageAsset;
     opening: {
       mistyMountains: ImageAsset;
       shikharaSmall: ImageAsset;
@@ -118,10 +119,14 @@ export interface WeddingData {
   };
   invitation: {
     invocation: string;
+    eyebrow: string;
+    title: string;
     inviteLine: string;
-    daughterOfLabel: string;
+    message: string;
     sonOfLabel: string;
+    daughterOfLabel: string;
     dateLabel: string;
+    closingLine: string;
   };
   events: {
     eyebrow: string;
@@ -184,6 +189,20 @@ export interface WeddingData {
     title: string;
     message: string;
     backToTopLabel: string;
+  };
+  invitationContent: {
+    backgroundAspectRatio: string;
+    contentWidth: string;
+    contentTop: string;
+    sectionSpacing: string;
+    animation: {
+      enabled: boolean;
+      duration: number;
+      distance: number;
+      start: string;
+      ease: string;
+      once: boolean;
+    };
   };
   credits: Credit[];
 }
