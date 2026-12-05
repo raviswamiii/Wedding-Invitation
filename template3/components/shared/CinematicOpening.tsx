@@ -319,7 +319,7 @@ export function CinematicOpening() {
         {/* 2. Extend the transparent mountain landscape behind the temple. */}
         <div
           ref={mountainLayerRef}
-          className="pointer-events-none absolute inset-x-0 top-[28%] bottom-[-100%] z-10 overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-[-170%] bottom-[-100%] z-10 overflow-hidden"
           style={{ transform: "translate3d(0, 50%, 0)" }}
         >
           <Image
