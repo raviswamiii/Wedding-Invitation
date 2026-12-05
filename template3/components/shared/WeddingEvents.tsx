@@ -102,7 +102,7 @@ export default function WeddingEvents() {
           ✦
         </div>
 
-        <ol className="relative mt-5 grid w-full max-w-[800px] gap-y-5 before:absolute before:bottom-[65px] before:left-[59px] before:top-[65px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-4 sm:gap-y-6 sm:before:bottom-[100px] sm:before:left-[91px] sm:before:top-[100px]">
+        <ol className="relative mx-auto mt-5 grid w-full max-w-[640px] translate-x-[clamp(2rem,11vw,5rem)] gap-y-5 before:absolute before:bottom-[65px] before:left-[59px] before:top-[65px] before:z-0 before:w-px before:bg-[#c99a52]/80 before:content-[''] sm:mt-4 sm:gap-y-6 sm:before:bottom-[100px] sm:before:left-[91px] sm:before:top-[100px]">
           {events.map((event) => {
             const eventNameSize =
               event.name.length > 14
@@ -111,7 +111,7 @@ export default function WeddingEvents() {
 
             return (
               <li
-                className="relative z-10 grid min-h-[130px] grid-cols-[120px_minmax(0,1fr)] items-center gap-8 sm:min-h-[200px] sm:grid-cols-[184px_minmax(0,1fr)] sm:gap-32"
+                className="relative z-10 grid min-h-[130px] grid-cols-[120px_minmax(0,1fr)] items-center gap-6 sm:min-h-[200px] sm:grid-cols-[184px_minmax(0,1fr)] sm:gap-46"
                 key={event.id}
               >
                 <div className="relative flex items-center justify-center">
@@ -122,7 +122,7 @@ export default function WeddingEvents() {
                   />
                 </div>
 
-                <div className="text-right translate-x-[clamp(1rem,5vw,4rem)] py-1">
+                <div className="min-w-0 py-1 text-left">
                   <h3 className={`font-display font-medium leading-none text-[#793719] ${eventNameSize}`}>
                     {event.name}
                   </h3>
