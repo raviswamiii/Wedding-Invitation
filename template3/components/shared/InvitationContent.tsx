@@ -14,6 +14,8 @@ export default function InvitationContent() {
   const { invitationContent } = wedding;
   const detailsRef = useRef<HTMLDivElement>(null);
   const peacockBridgeRef = useRef<HTMLDivElement>(null);
+  const mobileCourtyardRef = useRef<HTMLDivElement>(null);
+  const mobileLandRef = useRef<HTMLDivElement>(null);
   const symmetricalGardenRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -104,10 +106,41 @@ export default function InvitationContent() {
       );
     };
 
+    const updateLandHeight = () => {
+      const peacock = peacockBridgeRef.current;
+      const courtyard = mobileCourtyardRef.current;
+      const land = mobileLandRef.current;
+      if (!peacock || !courtyard || !land) return;
+
+      const bridgeImg = peacock.querySelector("img");
+      const bridgeHeight = bridgeImg?.clientHeight ?? peacock.clientHeight;
+      const neededHeight = Math.ceil(
+        peacock.offsetTop +
+          courtyard.offsetTop +
+          courtyard.offsetHeight +
+          bridgeHeight * 0.11 -
+          land.offsetTop,
+      );
+      if (neededHeight > 0) {
+        land.style.height = `${neededHeight}px`;
+      }
+    };
+
+    updateLandHeight();
+    const landObserver =
+      "ResizeObserver" in window ? new ResizeObserver(updateLandHeight) : null;
+    if (landObserver) {
+      if (peacockBridgeRef.current) landObserver.observe(peacockBridgeRef.current);
+      if (mobileCourtyardRef.current) landObserver.observe(mobileCourtyardRef.current);
+    }
+
     window.addEventListener("scroll", updateFromPageScroll, { passive: true });
+    window.addEventListener("resize", updateLandHeight, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", updateFromPageScroll);
+      window.removeEventListener("resize", updateLandHeight);
+      landObserver?.disconnect();
       imageMotions.forEach(({ motion }) => gsap.killTweensOf(motion));
     };
   }, []);
@@ -153,12 +186,16 @@ export default function InvitationContent() {
             src="/images/ornaments/Peacock Garden Bridge with Extended Courtyard.png"
             alt=""
             aria-hidden="true"
-            width={1024}
-            height={1536}
+            width={682}
+            height={1024}
             sizes="100vw"
+            unoptimized
             className="block h-auto w-full"
           />
-          <div className="pointer-events-auto absolute inset-x-0 top-[68%] z-10 flex flex-col items-center gap-4 sm:gap-8">
+          <div
+            ref={mobileCourtyardRef}
+            className="pointer-events-auto absolute inset-x-0 top-[68%] z-10 flex flex-col items-center gap-4 sm:gap-8"
+          >
             <WeddingCountdown variant="mobile" />
             <WeddingEvents variant="mobile" />
             <WeddingVenue variant="mobile" />
@@ -226,7 +263,7 @@ export default function InvitationContent() {
             </div>
           </div>
         </div>
-        <div className="mobile-garden-stack__land">
+        <div ref={mobileLandRef} className="mobile-garden-stack__land">
           <Image
             src="/images/ornaments/Seamless Beige Sand Texture.png"
             alt=""
@@ -234,6 +271,7 @@ export default function InvitationContent() {
             width={341}
             height={1024}
             sizes="100vw"
+            unoptimized
             className="block h-auto w-full"
           />
           <Image
@@ -243,6 +281,7 @@ export default function InvitationContent() {
             width={341}
             height={1024}
             sizes="100vw"
+            unoptimized
             className="block h-auto w-full"
           />
         </div>

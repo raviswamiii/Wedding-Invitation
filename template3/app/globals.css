@@ -669,12 +669,16 @@ body::selection {
 
   .mobile-garden-stack__land {
     position: absolute;
-    top: 150vw;
+    top: 105vw;
     left: 0;
     z-index: 3;
     display: block;
     width: 100%;
     height: auto;
+    overflow: hidden;
+    background-image: url("/images/ornaments/Seamless Beige Sand Texture.png");
+    background-repeat: repeat-y;
+    background-size: 100% auto;
   }
 
   .mobile-garden-stack__symmetrical {
