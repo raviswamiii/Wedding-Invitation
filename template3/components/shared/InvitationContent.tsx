@@ -163,15 +163,26 @@ export default function InvitationContent() {
             <WeddingEvents variant="mobile" />
           </div>
         </div>
-        <Image
-          src="/images/ornaments/Seamless Beige Sand Texture.png"
-          alt=""
-          aria-hidden="true"
-          width={341}
-          height={1024}
-          sizes="100vw"
-          className="mobile-garden-stack__land"
-        />
+        <div className="mobile-garden-stack__land">
+          <Image
+            src="/images/ornaments/Seamless Beige Sand Texture.png"
+            alt=""
+            aria-hidden="true"
+            width={341}
+            height={1024}
+            sizes="100vw"
+            className="block h-auto w-full"
+          />
+          <Image
+            src="/images/ornaments/Seamless Beige Sand Texture.png"
+            alt=""
+            aria-hidden="true"
+            width={341}
+            height={1024}
+            sizes="100vw"
+            className="block h-auto w-full"
+          />
+        </div>
         <Image
           src="/images/ornaments/symmetrical-rajasthani-garden-pavilion-frame.png"
           alt=""
