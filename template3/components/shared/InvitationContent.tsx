@@ -9,7 +9,7 @@ import WeddingVenue from "./WeddingVenue";
 import WelcomeMessage from "./WelcomeMessage";
 
 export default function InvitationContent() {
-  const { couple, invitation, invitationContent, images } = wedding;
+  const { invitationContent } = wedding;
 
   return (
     <section
@@ -45,6 +45,94 @@ export default function InvitationContent() {
 
       {/* Wedding information — always above the artwork */}
       <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          width: "100%",
+          aspectRatio: "1672 / 941",
+          zIndex: 3,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: "21%",
+            left: "50%",
+            width: "min(88%, 760px)",
+            transform: "translateX(-50%)",
+            textAlign: "center",
+          }}
+        >
+          <div
+            aria-hidden="true"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.75rem",
+              marginBottom: "0.45rem",
+              color: "#b8873a",
+            }}
+          >
+            <span
+              style={{
+                width: "clamp(2rem, 8vw, 5rem)",
+                height: "1px",
+                background: "linear-gradient(90deg, transparent, #b8873a)",
+              }}
+            />
+            <svg viewBox="0 0 40 32" width="28" height="22" fill="none">
+              <path
+                d="M20 5c-2 6-5 9-11 11 3 5 7 6 11 4-4 2-7 5-8 8 4 1 7-1 8-4 1 3 4 5 8 4-1-3-4-6-8-8 4 2 8 1 11-4-6-2-9-5-11-11Z"
+                fill="currentColor"
+                stroke="currentColor"
+                strokeLinejoin="round"
+                strokeWidth="1.2"
+              />
+              <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
+            <span
+              style={{
+                width: "clamp(2rem, 8vw, 5rem)",
+                height: "1px",
+                background: "linear-gradient(270deg, transparent, #b8873a)",
+              }}
+            />
+          </div>
+          <p
+            style={{
+              margin: 0,
+              color: "#a8772e",
+              fontFamily: "var(--font-caps)",
+              fontSize: "clamp(0.55rem, 1.2vw, 0.8rem)",
+              fontWeight: 600,
+              letterSpacing: "0.28em",
+              lineHeight: 1.4,
+              textTransform: "uppercase",
+            }}
+          >
+            With gratitude
+          </p>
+          <p
+            style={{
+              margin: "0.25rem 0 0",
+              color: "#793719",
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(1rem, 2.5vw, 1.7rem)",
+              fontStyle: "italic",
+              fontWeight: 500,
+              lineHeight: 1.25,
+              textShadow: "0 1px 3px rgba(255, 244, 226, 0.85)",
+            }}
+          >
+            Thank you for being part of our celebration.
+          </p>
+        </div>
+      </div>
+
+      <div
         className="invitation-details pt-[10vh] absolute bottom-[17%] flex flex-col justify-between"
         style={{
           position: "absolute",
@@ -74,9 +162,6 @@ export default function InvitationContent() {
           <WeddingVenue />
         </div>
 
-        <p className="invitation-closing invitation-reveal">
-          {invitation.closingLine}
-        </p>
       </div>
     </section>
   );
