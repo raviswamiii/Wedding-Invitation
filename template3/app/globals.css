@@ -641,6 +641,10 @@ body::selection {
 }
 
 @media (max-width: 1023px) {
+  .invitation-canvas {
+    overflow: visible;
+  }
+
   .mobile-garden-stack {
     position: absolute;
     bottom: 0;
@@ -655,7 +659,7 @@ body::selection {
   .mobile-garden-stack__peacock {
     position: relative;
     z-index: 2;
-    margin-bottom: -120.55vw;
+    margin-bottom: -130.55vw;
   }
 
   .mobile-garden-stack__symmetrical {
