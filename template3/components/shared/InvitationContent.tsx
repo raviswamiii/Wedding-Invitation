@@ -53,15 +53,13 @@ export default function InvitationContent() {
 
   return (
     <section
-      className="invitation-canvas relative z-50 top-[45.5vh]"
+      className="invitation-canvas relative z-50 top-[15vh] lg:top-[45.5vh]"
       style={{
         position: "relative",
         isolation: "isolate",
         aspectRatio: invitationContent.backgroundAspectRatio,
       }}
     >
-
-
       <div
         aria-hidden="true"
         style={{
@@ -74,17 +72,24 @@ export default function InvitationContent() {
           pointerEvents: "none",
         }}
       >
-        <Image
-          src="/images/ornaments/rajput-palace-garden-gateway.png"
-          alt=""
-          fill
-          sizes="100vw"
-          style={{ objectFit: "contain", objectPosition: "bottom center" }}
-        />
+        <picture style={{ position: "absolute", inset: 0 }}>
+          <source
+            media="(max-width: 1023px)"
+            srcSet="/images/ornaments/symmetrical-rajasthani-garden-pavilion-frame.png"
+          />
+          <Image
+            src="/images/ornaments/rajput-palace-garden-gateway.png"
+            alt=""
+            fill
+            sizes="100vw"
+            style={{ objectFit: "contain", objectPosition: "bottom center" }}
+          />
+        </picture>
       </div>
 
       {/* Wedding information — always above the artwork */}
       <div
+        className=" hidden lg:block"
         style={{
           position: "absolute",
           bottom: 0,
@@ -174,7 +179,7 @@ export default function InvitationContent() {
 
       <div
         ref={detailsRef}
-        className="invitation-details scroll-reveal-ready pt-[10vh] absolute bottom-[17%] flex flex-col lg:justify-between"
+        className="border border-red-500 invitation-details scroll-reveal-ready pt-[10vh] absolute bottom-[17%] flex flex-col lg:justify-between"
         style={{
           position: "absolute",
           top: invitationContent.contentTop,
@@ -185,8 +190,6 @@ export default function InvitationContent() {
           zIndex: 10,
         }}
       >
-        
-
         <div className="invitation-reveal">
           <WelcomeMessage />
         </div>
@@ -202,7 +205,6 @@ export default function InvitationContent() {
         <div className="invitation-reveal">
           <WeddingVenue />
         </div>
-
       </div>
     </section>
   );

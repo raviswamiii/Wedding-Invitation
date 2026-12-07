@@ -59,7 +59,7 @@ export default function WeddingEvents() {
     <section
       id="wedding-events"
       aria-labelledby="wedding-events-heading"
-      className="invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8"
+      className="invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8  hidden lg:block"
     >
       <div className="w-full">
         <InvitationDivider />
@@ -100,13 +100,17 @@ export default function WeddingEvents() {
                 </div>
 
                 <div className="min-w-0 py-1 text-left">
-                  <h3 className={`font-display font-medium leading-none text-[#793719] ${eventNameSize}`}>
+                  <h3
+                    className={`font-display font-medium leading-none text-[#793719] ${eventNameSize}`}
+                  >
                     {event.name}
                   </h3>
                   <p className="mt-3 font-body text-[14px] leading-snug text-[#793719] sm:mt-4 sm:text-[22px]">
                     {formatEventDate(event.start)}
                     <span className="mx-1.5 text-[#9b6c32] sm:mx-2">|</span>
-                    <span className="uppercase">{formatEventTime(event.start)}</span>
+                    <span className="uppercase">
+                      {formatEventTime(event.start)}
+                    </span>
                   </p>
                 </div>
               </li>

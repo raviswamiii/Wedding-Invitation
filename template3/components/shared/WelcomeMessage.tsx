@@ -4,7 +4,7 @@ export default function WelcomeMessage() {
   return (
     <section
       aria-labelledby="wedding-welcome-title"
-      className="wedding-welcome w-full text-center lg:pt-40"
+      className="wedding-welcome w-full text-center lg:pt-40  hidden lg:block"
     >
       <Image
         src="/images/ornaments/ornate-mehndi-namaste-hands.png"
