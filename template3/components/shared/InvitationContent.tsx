@@ -61,6 +61,7 @@ export default function InvitationContent() {
       }}
     >
       <div
+        className="hidden lg:block"
         aria-hidden="true"
         style={{
           position: "absolute",
@@ -72,19 +73,32 @@ export default function InvitationContent() {
           pointerEvents: "none",
         }}
       >
-        <picture style={{ position: "absolute", inset: 0 }}>
-          <source
-            media="(max-width: 1023px)"
-            srcSet="/images/ornaments/symmetrical-rajasthani-garden-pavilion-frame.png"
-          />
-          <Image
-            src="/images/ornaments/rajput-palace-garden-gateway.png"
-            alt=""
-            fill
-            sizes="100vw"
-            style={{ objectFit: "contain", objectPosition: "bottom center" }}
-          />
-        </picture>
+        <Image
+          src="/images/ornaments/rajput-palace-garden-gateway.png"
+          alt=""
+          fill
+          sizes="100vw"
+          style={{ objectFit: "contain", objectPosition: "bottom center" }}
+        />
+      </div>
+
+      <div className="mobile-garden-stack lg:hidden" aria-hidden="true">
+        <Image
+          src="/images/ornaments/Peacock Garden Bridge with Extended Courtyard.png"
+          alt=""
+          width={1024}
+          height={1536}
+          sizes="100vw"
+          className="mobile-garden-stack__peacock block h-auto w-full"
+        />
+        <Image
+          src="/images/ornaments/symmetrical-rajasthani-garden-pavilion-frame.png"
+          alt=""
+          width={1660}
+          height={948}
+          sizes="100vw"
+          className="mobile-garden-stack__symmetrical block h-auto w-full"
+        />
       </div>
 
       {/* Wedding information — always above the artwork */}

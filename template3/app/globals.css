@@ -640,3 +640,27 @@ body::selection {
   }
 }
 
+@media (max-width: 1023px) {
+  .mobile-garden-stack {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    pointer-events: none;
+  }
+
+  .mobile-garden-stack__peacock {
+    position: relative;
+    z-index: 2;
+    margin-bottom: -120.55vw;
+  }
+
+  .mobile-garden-stack__symmetrical {
+    position: relative;
+    z-index: 1;
+  }
+}
+
