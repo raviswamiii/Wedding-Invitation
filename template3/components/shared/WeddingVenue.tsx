@@ -8,11 +8,15 @@ import InvitationDivider from "./InvitationDivider";
 const defaultVenueImage = "/images/venue/palace-garden-arch.png";
 const venueImageStorageKey = "template3.venue-image.v2";
 
-function VenueLotus() {
+function VenueLotus({ isMobile = false }: { isMobile?: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      className="h-6 w-7 text-[#a8772e]"
+      className={
+        isMobile
+          ? "h-4 w-5 text-[#a8772e] sm:h-5 sm:w-6 lg:h-6 lg:w-7"
+          : "h-6 w-7 text-[#a8772e]"
+      }
       viewBox="0 0 40 32"
       fill="none"
     >
@@ -60,11 +64,15 @@ async function prepareVenueImage(file: File) {
   });
 }
 
-function SaveDateLink() {
+function SaveDateLink({ isMobile = false }: { isMobile?: boolean }) {
   return (
     <a
-      href="#wedding-countdown"
-      className="relative isolate inline-flex min-h-[78px] w-[min(76vw,430px)] items-center justify-center px-10 py-5 font-display text-[clamp(1.15rem,2.5vw,1.6rem)] font-semibold text-[#fff5df]"
+      href={isMobile ? "#wedding-countdown-mobile" : "#wedding-countdown"}
+      className={
+        isMobile
+          ? "relative isolate inline-flex min-h-[46px] w-[min(54vw,220px)] items-center justify-center px-5 py-2.5 font-display text-[0.92rem] font-semibold text-[#fff5df] sm:min-h-[58px] sm:w-[min(56vw,320px)] sm:px-7 sm:py-3.5 sm:text-[1.15rem]"
+          : "relative isolate inline-flex min-h-[78px] w-[min(76vw,430px)] items-center justify-center px-10 py-5 font-display text-[clamp(1.15rem,2.5vw,1.6rem)] font-semibold text-[#fff5df]"
+      }
     >
       <svg
         aria-hidden="true"
@@ -87,15 +95,29 @@ function SaveDateLink() {
           strokeWidth="1.5"
         />
       </svg>
-      <span className="relative z-10 flex items-center gap-3">
+      <span
+        className={
+          isMobile
+            ? "relative z-10 flex items-center gap-2 sm:gap-2.5"
+            : "relative z-10 flex items-center gap-3"
+        }
+      >
         Save the Date
-        <VenueLotus />
+        <VenueLotus isMobile={isMobile} />
       </span>
     </a>
   );
 }
 
-export default function WeddingVenue() {
+export default function WeddingVenue({
+  variant = "desktop",
+}: {
+  variant?: "desktop" | "mobile";
+}) {
+  const isMobileOverlay = variant === "mobile";
+  const headingId = isMobileOverlay
+    ? "wedding-venue-heading-mobile"
+    : "wedding-venue-heading";
   const { venue } = wedding.venueSection;
   const uploadRef = useRef<HTMLInputElement>(null);
   const [venueImage, setVenueImage] = useState(defaultVenueImage);
@@ -137,16 +159,20 @@ export default function WeddingVenue() {
 
   return (
     <section
-      id="wedding-venue"
-      aria-labelledby="wedding-venue-heading"
-      className="invitation-reveal relative w-[92vw] max-w-[1000px] text-center  hidden lg:block"
+      id={isMobileOverlay ? "wedding-venue-mobile" : "wedding-venue"}
+      aria-labelledby={headingId}
+      className={
+        isMobileOverlay
+          ? "relative w-[92vw] max-w-[1000px] pb-10 text-center lg:hidden"
+          : "invitation-reveal relative w-[92vw] max-w-[1000px] text-center  hidden lg:block"
+      }
     >
       <InvitationDivider />
 
       <div className="mt-1 flex items-center gap-3 sm:gap-5">
         <span className="relative h-px flex-1 bg-gradient-to-r from-transparent via-[#a8772e] to-[#a8772e] after:absolute after:right-0 after:top-1/2 after:h-1 after:w-1 after:-translate-y-1/2 after:rotate-45 after:bg-[#a8772e] after:content-['']" />
         <h2
-          id="wedding-venue-heading"
+          id={headingId}
           className="whitespace-nowrap font-display text-[clamp(0.55rem,2.6vw,1.2rem)] font-semibold uppercase tracking-[0.24em] text-[#7e351b]"
         >
           Venue
@@ -192,7 +218,7 @@ export default function WeddingVenue() {
       </p>
 
       <div className="mt-5 sm:mt-7">
-        <SaveDateLink />
+        <SaveDateLink isMobile={isMobileOverlay} />
       </div>
     </section>
   );

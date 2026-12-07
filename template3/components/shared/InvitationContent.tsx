@@ -161,6 +161,7 @@ export default function InvitationContent() {
           <div className="pointer-events-auto absolute inset-x-0 top-[68%] z-10 flex flex-col items-center gap-4 sm:gap-8">
             <WeddingCountdown variant="mobile" />
             <WeddingEvents variant="mobile" />
+            <WeddingVenue variant="mobile" />
           </div>
         </div>
         <div className="mobile-garden-stack__land">
