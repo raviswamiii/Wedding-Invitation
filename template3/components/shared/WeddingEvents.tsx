@@ -50,16 +50,28 @@ function EventBadge({ eventId }: { eventId: string }) {
   );
 }
 
-export default function WeddingEvents() {
+export default function WeddingEvents({
+  variant = "desktop",
+}: {
+  variant?: "desktop" | "mobile";
+}) {
+  const isMobileOverlay = variant === "mobile";
+  const headingId = isMobileOverlay
+    ? "wedding-events-heading-mobile"
+    : "wedding-events-heading";
   const events = [...wedding.events.items].sort(
     (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime(),
   );
 
   return (
     <section
-      id="wedding-events"
-      aria-labelledby="wedding-events-heading"
-      className="invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8  hidden lg:block"
+      id={isMobileOverlay ? "wedding-events-mobile" : "wedding-events"}
+      aria-labelledby={headingId}
+      className={
+        isMobileOverlay
+          ? "relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-6 pt-2 sm:px-4 sm:pb-8 sm:pt-4 lg:hidden"
+          : "invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8  hidden lg:block"
+      }
     >
       <div className="w-full">
         <InvitationDivider />
@@ -67,7 +79,7 @@ export default function WeddingEvents() {
         <div className="mt-1 flex items-center justify-center gap-3 sm:gap-5">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c5954b]/70 to-[#c5954b]" />
           <h2
-            id="wedding-events-heading"
+            id={headingId}
             className="whitespace-nowrap font-display text-[clamp(0.48rem,2.6vw,1.2rem)] font-semibold uppercase tracking-[0.24em] text-[#7e351b]"
           >
             Wedding Events

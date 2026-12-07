@@ -158,8 +158,9 @@ export default function InvitationContent() {
             sizes="100vw"
             className="block h-auto w-full"
           />
-          <div className="pointer-events-auto absolute inset-x-0 top-[68%] z-10 flex justify-center">
+          <div className="pointer-events-auto absolute inset-x-0 top-[68%] z-10 flex flex-col items-center gap-4 sm:gap-8">
             <WeddingCountdown variant="mobile" />
+            <WeddingEvents variant="mobile" />
           </div>
         </div>
         <Image
