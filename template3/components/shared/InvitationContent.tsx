@@ -167,8 +167,8 @@ export default function InvitationContent() {
           src="/images/ornaments/Seamless Beige Sand Texture.png"
           alt=""
           aria-hidden="true"
-          width={910}
-          height={1728}
+          width={341}
+          height={1024}
           sizes="100vw"
           className="mobile-garden-stack__land"
         />
