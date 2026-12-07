@@ -13,36 +13,14 @@ export default function InvitationContent() {
 
   return (
     <section
-      className="invitation-canvas z-50 top-[45vh]"
+      className="invitation-canvas relative z-50 top-[45.5vh]"
       style={{
         position: "relative",
         isolation: "isolate",
         aspectRatio: invitationContent.backgroundAspectRatio,
       }}
     >
-      {/* Background artwork — always behind the content */}
-      <div
-        className="invitation-background"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 0,
-          pointerEvents: "none",
-        }}
-      >
-        <Image
-          src={images.invitationBackground.src}
-          alt={images.invitationBackground.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="invitation-background-image"
-          style={{
-            objectFit: "fill",
-            objectPosition: "top center",
-          }}
-        />
-      </div>
+
 
       <div
         aria-hidden="true"
@@ -67,7 +45,7 @@ export default function InvitationContent() {
 
       {/* Wedding information — always above the artwork */}
       <div
-        className="invitation-details"
+        className="invitation-details pt-[10vh] absolute bottom-[17%] flex flex-col justify-between"
         style={{
           position: "absolute",
           top: invitationContent.contentTop,
