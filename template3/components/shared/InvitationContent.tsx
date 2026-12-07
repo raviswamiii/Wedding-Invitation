@@ -13,15 +13,18 @@ import WelcomeMessage from "./WelcomeMessage";
 export default function InvitationContent() {
   const { invitationContent } = wedding;
   const detailsRef = useRef<HTMLDivElement>(null);
+  const desktopGratitudeRef = useRef<HTMLDivElement>(null);
   const peacockBridgeRef = useRef<HTMLDivElement>(null);
   const mobileCourtyardRef = useRef<HTMLDivElement>(null);
   const mobileLandRef = useRef<HTMLDivElement>(null);
   const symmetricalGardenRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const containers = [detailsRef.current, mobileCourtyardRef.current].filter(
-      (container): container is HTMLDivElement => container !== null,
-    );
+    const containers = [
+      detailsRef.current,
+      mobileCourtyardRef.current,
+      desktopGratitudeRef.current,
+    ].filter((container): container is HTMLDivElement => container !== null);
     if (!containers.length) return;
 
     if (
@@ -324,6 +327,8 @@ export default function InvitationContent() {
         }}
       >
         <div
+          ref={desktopGratitudeRef}
+          className="scroll-reveal-ready"
           style={{
             position: "absolute",
             top: "21%",
@@ -333,70 +338,72 @@ export default function InvitationContent() {
             textAlign: "center",
           }}
         >
-          <div
-            aria-hidden="true"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "0.75rem",
-              marginBottom: "0.45rem",
-              color: "#b8873a",
-            }}
-          >
-            <span
+          <div className="invitation-reveal">
+            <div
+              aria-hidden="true"
               style={{
-                width: "clamp(2rem, 8vw, 5rem)",
-                height: "1px",
-                background: "linear-gradient(90deg, transparent, #b8873a)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0.75rem",
+                marginBottom: "0.45rem",
+                color: "#b8873a",
               }}
-            />
-            <svg viewBox="0 0 40 32" width="28" height="22" fill="none">
-              <path
-                d="M20 5c-2 6-5 9-11 11 3 5 7 6 11 4-4 2-7 5-8 8 4 1 7-1 8-4 1 3 4 5 8 4-1-3-4-6-8-8 4 2 8 1 11-4-6-2-9-5-11-11Z"
-                fill="currentColor"
-                stroke="currentColor"
-                strokeLinejoin="round"
-                strokeWidth="1.2"
+            >
+              <span
+                style={{
+                  width: "clamp(2rem, 8vw, 5rem)",
+                  height: "1px",
+                  background: "linear-gradient(90deg, transparent, #b8873a)",
+                }}
               />
-              <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-            <span
+              <svg viewBox="0 0 40 32" width="28" height="22" fill="none">
+                <path
+                  d="M20 5c-2 6-5 9-11 11 3 5 7 6 11 4-4 2-7 5-8 8 4 1 7-1 8-4 1 3 4 5 8 4-1-3-4-6-8-8 4 2 8 1 11-4-6-2-9-5-11-11Z"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  strokeLinejoin="round"
+                  strokeWidth="1.2"
+                />
+                <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+              <span
+                style={{
+                  width: "clamp(2rem, 8vw, 5rem)",
+                  height: "1px",
+                  background: "linear-gradient(270deg, transparent, #b8873a)",
+                }}
+              />
+            </div>
+            <p
               style={{
-                width: "clamp(2rem, 8vw, 5rem)",
-                height: "1px",
-                background: "linear-gradient(270deg, transparent, #b8873a)",
+                margin: 0,
+                color: "#a8772e",
+                fontFamily: "var(--font-caps)",
+                fontSize: "clamp(0.55rem, 1.2vw, 0.8rem)",
+                fontWeight: 600,
+                letterSpacing: "0.28em",
+                lineHeight: 1.4,
+                textTransform: "uppercase",
               }}
-            />
+            >
+              With gratitude
+            </p>
+            <p
+              style={{
+                margin: "0.25rem 0 0",
+                color: "#793719",
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1rem, 2.5vw, 1.7rem)",
+                fontStyle: "italic",
+                fontWeight: 500,
+                lineHeight: 1.25,
+                textShadow: "0 1px 3px rgba(255, 244, 226, 0.85)",
+              }}
+            >
+              Thank you for being part of our celebration.
+            </p>
           </div>
-          <p
-            style={{
-              margin: 0,
-              color: "#a8772e",
-              fontFamily: "var(--font-caps)",
-              fontSize: "clamp(0.55rem, 1.2vw, 0.8rem)",
-              fontWeight: 600,
-              letterSpacing: "0.28em",
-              lineHeight: 1.4,
-              textTransform: "uppercase",
-            }}
-          >
-            With gratitude
-          </p>
-          <p
-            style={{
-              margin: "0.25rem 0 0",
-              color: "#793719",
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(1rem, 2.5vw, 1.7rem)",
-              fontStyle: "italic",
-              fontWeight: 500,
-              lineHeight: 1.25,
-              textShadow: "0 1px 3px rgba(255, 244, 226, 0.85)",
-            }}
-          >
-            Thank you for being part of our celebration.
-          </p>
         </div>
       </div>
 
@@ -413,7 +420,7 @@ export default function InvitationContent() {
           zIndex: 10,
         }}
       >
-        <div className="invitation-reveal">
+        <div className="invitation-reveal mt-55 w-full lg:mt-40">
           <WelcomeMessage />
         </div>
 
