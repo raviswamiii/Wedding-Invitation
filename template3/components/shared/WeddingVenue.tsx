@@ -3,9 +3,30 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { wedding } from "@/data/wedding";
+import InvitationDivider from "./InvitationDivider";
 
 const defaultVenueImage = "/images/venue/palace-garden-arch.png";
 const venueImageStorageKey = "template3.venue-image.v2";
+
+function VenueLotus() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-6 w-7 text-[#a8772e]"
+      viewBox="0 0 40 32"
+      fill="none"
+    >
+      <path
+        d="M20 5c-2 6-5 9-11 11 3 5 7 6 11 4-4 2-7 5-8 8 4 1 7-1 8-4 1 3 4 5 8 4-1-3-4-6-8-8 4 2 8 1 11-4-6-2-9-5-11-11Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.2"
+      />
+      <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
 
 async function prepareVenueImage(file: File) {
   const bitmap = await createImageBitmap(file);
@@ -37,26 +58,6 @@ async function prepareVenueImage(file: File) {
     reader.onerror = () => reject(new Error("Unable to read this image."));
     reader.readAsDataURL(blob);
   });
-}
-
-function VenueLotus() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-6 w-7 text-[#a8772e]"
-      viewBox="0 0 40 32"
-      fill="none"
-    >
-      <path
-        d="M20 5c-2 6-5 9-11 11 3 5 7 6 11 4-4 2-7 5-8 8 4 1 7-1 8-4 1 3 4 5 8 4-1-3-4-6-8-8 4 2 8 1 11-4-6-2-9-5-11-11Z"
-        fill="currentColor"
-        stroke="currentColor"
-        strokeLinejoin="round"
-        strokeWidth="1.2"
-      />
-      <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
-  );
 }
 
 function SaveDateLink() {
@@ -140,9 +141,7 @@ export default function WeddingVenue() {
       aria-labelledby="wedding-venue-heading"
       className="invitation-reveal relative w-[92vw] max-w-[1000px] text-center"
     >
-      <div className="flex items-center justify-center" aria-hidden="true">
-        <VenueLotus />
-      </div>
+      <InvitationDivider />
 
       <div className="mt-1 flex items-center gap-3 sm:gap-5">
         <span className="relative h-px flex-1 bg-gradient-to-r from-transparent via-[#a8772e] to-[#a8772e] after:absolute after:right-0 after:top-1/2 after:h-1 after:w-1 after:-translate-y-1/2 after:rotate-45 after:bg-[#a8772e] after:content-['']" />

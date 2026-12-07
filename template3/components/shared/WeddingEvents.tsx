@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { wedding } from "@/data/wedding";
+import InvitationDivider from "./InvitationDivider";
 
 function formatEventDate(date: string) {
   const parts = new Intl.DateTimeFormat(wedding.site.locale, {
@@ -31,26 +32,6 @@ const eventBadgeImages: Record<string, string> = {
   "baraat-pheras": "/images/events/vedic-fire-emblem.png",
 };
 
-function LotusDivider() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-7 w-8 text-[#a87831]"
-      viewBox="0 0 40 32"
-      fill="none"
-    >
-      <path
-        d="M20 5c-2 6-5 9-11 11 3 5 7 6 11 4-4 2-7 5-8 8 4 1 7-1 8-4 1 3 4 5 8 4-1-3-4-6-8-8 4 2 8 1 11-4-6-2-9-5-11-11Z"
-        fill="currentColor"
-        stroke="currentColor"
-        strokeLinejoin="round"
-        strokeWidth="1.2"
-      />
-      <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
 function EventBadge({ eventId }: { eventId: string }) {
   const src = eventBadgeImages[eventId] ?? "/images/events/vedic-fire-emblem.png";
 
@@ -81,11 +62,7 @@ export default function WeddingEvents() {
       className="invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8"
     >
       <div className="w-full">
-        <div className="flex items-center justify-center gap-3" aria-hidden="true">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c5954b]" />
-          <LotusDivider />
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#c5954b]" />
-        </div>
+        <InvitationDivider />
 
         <div className="mt-1 flex items-center justify-center gap-3 sm:gap-5">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c5954b]/70 to-[#c5954b]" />

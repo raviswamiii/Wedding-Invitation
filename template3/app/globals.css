@@ -447,28 +447,37 @@ body::selection {
   margin-inline: auto;
 }
 
-.wedding-countdown__crest {
+.invitation-divider {
   display: flex;
-  height: 2.35rem;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: clamp(0.5rem, 1.6vw, 0.9rem);
+  width: min(80vw, 48rem);
+  max-width: 100%;
+  height: 2rem;
+  margin: 0 auto 0.45rem;
   color: #a8772e;
 }
 
-.wedding-countdown__crest > span {
-  width: clamp(2rem, 12vw, 5.5rem);
+.invitation-divider__line {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 1rem;
   height: 1px;
+}
+
+.invitation-divider__line:first-child {
   background: linear-gradient(90deg, transparent, #c39248);
 }
 
-.wedding-countdown__crest > span:last-child {
-  transform: scaleX(-1);
+.invitation-divider__line:last-child {
+  background: linear-gradient(90deg, #c39248, transparent);
 }
 
-.wedding-countdown__lotus {
-  width: 2.35rem;
-  height: 2rem;
+.invitation-divider__lotus {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 22px;
 }
 
 .wedding-countdown__title-row {
@@ -581,15 +590,6 @@ body::selection {
 @media (max-width: 420px) {
   .wedding-countdown {
     padding: 0.75rem 0.6rem 1rem;
-  }
-
-  .wedding-countdown__crest {
-    height: 1.75rem;
-  }
-
-  .wedding-countdown__lotus {
-    width: 1.8rem;
-    height: 1.5rem;
   }
 
   .wedding-countdown__title-row {
