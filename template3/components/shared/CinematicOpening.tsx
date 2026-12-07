@@ -5,6 +5,7 @@ import gsap from "gsap";
 import Image from "next/image";
 import { HangingBells } from "@/components/shared/HangingBells";
 import { wedding } from "@/data/wedding";
+import InvitationContent from "@/components/shared/InvitationContent";
 
 /** Builds deformed swallow-tail dhwaja SVG geometry cleanly anchored at pole (x=18). */
 function computeDhwajaPaths(unfurl: number, phase: number, windAmp: number) {
@@ -583,6 +584,7 @@ export function CinematicOpening() {
           <HangingBells side="left" bellImage={opening.brassBell} />
           <HangingBells side="right" bellImage={opening.brassBell} />
         </div>
+        <InvitationContent />
       </section>
     </>
   );
