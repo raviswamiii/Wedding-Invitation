@@ -421,7 +421,7 @@ export function CinematicOpening() {
                 ref={lineOneRef}
                 className="hero-line-one-initial inline-block origin-center"
               >
-                <span className="inline-block origin-center">
+                <span className="inline-block origin-center font-display text-[#793719] italic font-medium">
                   {couple.partnerOne.firstName}
                 </span>
               </span>
@@ -437,7 +437,7 @@ export function CinematicOpening() {
                 ref={lineTwoRef}
                 className="hero-line-two-initial inline-block origin-center"
               >
-                <span className="inline-block origin-center">
+                <span className="inline-block origin-center font-display text-[#793719] italic font-medium">
                   {couple.partnerTwo.firstName}
                 </span>
               </span>
