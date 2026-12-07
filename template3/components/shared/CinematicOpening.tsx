@@ -308,7 +308,7 @@ export function CinematicOpening() {
     const mobileMountain = window.matchMedia("(max-width: 639px)").matches;
     const smallScreen = window.matchMedia("(max-width: 1023px)").matches;
     const travelDistance = smallScreen
-      ? Math.max(window.innerHeight * 0.22, 160)
+      ? Math.max(window.innerHeight * 0.55, 450)
       : Math.max(window.innerHeight, 800);
     const targetScrollYPercent = mobileMountain ? -35 : smallScreen ? -42 : 0;
 
@@ -340,7 +340,7 @@ export function CinematicOpening() {
     }
 
     const easeMountainTo = gsap.quickTo(mountainMotion, "yPercent", {
-      duration: smallScreen ? 0.08 : 0.5,
+      duration: smallScreen ? 0.6 : 0.5,
       ease: "power2.out",
       onUpdate: applyMountainPosition,
     });
