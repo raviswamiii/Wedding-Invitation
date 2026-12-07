@@ -585,6 +585,10 @@ export function CinematicOpening() {
           <HangingBells side="right" bellImage={opening.brassBell} />
         </div>
         <InvitationContent />
+        <div
+          aria-hidden="true"
+          className="mobile-garden-scroll-space lg:hidden"
+        />
       </section>
     </>
   );

@@ -641,6 +641,11 @@ body::selection {
 }
 
 @media (max-width: 1023px) {
+  .mobile-garden-scroll-space {
+    height: 73.45vw;
+    pointer-events: none;
+  }
+
   .invitation-canvas {
     overflow: visible;
   }
