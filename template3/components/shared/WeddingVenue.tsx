@@ -184,7 +184,7 @@ export default function WeddingVenue() {
         {imageMessage}
       </p>
 
-      <h3 className="mt-4 font-display text-[clamp(1.8rem,4.8vw,3.5rem)] font-medium leading-tight text-[#793719] sm:mt-5">
+      <h3 className="mt-8 font-display text-[clamp(1.8rem,4.8vw,3.5rem)] font-medium leading-tight text-[#793719] sm:mt-10">
         {venue.name}
       </h3>
 
