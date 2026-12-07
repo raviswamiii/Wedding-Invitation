@@ -407,7 +407,7 @@ export function CinematicOpening() {
         {/* 5. Wedding typography reveal layer. */}
         <div
           style={{ clipPath: "inset(0 0 0 0)" }}
-          className="pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[46svh] sm:bottom-[28svh] sm:pb-[27svh] lg:bottom-[34svh] lg:pb-[34.5svh]"
+          className="hero-name-layer pointer-events-none absolute inset-x-0 top-0 bottom-[22svh] z-[15] flex items-end justify-center overflow-hidden px-4 pb-[46svh] sm:bottom-[28svh] sm:pb-[27svh] lg:bottom-[34svh] lg:pb-[34.5svh]"
         >
           <div
             ref={namesGroupRef}
