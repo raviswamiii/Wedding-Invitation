@@ -78,7 +78,7 @@ export default function WeddingEvents() {
     <section
       id="wedding-events"
       aria-labelledby="wedding-events-heading"
-      className="invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8"
+      className="border invitation-reveal relative w-[92vw] max-w-[900px] bg-transparent px-2 pb-7 pt-6 sm:px-4 sm:pb-9 sm:pt-8"
     >
       <div className="w-full">
         <div className="flex items-center justify-center gap-3" aria-hidden="true">

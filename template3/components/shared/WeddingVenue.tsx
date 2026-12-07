@@ -138,7 +138,7 @@ export default function WeddingVenue() {
     <section
       id="wedding-venue"
       aria-labelledby="wedding-venue-heading"
-      className="invitation-reveal relative w-[92vw] max-w-[1000px] text-center"
+      className="invitation-reveal relative w-[92vw] max-w-[1000px] text-center border"
     >
       <div className="flex items-center justify-center" aria-hidden="true">
         <VenueLotus />

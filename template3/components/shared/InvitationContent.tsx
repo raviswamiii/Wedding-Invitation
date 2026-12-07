@@ -6,13 +6,14 @@ import { wedding } from "@/data/wedding";
 import WeddingCountdown from "./WeddingCountdown";
 import WeddingEvents from "./WeddingEvents";
 import WeddingVenue from "./WeddingVenue";
+import WelcomeMessage from "./WelcomeMessage";
 
 export default function InvitationContent() {
   const { couple, invitation, invitationContent, images } = wedding;
 
   return (
     <section
-      className="invitation-canvas z-50"
+      className="invitation-canvas z-50 top-[45vh]"
       style={{
         position: "relative",
         isolation: "isolate",
@@ -41,7 +42,6 @@ export default function InvitationContent() {
             objectPosition: "top center",
           }}
         />
-
       </div>
 
       <div
@@ -78,16 +78,10 @@ export default function InvitationContent() {
           zIndex: 10,
         }}
       >
-        <div className="couple-intro invitation-reveal">
-          <p>{invitation.eyebrow}</p>
+        
 
-          <h2>
-            {couple.partnerOne.firstName}
-            {" & "}
-            {couple.partnerTwo.firstName}
-          </h2>
-
-          <p>{invitation.inviteLine}</p>
+        <div className="invitation-reveal">
+          <WelcomeMessage />
         </div>
 
         <div className="invitation-reveal">

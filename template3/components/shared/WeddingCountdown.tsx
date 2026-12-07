@@ -106,7 +106,7 @@ export default function WeddingCountdown() {
     <section
       id="wedding-countdown"
       aria-label={wedding.countdown.title}
-      className="wedding-countdown invitation-reveal w-full text-center"
+      className="wedding-countdown invitation-reveal w-full text-center border"
     >
       <div className="wedding-countdown__inner">
         <div className="wedding-countdown__crest" aria-hidden="true">
