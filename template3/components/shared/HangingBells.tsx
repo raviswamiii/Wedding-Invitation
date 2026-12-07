@@ -21,7 +21,7 @@ const BELL_ARRANGEMENT: readonly BellSpec[] = [
   {
     id: "outer",
     offsetClass: "left-0",
-    widthClass: "w-[26px] sm:w-[34px] lg:w-[40px]",
+    widthClass: "w-[36px] sm:w-[46px] lg:w-[54px]",
     cordClass: "h-[34px] sm:h-[62px] lg:h-[82px]",
     swingClass: "bell-sway-1",
     leftDelay: "-0.7s",
@@ -30,7 +30,7 @@ const BELL_ARRANGEMENT: readonly BellSpec[] = [
   {
     id: "middle",
     offsetClass: "left-[28px] sm:left-[40px] lg:left-[48px]",
-    widthClass: "w-[22px] sm:w-[28px] lg:w-[33px]",
+    widthClass: "w-[30px] sm:w-[38px] lg:w-[44px]",
     cordClass: "h-[18px] sm:h-[34px] lg:h-[46px]",
     swingClass: "bell-sway-2",
     leftDelay: "-2.4s",
@@ -39,7 +39,7 @@ const BELL_ARRANGEMENT: readonly BellSpec[] = [
   {
     id: "inner",
     offsetClass: "left-[52px] sm:left-[72px] lg:left-[88px]",
-    widthClass: "w-[18px] sm:w-[23px] lg:w-[27px]",
+    widthClass: "w-[25px] sm:w-[30px] lg:w-[36px]",
     cordClass: "h-[6px] sm:h-[14px] lg:h-[20px]",
     swingClass: "bell-sway-3",
     leftDelay: "-3.9s",
