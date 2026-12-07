@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
 import { wedding } from "@/data/wedding";
 
 import WeddingCountdown from "./WeddingCountdown";
@@ -12,6 +13,8 @@ import WelcomeMessage from "./WelcomeMessage";
 export default function InvitationContent() {
   const { invitationContent } = wedding;
   const detailsRef = useRef<HTMLDivElement>(null);
+  const peacockBridgeRef = useRef<HTMLImageElement>(null);
+  const symmetricalGardenRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const details = detailsRef.current;
@@ -49,6 +52,64 @@ export default function InvitationContent() {
     });
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mobileViewport = window.matchMedia("(max-width: 1023px)");
+    if (!mobileViewport.matches) return;
+
+    const images = [peacockBridgeRef.current, symmetricalGardenRef.current].filter(
+      (image): image is HTMLImageElement => image !== null,
+    );
+    if (!images.length) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const travelDistance = Math.max(window.innerHeight, 800);
+    const imageMotions = images.map((image) => {
+      const motion = { yPercent: reducedMotion ? 0 : 50 };
+      const applyPosition = () => {
+        image.style.transform = `translate3d(0, ${motion.yPercent}%, 0)`;
+      };
+
+      applyPosition();
+
+      if (!reducedMotion) {
+        gsap.to(motion, {
+          yPercent: 10,
+          duration: 1.8,
+          delay: 0.15,
+          ease: "power3.out",
+          onUpdate: applyPosition,
+        });
+      }
+
+      const easeToPosition = gsap.quickTo(motion, "yPercent", {
+        duration: 0.5,
+        ease: "power2.out",
+        onUpdate: applyPosition,
+      });
+
+      return { motion, easeToPosition };
+    });
+
+    const updateFromPageScroll = () => {
+      const progress = Math.min(
+        1,
+        Math.max(0, window.scrollY / travelDistance),
+      );
+      imageMotions.forEach(({ easeToPosition }) =>
+        easeToPosition(reducedMotion ? 0 : 10 * (1 - progress)),
+      );
+    };
+
+    window.addEventListener("scroll", updateFromPageScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateFromPageScroll);
+      imageMotions.forEach(({ motion }) => gsap.killTweensOf(motion));
+    };
   }, []);
 
   return (
@@ -89,6 +150,7 @@ export default function InvitationContent() {
           width={1024}
           height={1536}
           sizes="100vw"
+          ref={peacockBridgeRef}
           className="mobile-garden-stack__peacock block h-auto w-full"
         />
         <Image
@@ -105,6 +167,7 @@ export default function InvitationContent() {
           width={1660}
           height={948}
           sizes="100vw"
+          ref={symmetricalGardenRef}
           className="mobile-garden-stack__symmetrical block h-auto w-full"
         />
       </div>
