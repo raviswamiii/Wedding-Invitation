@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { wedding } from "@/data/wedding";
 
@@ -10,6 +11,45 @@ import WelcomeMessage from "./WelcomeMessage";
 
 export default function InvitationContent() {
   const { invitationContent } = wedding;
+  const detailsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const details = detailsRef.current;
+    if (!details) return;
+
+    const revealBlocks = Array.from(
+      details.querySelectorAll<HTMLElement>(":scope > .invitation-reveal"),
+    );
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      details.classList.remove("scroll-reveal-ready");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("scroll-reveal-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -8% 0px",
+      },
+    );
+
+    revealBlocks.forEach((block, index) => {
+      block.style.setProperty("--scroll-reveal-delay", `${index * 110}ms`);
+      observer.observe(block);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -133,7 +173,8 @@ export default function InvitationContent() {
       </div>
 
       <div
-        className="invitation-details pt-[10vh] absolute bottom-[17%] flex flex-col justify-between"
+        ref={detailsRef}
+        className="invitation-details scroll-reveal-ready pt-[10vh] absolute bottom-[17%] flex flex-col justify-between"
         style={{
           position: "absolute",
           top: invitationContent.contentTop,
