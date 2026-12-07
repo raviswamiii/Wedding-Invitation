@@ -305,7 +305,10 @@ export function CinematicOpening() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const travelDistance = Math.max(window.innerHeight, 800);
+    const smallScreen = window.matchMedia("(max-width: 1023px)").matches;
+    const travelDistance = smallScreen
+      ? Math.max(window.innerHeight * 0.16, 120)
+      : Math.max(window.innerHeight, 800);
 
     const mountainMotion = {
       yPercent: reducedMotion ? 0 : 50,
@@ -333,7 +336,7 @@ export function CinematicOpening() {
     }
 
     const easeMountainTo = gsap.quickTo(mountainMotion, "yPercent", {
-      duration: 0.5,
+      duration: smallScreen ? 0.08 : 0.5,
       ease: "power2.out",
       onUpdate: applyMountainPosition,
     });
