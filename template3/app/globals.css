@@ -101,11 +101,12 @@ body::selection {
 @media (max-width: 639px) {
   .hero-mountain-layer {
     top: 30%;
-    bottom: 35%;
+    bottom: auto;
+    height: 100vw;
   }
 
   .hero-mountain-image {
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
   }
 
