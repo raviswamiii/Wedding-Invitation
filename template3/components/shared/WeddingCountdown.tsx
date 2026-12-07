@@ -63,7 +63,11 @@ function CountdownBadge({
   );
 }
 
-export default function WeddingCountdown() {
+export default function WeddingCountdown({
+  variant = "desktop",
+}: {
+  variant?: "desktop" | "mobile";
+}) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
@@ -83,11 +87,17 @@ export default function WeddingCountdown() {
     timeLeft.minutes === 0 &&
     timeLeft.seconds === 0;
 
+  const isMobileOverlay = variant === "mobile";
+
   return (
     <section
-      id="wedding-countdown"
+      id={isMobileOverlay ? "wedding-countdown-mobile" : "wedding-countdown"}
       aria-label={wedding.countdown.title}
-      className="wedding-countdown invitation-reveal w-full text-center hidden lg:block"
+      className={
+        isMobileOverlay
+          ? "wedding-countdown w-full text-center lg:hidden"
+          : "wedding-countdown invitation-reveal w-full text-center hidden lg:block"
+      }
     >
       <div className="wedding-countdown__inner">
         <InvitationDivider />

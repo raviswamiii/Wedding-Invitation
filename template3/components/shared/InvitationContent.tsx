@@ -13,7 +13,7 @@ import WelcomeMessage from "./WelcomeMessage";
 export default function InvitationContent() {
   const { invitationContent } = wedding;
   const detailsRef = useRef<HTMLDivElement>(null);
-  const peacockBridgeRef = useRef<HTMLImageElement>(null);
+  const peacockBridgeRef = useRef<HTMLDivElement>(null);
   const symmetricalGardenRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export default function InvitationContent() {
     if (!mobileViewport.matches) return;
 
     const images = [peacockBridgeRef.current, symmetricalGardenRef.current].filter(
-      (image): image is HTMLImageElement => image !== null,
+      (image): image is HTMLDivElement | HTMLImageElement => image !== null,
     );
     if (!images.length) return;
 
@@ -143,19 +143,29 @@ export default function InvitationContent() {
         />
       </div>
 
-      <div className="mobile-garden-stack lg:hidden" aria-hidden="true">
-        <Image
-          src="/images/ornaments/Peacock Garden Bridge with Extended Courtyard.png"
-          alt=""
-          width={1024}
-          height={1536}
-          sizes="100vw"
+      <div className="mobile-garden-stack lg:hidden">
+        <div
           ref={peacockBridgeRef}
-          className="mobile-garden-stack__peacock block h-auto w-full"
-        />
+          className="mobile-garden-stack__peacock relative w-full"
+          style={{ zIndex: 4 }}
+        >
+          <Image
+            src="/images/ornaments/Peacock Garden Bridge with Extended Courtyard.png"
+            alt=""
+            aria-hidden="true"
+            width={1024}
+            height={1536}
+            sizes="100vw"
+            className="block h-auto w-full"
+          />
+          <div className="pointer-events-auto absolute inset-x-0 top-[68%] z-10 flex justify-center">
+            <WeddingCountdown variant="mobile" />
+          </div>
+        </div>
         <Image
           src="/images/ornaments/Seamless Beige Sand Texture.png"
           alt=""
+          aria-hidden="true"
           width={910}
           height={1728}
           sizes="100vw"
@@ -164,6 +174,7 @@ export default function InvitationContent() {
         <Image
           src="/images/ornaments/symmetrical-rajasthani-garden-pavilion-frame.png"
           alt=""
+          aria-hidden="true"
           width={1660}
           height={948}
           sizes="100vw"
