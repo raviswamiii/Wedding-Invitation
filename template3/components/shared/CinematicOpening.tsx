@@ -391,7 +391,7 @@ export function CinematicOpening() {
         {/* 2. Extend the transparent mountain landscape behind the temple. */}
         <div
           ref={mountainLayerRef}
-          className="pointer-events-none absolute inset-x-0 top-[28%] bottom-[-100%] z-10 overflow-hidden"
+          className="hero-mountain-layer pointer-events-none absolute inset-x-0 top-[28%] bottom-[-100%] z-10 overflow-hidden"
           style={{ transform: "translate3d(0, 50%, 0)" }}
         >
           <Image
@@ -400,7 +400,7 @@ export function CinematicOpening() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top"
+            className="hero-mountain-image object-cover object-top"
           />
         </div>
 
@@ -446,7 +446,7 @@ export function CinematicOpening() {
         </div>
 
         {/* 6. Foreground Temple Architecture + Rising Flagpole & Saffron Flag. */}
-        <div className="temple-half-reveal pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center">
+        <div className="temple-half-reveal hero-temple-art pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center">
           <div className="relative w-full max-w-none shrink-0">
             {/* Rising flagpole & deformable saffron flag SVG. */}
             <div

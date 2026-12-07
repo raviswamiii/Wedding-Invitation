@@ -98,6 +98,25 @@ body::selection {
   transform: translateY(92.5%);
 }
 
+@media (max-width: 639px) {
+  .hero-mountain-layer {
+    top: 30%;
+    bottom: 35%;
+  }
+
+  .hero-mountain-image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-temple-art {
+    top: 36%;
+    bottom: auto;
+    transform: none;
+    z-index: 14;
+  }
+}
+
 @keyframes cloud-drift {
   0%,
   100% {
