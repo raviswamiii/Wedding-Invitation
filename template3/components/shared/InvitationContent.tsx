@@ -92,6 +92,14 @@ export default function InvitationContent() {
           className="mobile-garden-stack__peacock block h-auto w-full"
         />
         <Image
+          src="/images/ornaments/Seamless Beige Sand Texture.png"
+          alt=""
+          width={910}
+          height={1728}
+          sizes="100vw"
+          className="mobile-garden-stack__land"
+        />
+        <Image
           src="/images/ornaments/symmetrical-rajasthani-garden-pavilion-frame.png"
           alt=""
           width={1660}

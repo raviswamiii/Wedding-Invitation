@@ -642,7 +642,7 @@ body::selection {
 
 @media (max-width: 1023px) {
   .mobile-garden-scroll-space {
-    height: 73.45vw;
+    height: 263.25vw;
     pointer-events: none;
   }
 
@@ -665,6 +665,16 @@ body::selection {
     position: relative;
     z-index: 2;
     margin-bottom: -130.55vw;
+  }
+
+  .mobile-garden-stack__land {
+    position: absolute;
+    top: 150vw;
+    left: 0;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .mobile-garden-stack__symmetrical {
