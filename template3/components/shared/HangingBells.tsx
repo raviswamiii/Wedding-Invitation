@@ -74,7 +74,7 @@ export function HangingBells({
           <div
             key={`${side}-${bell.id}`}
             style={{ "--bell-delay": isRight ? bell.rightDelay : bell.leftDelay } as CSSProperties}
-            className={`${bell.swingClass} ${bell.offsetClass} ${bell.widthClass} absolute top-0 flex origin-top flex-col items-center`}
+            className={`${bell.swingClass} hanging-bell-hover pointer-events-auto ${bell.offsetClass} ${bell.widthClass} absolute top-0 flex origin-top flex-col items-center`}
           >
             <span
               className={`${bell.cordClass} block w-[1.5px] bg-gradient-to-b from-[#8B6D3B]/75 via-[#B08E54]/90 to-[#9E7B42]`}
