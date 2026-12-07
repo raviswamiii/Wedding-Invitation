@@ -305,10 +305,12 @@ export function CinematicOpening() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    const mobileMountain = window.matchMedia("(max-width: 639px)").matches;
     const smallScreen = window.matchMedia("(max-width: 1023px)").matches;
     const travelDistance = smallScreen
-      ? Math.max(window.innerHeight * 0.16, 120)
+      ? Math.max(window.innerHeight * 0.22, 160)
       : Math.max(window.innerHeight, 800);
+    const targetScrollYPercent = mobileMountain ? -35 : smallScreen ? -42 : 0;
 
     const mountainMotion = {
       yPercent: reducedMotion ? 0 : 50,
@@ -321,12 +323,14 @@ export function CinematicOpening() {
     // Set the starting position before animating.
     applyMountainPosition();
 
+    let entranceTween: gsap.core.Tween | null = null;
+
     if (reducedMotion) {
       mountainMotion.yPercent = 0;
       applyMountainPosition();
     } else {
       // Entrance: mountain slides upward from 50% to its original 10% position.
-      gsap.to(mountainMotion, {
+      entranceTween = gsap.to(mountainMotion, {
         yPercent: 10,
         duration: 1.8,
         delay: 0.15,
@@ -342,12 +346,21 @@ export function CinematicOpening() {
     });
 
     const updateMountainFromPageScroll = () => {
+      if (window.scrollY > 0 && entranceTween) {
+        entranceTween.kill();
+        entranceTween = null;
+      }
+
       const progress = Math.min(
         1,
         Math.max(0, window.scrollY / travelDistance),
       );
 
-      easeMountainTo(reducedMotion ? 0 : 10 * (1 - progress));
+      easeMountainTo(
+        reducedMotion
+          ? 0
+          : 10 + (targetScrollYPercent - 10) * progress,
+      );
     };
 
     window.addEventListener("scroll", updateMountainFromPageScroll, {
