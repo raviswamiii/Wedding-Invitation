@@ -4,14 +4,14 @@ export default function WelcomeMessage() {
   return (
     <section
       aria-labelledby="wedding-welcome-title"
-      className="wedding-welcome w-full text-center pt-40"
+      className="wedding-welcome w-full text-center lg:pt-40"
     >
       <Image
         src="/images/ornaments/ornate-mehndi-namaste-hands.png"
         alt="Mehndi-decorated hands joined in a namaste greeting"
         width={1536}
         height={1024}
-        className="mx-auto h-auto w-48 object-contain sm:w-56 md:w-64"
+        className="mx-auto h-auto w-32 object-contain sm:w-40 md:w-64"
         style={{ mixBlendMode: "screen" }}
       />
 

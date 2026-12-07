@@ -174,7 +174,7 @@ export default function InvitationContent() {
 
       <div
         ref={detailsRef}
-        className="invitation-details scroll-reveal-ready pt-[10vh] absolute bottom-[17%] flex flex-col justify-between"
+        className="invitation-details scroll-reveal-ready pt-[10vh] absolute bottom-[17%] flex flex-col lg:justify-between"
         style={{
           position: "absolute",
           top: invitationContent.contentTop,
