@@ -419,7 +419,7 @@ body::selection {
   position: absolute;
 }
 
-.invitation-details.scroll-reveal-ready > .invitation-reveal {
+.scroll-reveal-ready > .invitation-reveal {
   opacity: 0;
   transform: translate3d(0, 2rem, 0);
   transition:
@@ -428,13 +428,13 @@ body::selection {
   transition-delay: var(--scroll-reveal-delay, 0ms);
 }
 
-.invitation-details.scroll-reveal-ready > .invitation-reveal.scroll-reveal-visible {
+.scroll-reveal-ready > .invitation-reveal.scroll-reveal-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .invitation-details.scroll-reveal-ready > .invitation-reveal {
+  .scroll-reveal-ready > .invitation-reveal {
     opacity: 1;
     transform: none;
     transition: none;
