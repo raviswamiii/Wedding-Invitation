@@ -80,7 +80,7 @@ export default function WeddingEvents({
       <div className="w-full">
         <InvitationDivider />
 
-        <div className="mt-1 flex items-center justify-center gap-3 sm:gap-5">
+        <div className="wedding-events__title-row mt-1 flex items-center justify-center gap-3 sm:gap-5">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c5954b]/70 to-[#c5954b]" />
 
           <h2

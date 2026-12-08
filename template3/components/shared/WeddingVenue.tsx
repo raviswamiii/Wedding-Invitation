@@ -175,7 +175,7 @@ export default function WeddingVenue({
     >
       <InvitationDivider />
 
-      <div className="mt-1 flex items-center gap-3 sm:gap-5">
+      <div className="wedding-venue__title-row mt-1 flex items-center gap-3 sm:gap-5">
         <span className="relative h-px flex-1 bg-gradient-to-r from-transparent via-[#a8772e] to-[#a8772e] after:absolute after:right-0 after:top-1/2 after:h-1 after:w-1 after:-translate-y-1/2 after:rotate-45 after:bg-[#a8772e] after:content-['']" />
         <h2
           id={headingId}
