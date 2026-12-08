@@ -554,6 +554,24 @@ body::selection {
 }
 
 
+/* SM screens: 640px - 767px */
+@media (min-width: 640px) and (max-width: 767px) {
+  #wedding-countdown-mobile .wedding-countdown__inner {
+    width: calc(100% - 120px);
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+
+/* MD screens: 768px - 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #wedding-countdown-mobile .wedding-countdown__inner {
+    width: calc(100% - 160px);
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+
 
 .wedding-countdown__inner {
   width: min(100%, 760px);
