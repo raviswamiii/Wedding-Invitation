@@ -169,7 +169,7 @@ export default function WeddingVenue({
       aria-labelledby={headingId}
       className={
         isMobileOverlay
-          ? "relative w-[70vw] max-w-[1000px] pb-10 text-center lg:hidden"
+          ? "relative w-[60vw] max-w-[1000px] pb-10 text-center lg:hidden"
           : "invitation-reveal relative w-[92vw] max-w-[1000px] text-center  hidden lg:block"
       }
     >
