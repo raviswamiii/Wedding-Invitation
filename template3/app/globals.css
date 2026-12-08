@@ -858,3 +858,146 @@ body::selection {
   }
 }
 
+/* Compact invitation sections on lg and xl displays only. */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .invitation-details {
+    width: min(74%, 800px) !important;
+    gap: 2rem !important;
+    padding-top: 0 !important;
+  }
+
+  .invitation-details > .invitation-reveal:first-child {
+    margin-top: 2rem !important;
+  }
+
+  .wedding-welcome > img {
+    width: 12rem !important;
+  }
+
+  #wedding-welcome-title {
+    margin-top: 1.25rem !important;
+    font-size: 1rem !important;
+  }
+
+  #wedding-welcome-title + p {
+    max-width: 28rem;
+    margin-top: 0.5rem !important;
+    font-size: clamp(0.95rem, 1.3vw, 1.15rem) !important;
+    line-height: 1.45;
+  }
+
+  .wedding-countdown {
+    left: auto;
+    width: 100%;
+    transform: none;
+    padding: 0.5rem 0 0.75rem;
+  }
+
+  .wedding-countdown .invitation-divider {
+    width: min(100%, 32rem);
+    height: 1.5rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .wedding-countdown__title-row {
+    margin: 0.45rem 0 0.7rem;
+  }
+
+  .wedding-countdown__title-row h2 {
+    font-size: 1rem;
+  }
+
+  .wedding-countdown__grid {
+    width: min(100%, 520px);
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+  }
+
+  .wedding-countdown__value {
+    font-size: clamp(1.25rem, 2vw, 1.9rem);
+  }
+
+  .wedding-countdown__unit {
+    margin-top: 0.2rem;
+    font-size: clamp(0.65rem, 0.85vw, 0.8rem);
+  }
+
+  #wedding-events {
+    width: min(84vw, 680px);
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  #wedding-events .invitation-divider {
+    width: min(100%, 32rem);
+    height: 1.5rem;
+    margin-bottom: 0.2rem;
+  }
+
+  #wedding-events ol {
+    margin-top: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  #wedding-events ol::before {
+    top: 3rem;
+    bottom: 3rem;
+    left: 3rem;
+  }
+
+  #wedding-events li {
+    min-height: 6rem;
+    grid-template-columns: 6rem auto;
+    gap: 1.5rem;
+  }
+
+  #wedding-events li > div:first-child > div {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  #wedding-events li > div:first-child > span {
+    left: calc(50% + 3rem);
+    width: 1.25rem;
+  }
+
+  #wedding-events li h3 {
+    font-size: clamp(1.6rem, 2.7vw, 2.3rem) !important;
+  }
+
+  #wedding-events li p {
+    margin-top: 0.4rem;
+    font-size: clamp(0.8rem, 1vw, 0.95rem);
+  }
+
+  #wedding-venue {
+    width: min(84vw, 680px);
+  }
+
+  #wedding-venue .invitation-divider {
+    width: min(100%, 32rem);
+    height: 1.5rem;
+    margin-bottom: 0.2rem;
+  }
+
+  #wedding-venue > div.relative {
+    margin-top: 0.75rem;
+  }
+
+  #wedding-venue h3 {
+    margin-top: 1rem;
+    font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  }
+
+  #wedding-venue p:not(.sr-only) {
+    margin-top: 0.4rem;
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  }
+
+  #wedding-venue a {
+    width: min(56vw, 300px);
+    min-height: 3.5rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
