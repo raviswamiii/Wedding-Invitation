@@ -1139,8 +1139,30 @@ body::selection {
 }
 
 @media (min-width: 1024px) {
+  #wedding-events li {
+    column-gap: 4rem !important;
+  }
+
   .invitation-details #wedding-events li > div:first-child > span {
     position: absolute !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #wedding-events li > div:first-child > span {
+    left: calc(50% + 4.375rem) !important;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+  #wedding-events li > div:first-child > span {
+    left: calc(50% + 4.75rem) !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  #wedding-events li > div:first-child > span {
+    left: calc(50% + 100px) !important;
   }
 }
 
