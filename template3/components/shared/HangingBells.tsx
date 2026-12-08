@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import type { ImageAsset } from "@/types/wedding";
+import type { SizedImageAsset } from "@/types/wedding";
 
 type BellSpec = {
   id: string;
@@ -56,7 +56,7 @@ export function HangingBells({
   bellImage,
 }: {
   side: "left" | "right";
-  bellImage: ImageAsset;
+  bellImage: SizedImageAsset;
 }) {
   const isRight = side === "right";
 
