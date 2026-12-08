@@ -81,7 +81,7 @@ export default function WeddingEvents({
         <InvitationDivider />
 
         <div className="wedding-events__title-row mt-1 flex items-center justify-center gap-3 sm:gap-5">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c5954b]/70 to-[#c5954b]" />
+          <span className="relative h-px flex-1 bg-gradient-to-r from-transparent via-[#c5954b]/70 to-[#c5954b] after:absolute after:right-0 after:top-1/2 after:h-1 after:w-1 after:-translate-y-1/2 after:rotate-45 after:bg-[#b98132] after:content-['']" />
 
           <h2
             id={headingId}
@@ -90,7 +90,7 @@ export default function WeddingEvents({
             Wedding Events
           </h2>
 
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#c5954b]/70 to-[#c5954b]" />
+          <span className="relative h-px flex-1 scale-x-[-1] bg-gradient-to-r from-transparent via-[#c5954b]/70 to-[#c5954b] after:absolute after:right-0 after:top-1/2 after:h-1 after:w-1 after:-translate-y-1/2 after:rotate-45 after:bg-[#b98132] after:content-['']" />
         </div>
 
         <div className="mt-4 text-center text-[11px] leading-none text-[#b8873a] sm:mt-5 sm:text-xs">
