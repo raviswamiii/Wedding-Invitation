@@ -161,6 +161,13 @@ body::selection {
   }
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  #hero-couple-names > span:not(.hero-weds-initial) > span {
+    font-size: clamp(5rem, 6vw, 7rem);
+    line-height: 0.86;
+  }
+}
+
 @keyframes cloud-drift {
   0%,
   100% {

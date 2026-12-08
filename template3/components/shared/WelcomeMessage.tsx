@@ -7,7 +7,7 @@ export default function WelcomeMessage() {
   return (
     <section
       aria-label="Wedding Welcome Message"
-      className="wedding-welcome w-full text-center sm:top-[45vh] lg:top-0 border"
+      className="wedding-welcome w-full text-center sm:top-[45vh] lg:top-0"
     >
       {/* Sacred preface above namaste emblem on mobile through md */}
       <p className="wedding-welcome__preface mb-2 font-body text-[clamp(0.75rem,2.6vw,0.95rem)] tracking-wide text-[#9a6333] lg:hidden">
