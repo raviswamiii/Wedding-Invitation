@@ -122,6 +122,19 @@ body::selection {
   }
 }
 
+@media (min-width: 640px) and (max-width: 767px) {
+  .hero-mountain-layer {
+    top: 54%;
+    bottom: auto;
+    height: 100vw;
+  }
+
+  .hero-mountain-image {
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
 @keyframes cloud-drift {
   0%,
   100% {
