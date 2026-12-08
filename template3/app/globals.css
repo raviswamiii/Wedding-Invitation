@@ -1132,3 +1132,9 @@ body::selection {
   }
 }
 
+@media (min-width: 1280px) and (max-width: 1535px) {
+  #wedding-gratitude-desktop {
+    top: 1% !important;
+  }
+}
+
