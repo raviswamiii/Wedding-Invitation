@@ -168,6 +168,20 @@ body::selection {
   }
 }
 
+@media (max-width: 639px) {
+  #wedding-events-mobile .wedding-event__date-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+    white-space: normal;
+  }
+
+  #wedding-events-mobile .wedding-event__date-separator {
+    display: none;
+  }
+}
+
 @keyframes cloud-drift {
   0%,
   100% {
@@ -583,7 +597,7 @@ body::selection {
 
 @media (max-width: 1023px) {
   #wedding-events-mobile {
-    width: calc(100% - clamp(3rem, 15vw, 7rem));
+    width: 70vw;
     box-sizing: border-box;
   }
 

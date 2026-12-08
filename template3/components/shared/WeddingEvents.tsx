@@ -171,10 +171,12 @@ export default function WeddingEvents({
                     {event.name}
                   </h3>
 
-                  <p className="mt-3 whitespace-nowrap font-body text-[14px] leading-snug text-[#793719] md:mt-4 md:text-[22px]">
-                    {formatEventDate(event.start)}
+                  <p className="wedding-event__date-time mt-3 whitespace-nowrap font-body text-[14px] leading-snug text-[#793719] md:mt-4 md:text-[22px]">
+                    <span>{formatEventDate(event.start)}</span>
 
-                    <span className="mx-1.5 text-[#9b6c32] md:mx-2">|</span>
+                    <span className="wedding-event__date-separator mx-1.5 text-[#9b6c32] md:mx-2">
+                      |
+                    </span>
 
                     <span className="uppercase">
                       {formatEventTime(event.start)}
