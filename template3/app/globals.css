@@ -1198,6 +1198,7 @@ body::selection {
   }
 }
 
+
 @media (max-width: 1023px) {
   #wedding-countdown-mobile .invitation-divider,
   #wedding-events-mobile .invitation-divider,
@@ -1228,6 +1229,21 @@ body::selection {
   #wedding-venue-mobile .wedding-venue__title-row h2 {
     font-size: clamp(0.82rem, 1.6vw, 1.05rem) !important;
     letter-spacing: 0.12em !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #wedding-countdown-mobile .wedding-countdown__title-row > span,
+  #wedding-events-mobile .wedding-events__title-row > span,
+  #wedding-venue-mobile .wedding-venue__title-row > span {
+    max-width: 9rem;
+    flex-basis: 4rem;
+  }
+
+  #wedding-countdown-mobile .wedding-countdown__title-row h2,
+  #wedding-events-mobile .wedding-events__title-row h2,
+  #wedding-venue-mobile .wedding-venue__title-row h2 {
+    font-size: clamp(1.3rem, 1.8vw, 1.2rem) !important;
   }
 }
 
