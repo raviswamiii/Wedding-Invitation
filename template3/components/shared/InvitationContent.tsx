@@ -209,7 +209,7 @@ export default function InvitationContent() {
 
   return (
     <section
-      className="invitation-canvas relative z-50 top-[15vh] lg:top-[45.5vh]"
+      className="invitation-canvas relative z-50 top-[15vh] lg:top-[68vh] xl:top-[45.5vh]"
       style={{
         position: "relative",
         isolation: "isolate",
