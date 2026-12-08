@@ -31,7 +31,7 @@ export default function WelcomeMessage() {
           निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
         </p>
 
-        <h2 className="mt-4 font-display text-[clamp(0.9rem,3.2vw,1.2rem)] font-bold text-[#6e2d14]">
+        <h2 className="mt-2 font-display text-[clamp(0.9rem,3.2vw,1.2rem)] font-bold text-[#6e2d14]">
           With The Heavenly Blessings From
         </h2>
 
@@ -41,7 +41,7 @@ export default function WelcomeMessage() {
           {couple.partnerTwo.parents}
         </p>
 
-        <p className="mt-4 font-display text-[clamp(0.92rem,3.3vw,1.25rem)] font-semibold leading-snug text-[#6e2d14]">
+        <p className="mt-2 font-display text-[clamp(0.92rem,3.3vw,1.25rem)] font-semibold leading-snug text-[#6e2d14]">
           With immense joy and happiness, the {couple.partnerOne.lastName} Family
           invites you and your family to celebrate the wedding of their beloved
           son
@@ -55,7 +55,7 @@ export default function WelcomeMessage() {
           S/o. {couple.partnerOne.parents}
         </p>
 
-        <p className="my-2 font-display text-[clamp(1.2rem,4.2vw,1.7rem)] italic text-[#b16136]">
+        <p className="font-display text-[clamp(1.2rem,4.2vw,1.7rem)] italic text-[#b16136]">
           with
         </p>
 
