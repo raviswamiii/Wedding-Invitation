@@ -505,6 +505,56 @@ body::selection {
   color: #793d20;
 }
 
+
+
+/* =========================================
+   MOBILE COUNTDOWN - CENTERED SAFE AREA
+========================================= */
+
+@media (max-width: 1023px) {
+  #wedding-countdown-mobile .wedding-countdown__inner {
+    width: calc(100% - 80px);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  #wedding-countdown-mobile .wedding-countdown__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(4px, 1.5vw, 12px);
+    justify-items: center;
+    margin-inline: auto;
+  }
+
+  #wedding-countdown-mobile .wedding-countdown__badge {
+    width: 100%;
+    max-width: 150px;
+    min-width: 0;
+    aspect-ratio: 150 / 140;
+  }
+
+  #wedding-countdown-mobile .wedding-countdown__badge-frame {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 380px) {
+  #wedding-countdown-mobile .wedding-countdown__inner {
+    width: calc(100% - 80px);
+  }
+
+  #wedding-countdown-mobile .wedding-countdown__grid {
+    gap: 3px;
+  }
+}
+
+
+
 .wedding-countdown__inner {
   width: min(100%, 760px);
   margin-inline: auto;

@@ -281,7 +281,7 @@ export default function InvitationContent() {
         </div>
         <div ref={mobileLandRef} className="mobile-garden-stack__land">
           <Image
-            src="/images/ornaments/Seamless Beige Sand Texture.png"
+            src="/images/ornaments/PaintedLand.png"
             alt=""
             aria-hidden="true"
             width={341}
@@ -291,7 +291,7 @@ export default function InvitationContent() {
             className="block h-auto w-full"
           />
           <Image
-            src="/images/ornaments/Seamless Beige Sand Texture.png"
+            src="/images/ornaments/PaintedLand.png"
             alt=""
             aria-hidden="true"
             width={341}
