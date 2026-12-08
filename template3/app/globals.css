@@ -169,6 +169,10 @@ body::selection {
 }
 
 @media (max-width: 639px) {
+  #wedding-events-mobile li h3 {
+    font-size: clamp(1.25rem, 6vw, 1.5rem) !important;
+  }
+
   #wedding-events-mobile .wedding-event__date-time {
     display: flex;
     flex-direction: column;
