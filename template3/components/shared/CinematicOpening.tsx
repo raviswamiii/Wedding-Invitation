@@ -66,6 +66,7 @@ const REDUCED_FULL_PATHS = computeDhwajaPaths(1, 0, 0);
 export function CinematicOpening() {
   const heroRef = useRef<HTMLElement>(null);
   const mountainLayerRef = useRef<HTMLDivElement>(null);
+  const templeArtRef = useRef<HTMLDivElement>(null);
   const bellsRef = useRef<HTMLDivElement>(null);
   const poleWrapRef = useRef<HTMLDivElement>(null);
   const clothGroupRef = useRef<SVGGElement>(null);
@@ -345,6 +346,24 @@ export function CinematicOpening() {
       onUpdate: applyMountainPosition,
     });
 
+    const getSafeScrollEndYPercent = (desiredYPercent: number) => {
+      const templeImg = templeArtRef.current?.querySelector("img");
+      if (!templeImg) return desiredYPercent;
+
+      const mRect = mountainLayer.getBoundingClientRect();
+      const mHeight = mRect.height || mountainLayer.offsetHeight;
+      if (!mHeight) return desiredYPercent;
+
+      const tRect = templeImg.getBoundingClientRect();
+      // Keep the mountain bottom below the temple sky cutout (~13.6% of artwork height).
+      const minBottom = tRect.top + tRect.height * 0.155;
+      const mBottomAtZero =
+        mRect.top - (mountainMotion.yPercent / 100) * mHeight + mHeight;
+      const minSafeYPercent = ((minBottom - mBottomAtZero) / mHeight) * 100;
+
+      return Math.max(desiredYPercent, minSafeYPercent);
+    };
+
     const updateMountainFromPageScroll = () => {
       if (window.scrollY > 0 && entranceTween) {
         entranceTween.kill();
@@ -355,20 +374,25 @@ export function CinematicOpening() {
         1,
         Math.max(0, window.scrollY / travelDistance),
       );
+      const safeEndYPercent = getSafeScrollEndYPercent(targetScrollYPercent);
 
       easeMountainTo(
         reducedMotion
           ? 0
-          : 10 + (targetScrollYPercent - 10) * progress,
+          : 10 + (safeEndYPercent - 10) * progress,
       );
     };
 
     window.addEventListener("scroll", updateMountainFromPageScroll, {
       passive: true,
     });
+    window.addEventListener("resize", updateMountainFromPageScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", updateMountainFromPageScroll);
+      window.removeEventListener("resize", updateMountainFromPageScroll);
       gsap.killTweensOf(mountainMotion);
     };
   }, []);
@@ -462,7 +486,10 @@ export function CinematicOpening() {
         </div>
 
         {/* 6. Foreground Temple Architecture + Rising Flagpole & Saffron Flag. */}
-        <div className="temple-half-reveal hero-temple-art pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center">
+        <div
+          ref={templeArtRef}
+          className="temple-half-reveal hero-temple-art pointer-events-none absolute inset-x-0 bottom-0 z-20 flex origin-bottom justify-center"
+        >
           <div className="relative w-full max-w-none shrink-0">
             {/* Rising flagpole & deformable saffron flag SVG. */}
             <div
