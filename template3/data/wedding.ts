@@ -514,7 +514,7 @@ export const wedding: WeddingData = {
     directionsNote:
       "Located minutes from the sacred Saryu Ghat and Ram Janmabhoomi corridor, with dedicated valet reception at the main sandstone gate.",
 
-    mapLabel: "Open in Google Maps",
+    mapLabel: "View Map",
 
     gettingThereLabel: "Arrival & Directions",
 

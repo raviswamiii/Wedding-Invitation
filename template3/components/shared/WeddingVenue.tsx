@@ -64,10 +64,16 @@ async function prepareVenueImage(file: File) {
   });
 }
 
-function SaveDateLink({ isMobile = false }: { isMobile?: boolean }) {
+function VenueMapLink({ isMobile = false }: { isMobile?: boolean }) {
+  const { venue, mapLabel } = wedding.venueSection;
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${venue.address}`)}`;
+
   return (
     <a
-      href={isMobile ? "#wedding-countdown-mobile" : "#wedding-countdown"}
+      href={mapUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open ${venue.name} in Google Maps`}
       className={
         isMobile
           ? "relative isolate inline-flex min-h-[46px] w-[min(54vw,220px)] items-center justify-center px-5 py-2.5 font-display text-[0.92rem] font-semibold text-[#fff5df] sm:min-h-[58px] sm:w-[min(56vw,320px)] sm:px-7 sm:py-3.5 sm:text-[1.15rem]"
@@ -102,7 +108,7 @@ function SaveDateLink({ isMobile = false }: { isMobile?: boolean }) {
             : "relative z-10 flex items-center gap-3"
         }
       >
-        Save the Date
+        {mapLabel}
         <VenueLotus isMobile={isMobile} />
       </span>
     </a>
@@ -211,7 +217,7 @@ export default function WeddingVenue({
       </p>
 
       <div className="mt-5 sm:mt-7">
-        <SaveDateLink isMobile={isMobileOverlay} />
+        <VenueMapLink isMobile={isMobileOverlay} />
       </div>
     </section>
   );
