@@ -68,7 +68,10 @@ export default function InvitationContent() {
     const mobileViewport = window.matchMedia("(max-width: 1023px)");
     if (!mobileViewport.matches) return;
 
-    const images = [peacockBridgeRef.current, symmetricalGardenRef.current].filter(
+    const images = [
+      peacockBridgeRef.current,
+      symmetricalGardenRef.current,
+    ].filter(
       (image): image is HTMLDivElement | HTMLImageElement => image !== null,
     );
     if (!images.length) return;
@@ -138,8 +141,10 @@ export default function InvitationContent() {
     const landObserver =
       "ResizeObserver" in window ? new ResizeObserver(updateLandHeight) : null;
     if (landObserver) {
-      if (peacockBridgeRef.current) landObserver.observe(peacockBridgeRef.current);
-      if (mobileCourtyardRef.current) landObserver.observe(mobileCourtyardRef.current);
+      if (peacockBridgeRef.current)
+        landObserver.observe(peacockBridgeRef.current);
+      if (mobileCourtyardRef.current)
+        landObserver.observe(mobileCourtyardRef.current);
     }
 
     window.addEventListener("scroll", updateFromPageScroll, { passive: true });
@@ -155,7 +160,7 @@ export default function InvitationContent() {
 
   return (
     <section
-      className="invitation-canvas relative z-50 top-[15vh] lg:top-[45.5vh]"
+      className="invitation-canvas relative z-50 top-[25vh] lg:top-[45.5vh]"
       style={{
         position: "relative",
         isolation: "isolate",
@@ -213,10 +218,10 @@ export default function InvitationContent() {
             <div className="invitation-reveal flex w-full flex-col items-center">
               <WeddingVenue variant="mobile" />
             </div>
-            <div className="invitation-reveal flex w-full flex-col items-center">
+            <div className="invitation-reveal flex w-full flex-col items-center border">
               <div
                 id="wedding-gratitude-mobile"
-                className="w-[90vw] max-w-[760px] px-4 pt-2 pb-10 text-center sm:pt-4 sm:pb-14"
+                className="w-[90vw] max-w-[760px] px-8 pt-2 pb-10 text-center sm:pt-4 sm:pb-14"
               >
                 <div
                   aria-hidden="true"
@@ -226,7 +231,8 @@ export default function InvitationContent() {
                     style={{
                       width: "clamp(2rem, 8vw, 5rem)",
                       height: "1px",
-                      background: "linear-gradient(90deg, transparent, #b8873a)",
+                      background:
+                        "linear-gradient(90deg, transparent, #b8873a)",
                     }}
                   />
                   <svg viewBox="0 0 40 32" width="28" height="22" fill="none">
@@ -237,13 +243,18 @@ export default function InvitationContent() {
                       strokeLinejoin="round"
                       strokeWidth="1.2"
                     />
-                    <path d="M10 28h20" stroke="currentColor" strokeWidth="1.2" />
+                    <path
+                      d="M10 28h20"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                    />
                   </svg>
                   <span
                     style={{
                       width: "clamp(2rem, 8vw, 5rem)",
                       height: "1px",
-                      background: "linear-gradient(270deg, transparent, #b8873a)",
+                      background:
+                        "linear-gradient(270deg, transparent, #b8873a)",
                     }}
                   />
                 </div>
@@ -315,7 +326,7 @@ export default function InvitationContent() {
 
       {/* Wedding information — always above the artwork */}
       <div
-        className=" hidden lg:block"
+        className="hidden lg:block"
         style={{
           position: "absolute",
           bottom: 0,
