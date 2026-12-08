@@ -129,7 +129,7 @@ export default function InvitationContent() {
         peacock.offsetTop +
           courtyard.offsetTop +
           courtyard.offsetHeight +
-          bridgeHeight * 0.11 -
+          bridgeHeight * 0.03 -
           land.offsetTop,
       );
       if (neededHeight > 0) {
@@ -270,7 +270,7 @@ export default function InvitationContent() {
             <div className="invitation-reveal flex w-full flex-col items-center">
               <div
                 id="wedding-gratitude-mobile"
-                className="w-[90vw] max-w-[760px] px-8 pt-2 pb-10 text-center sm:pt-4 sm:pb-14"
+                className="w-[90vw] max-w-[760px] px-8 pt-2 pb-4 text-center sm:pt-4 sm:pb-6"
               >
                 <div
                   aria-hidden="true"
