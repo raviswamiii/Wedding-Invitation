@@ -388,6 +388,7 @@ export default function InvitationContent() {
       >
         <div
           ref={desktopGratitudeRef}
+          id="wedding-gratitude-desktop"
           className="scroll-reveal-ready"
           style={{
             position: "absolute",
