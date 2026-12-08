@@ -33,7 +33,7 @@ const eventDateTime = (time: string, dayOffset = 0) => {
   return `${eventDay}T${time}:00${weddingOffset}`;
 };
 
-const coupleNames = `${couple.partnerOne.firstName} & ${couple.partnerTwo.firstName}`;
+const coupleNames = `${couple.partnerTwo.firstName} & ${couple.partnerOne.firstName}`;
 
 const hashtagToken = (name: string) =>
   name
@@ -41,7 +41,7 @@ const hashtagToken = (name: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^\p{L}\p{N}]/gu, "");
 
-const weddingHashtag = `#${hashtagToken(couple.partnerOne.firstName)}Weds${hashtagToken(couple.partnerTwo.firstName)}`;
+const weddingHashtag = `#${hashtagToken(couple.partnerTwo.firstName)}Weds${hashtagToken(couple.partnerOne.firstName)}`;
 
 const formattedWeddingDate = new Intl.DateTimeFormat(weddingLocale, {
   day: "numeric",
@@ -92,7 +92,7 @@ export const wedding: WeddingData = {
 
   site: {
     url: "https://wedding-invitation-t3.vercel.app",
-    title: `${couple.partnerOne.firstName} weds ${couple.partnerTwo.firstName} — Wedding Invitation`,
+    title: `${couple.partnerTwo.firstName} weds ${couple.partnerOne.firstName} — Wedding Invitation`,
     description: `${couple.partnerOne.parents} cordially invite you to celebrate the wedding of ${coupleNames} in ${location} on ${formattedWeddingDate}.`,
     language: "en",
     locale: weddingLocale,

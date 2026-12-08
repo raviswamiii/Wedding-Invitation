@@ -10,8 +10,8 @@ export const contentType = "image/png";
 
 export default function Icon() {
   const initials = [
-    wedding.couple.partnerOne.firstName?.[0] ?? "",
     wedding.couple.partnerTwo.firstName?.[0] ?? "",
+    wedding.couple.partnerOne.firstName?.[0] ?? "",
   ]
     .join("")
     .toUpperCase();

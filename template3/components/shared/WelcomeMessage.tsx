@@ -48,11 +48,11 @@ export default function WelcomeMessage() {
         </p>
 
         <p className="wedding-welcome__partner-name mt-3 font-hero text-[clamp(2.4rem,9.5vw,3.8rem)] font-semibold leading-none tracking-[-0.015em] text-[#a95228]">
-          {couple.partnerOne.firstName}
+          {couple.partnerTwo.firstName}
         </p>
 
         <p className="wedding-welcome__parents wedding-welcome__parents--partner mt-2 font-display text-[clamp(0.76rem,2.6vw,0.98rem)] leading-snug text-[#793719]">
-          S/o. {couple.partnerOne.parents}
+          D/o. {couple.partnerTwo.parents}
         </p>
 
         <p className="wedding-welcome__with font-display text-[clamp(1.2rem,4.2vw,1.7rem)] italic text-[#b16136]">
@@ -60,11 +60,11 @@ export default function WelcomeMessage() {
         </p>
 
         <p className="wedding-welcome__partner-name font-hero text-[clamp(2.4rem,9.5vw,3.8rem)] font-semibold leading-none tracking-[-0.015em] text-[#a95228]">
-          {couple.partnerTwo.firstName}
+          {couple.partnerOne.firstName}
         </p>
 
         <p className="wedding-welcome__parents wedding-welcome__parents--partner mt-2 font-display text-[clamp(0.76rem,2.6vw,0.98rem)] leading-snug text-[#793719]">
-          D/o. {couple.partnerTwo.parents}
+          S/o. {couple.partnerOne.parents}
         </p>
       </div>
 
