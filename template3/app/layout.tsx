@@ -12,7 +12,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 
-const ogImage = wedding.images.ramMandirHero.src;
+const ogImage = "/ogImage/Ram-Mandir.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(wedding.site.url),
