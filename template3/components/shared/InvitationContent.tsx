@@ -218,7 +218,7 @@ export default function InvitationContent() {
             <div className="invitation-reveal flex w-full flex-col items-center">
               <WeddingVenue variant="mobile" />
             </div>
-            <div className="invitation-reveal flex w-full flex-col items-center border">
+            <div className="invitation-reveal flex w-full flex-col items-center">
               <div
                 id="wedding-gratitude-mobile"
                 className="w-[90vw] max-w-[760px] px-8 pt-2 pb-10 text-center sm:pt-4 sm:pb-14"
