@@ -465,6 +465,12 @@ body::selection {
   position: absolute;
 }
 
+@media (min-width: 390px) and (max-width: 639px) {
+  .invitation-details .wedding-welcome {
+    top: clamp(0px, calc(50vw - 195px), 8rem);
+  }
+}
+
 @media (min-width: 640px) and (max-width: 1023px) {
   .wedding-welcome__preface {
     margin-bottom: clamp(0.75rem, 1.8vw, 1.25rem) !important;
