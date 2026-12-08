@@ -2,13 +2,13 @@ import type { WeddingData } from "@/types/wedding";
 
 const couple = {
   partnerOne: {
-    firstName: "Akash",
+    firstName: "Suraj",
     lastName: "Pathak",
     parents: "Shri Rajmani Pathak & Smt. Ambika Pathak",
     bio: "Raised with timeless values, quiet warmth, and a love for music and heritage.",
   },
   partnerTwo: {
-    firstName: "Drashti",
+    firstName: "Roshni",
     lastName: "Verma",
     parents: "Shri Devendra Verma & Smt. Kavita Verma",
     bio: "Graceful, radiant, and endlessly thoughtful — bringing light and laughter to every gathering.",
