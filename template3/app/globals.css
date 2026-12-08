@@ -1155,14 +1155,22 @@ body::selection {
 }
 
 @media (min-width: 1280px) and (max-width: 1535px) {
+  #wedding-events li {
+    column-gap: 9rem !important;
+  }
+
   #wedding-events li > div:first-child > span {
-    left: calc(50% + 6.25rem) !important;
+    left: calc(50% + 7.25rem) !important;
   }
 }
 
 @media (min-width: 1536px) {
+  #wedding-events li {
+    column-gap: 9rem !important;
+  }
+
   #wedding-events li > div:first-child > span {
-    left: calc(50% + 124px) !important;
+    left: calc(50% + 140px) !important;
   }
 }
 
