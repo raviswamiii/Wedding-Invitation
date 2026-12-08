@@ -278,7 +278,7 @@ export default function InvitationContent() {
                 >
                   <span
                     style={{
-                      width: "clamp(2rem, 8vw, 5rem)",
+                      width: "2rem",
                       height: "1px",
                       background:
                         "linear-gradient(90deg, transparent, #b8873a)",
@@ -300,7 +300,7 @@ export default function InvitationContent() {
                   </svg>
                   <span
                     style={{
-                      width: "clamp(2rem, 8vw, 5rem)",
+                      width: "2rem",
                       height: "1px",
                       background:
                         "linear-gradient(270deg, transparent, #b8873a)",

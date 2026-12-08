@@ -582,6 +582,11 @@ body::selection {
 ========================================= */
 
 @media (max-width: 1023px) {
+  #wedding-events-mobile {
+    width: calc(100% - clamp(3rem, 15vw, 7rem));
+    box-sizing: border-box;
+  }
+
   #wedding-countdown-mobile .wedding-countdown__inner {
     width: calc(100% - 80px);
     max-width: 620px;
@@ -1190,6 +1195,15 @@ body::selection {
 
   #wedding-events li > div:first-child > span {
     left: calc(50% + 156px) !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  #wedding-countdown-mobile .invitation-divider,
+  #wedding-events-mobile .invitation-divider,
+  #wedding-venue-mobile .invitation-divider {
+    width: 7.25rem;
+    gap: 0.75rem;
   }
 }
 
