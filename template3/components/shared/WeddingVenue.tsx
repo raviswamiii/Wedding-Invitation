@@ -163,7 +163,7 @@ export default function WeddingVenue({
       aria-labelledby={headingId}
       className={
         isMobileOverlay
-          ? "relative w-[92vw] max-w-[1000px] pb-10 text-center lg:hidden"
+          ? "relative w-[70vw] max-w-[1000px] pb-10 text-center lg:hidden"
           : "invitation-reveal relative w-[92vw] max-w-[1000px] text-center  hidden lg:block"
       }
     >
@@ -188,13 +188,7 @@ export default function WeddingVenue({
         aria-label="Choose a venue image"
         onChange={handleImageChange}
       />
-      <button
-        type="button"
-        aria-label="Change venue image"
-        className="relative left-1/2 mt-5 block aspect-[2153/730] -translate-x-1/2 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8772e] sm:mt-7"
-        style={{ width: "min(calc(100% + 20rem), 1200px, 100vw)" }}
-        onClick={() => uploadRef.current?.click()}
-      >
+      <div className="relative mt-5 block w-full aspect-[2153/730] sm:mt-7">
         <Image
           src={venueImage}
           alt={`${venue.name} venue`}
@@ -202,9 +196,8 @@ export default function WeddingVenue({
           unoptimized
           sizes="(max-width: 1000px) 92vw, 1000px"
           className="object-contain"
-          style={{ position: "absolute" }}
         />
-      </button>
+      </div>
       <p className="sr-only" aria-live="polite">
         {imageMessage}
       </p>
