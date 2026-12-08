@@ -306,20 +306,11 @@ export function CinematicOpening() {
     ).matches;
 
     const mobileMountain = window.matchMedia("(max-width: 639px)").matches;
-    const smMountain = window.matchMedia(
-      "(min-width: 640px) and (max-width: 767px)",
-    ).matches;
     const smallScreen = window.matchMedia("(max-width: 1023px)").matches;
     const travelDistance = smallScreen
       ? Math.max(window.innerHeight * 0.55, 450)
       : Math.max(window.innerHeight, 800);
-    const targetScrollYPercent = mobileMountain
-      ? -35
-      : smMountain
-        ? 0
-        : smallScreen
-          ? -42
-          : 0;
+    const targetScrollYPercent = mobileMountain ? -35 : 0;
 
     const mountainMotion = {
       yPercent: reducedMotion ? 0 : 50,
