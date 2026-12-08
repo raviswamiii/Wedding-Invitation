@@ -158,6 +158,55 @@ export default function InvitationContent() {
     };
   }, []);
 
+  useEffect(() => {
+    const welcome = detailsRef.current?.querySelector<HTMLElement>(
+      ".wedding-welcome",
+    );
+    const garden = symmetricalGardenRef.current;
+    if (!welcome || !garden) return;
+
+    const getLayoutTop = (element: HTMLElement) => {
+      let top = 0;
+      let current: HTMLElement | null = element;
+      while (current) {
+        top += current.offsetTop;
+        current = current.offsetParent as HTMLElement | null;
+      }
+      return top;
+    };
+
+    const updateWelcomeHeight = () => {
+      const width = window.innerWidth;
+      if (width < 640 || width >= 1024) {
+        welcome.style.height = "";
+        return;
+      }
+
+      welcome.style.height = "auto";
+      const contentHeight = welcome.scrollHeight;
+      const distanceToGarden = getLayoutTop(garden) - getLayoutTop(welcome);
+      const targetHeight = Math.max(contentHeight, distanceToGarden);
+      if (targetHeight > 0) {
+        welcome.style.height = `${targetHeight}px`;
+      }
+    };
+
+    updateWelcomeHeight();
+    const sizeObserver =
+      "ResizeObserver" in window
+        ? new ResizeObserver(updateWelcomeHeight)
+        : null;
+    sizeObserver?.observe(welcome);
+    sizeObserver?.observe(garden);
+    window.addEventListener("resize", updateWelcomeHeight, { passive: true });
+
+    return () => {
+      sizeObserver?.disconnect();
+      window.removeEventListener("resize", updateWelcomeHeight);
+      welcome.style.height = "";
+    };
+  }, []);
+
   return (
     <section
       className="invitation-canvas relative z-50 top-[15vh] lg:top-[45.5vh]"
