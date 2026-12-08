@@ -21,6 +21,19 @@ export const metadata: Metadata = {
     description: wedding.site.description,
     type: "website",
     locale: wedding.site.locale,
+    images: [
+      {
+        url: wedding.images.invitationBackground.src,
+        width: 1200,
+        height: 630,
+        alt: wedding.site.title,
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    images: [wedding.images.invitationBackground.src],
   },
 };
 
