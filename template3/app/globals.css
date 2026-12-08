@@ -1166,11 +1166,11 @@ body::selection {
 
 @media (min-width: 1536px) {
   #wedding-events li {
-    column-gap: 9rem !important;
+    column-gap: 11rem !important;
   }
 
   #wedding-events li > div:first-child > span {
-    left: calc(50% + 140px) !important;
+    left: calc(50% + 156px) !important;
   }
 }
 
